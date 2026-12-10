@@ -7,19 +7,16 @@
 <meta name="description" content="Dex-DAgger 论文精读，含原文 teaser、方法图和真机实验。">
 <title>Dex-DAgger · 论文精读</title>
 <style>
-:root{color-scheme:light;--bg:#f8f8f2;--ink:#202920;--muted:#526157;--green:#23563e;--border:#d8e1d2;--surface:#fffefa;--tint:#e9f1e5}
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
-a{color:var(--green);text-underline-offset:.21em}
-a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
-header{background:var(--surface);border-bottom:1px solid var(--border)}
-nav,main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
-nav{min-height:58px;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;padding-block:.55rem}
-nav a{font-size:.84rem;padding:.14rem 0;white-space:nowrap}
-nav strong{color:var(--green);font-size:.9rem;margin-right:auto}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
 .intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
-.eyebrow{color:var(--green);font-size:.82rem;font-weight:700}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
 h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
 h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
 h3{font-size:1rem;margin:0 0 .18rem}
@@ -27,7 +24,7 @@ p{margin:.55rem 0 0}
 .metadata{font-size:.91rem;color:var(--muted)}
 .orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
 .orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
-.lead{border-left:3px solid var(--green);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
 section{padding-block:1.55rem;border-top:1px solid var(--border)}
 figure{margin:.7rem 0 0}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
@@ -42,29 +39,23 @@ th[scope=col]:last-child,td:last-child{text-align:right;white-space:nowrap}
 tbody tr:last-child{background:var(--tint);font-weight:700}
 .note{font-size:.88rem;color:var(--muted)}
 footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
-@media(max-width:550px){nav strong{flex-basis:100%}.steps{grid-template-columns:1fr}th,td{padding-inline:.45rem}}
+@media(max-width:550px){.steps{grid-template-columns:1fr}th,td{padding-inline:.45rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-<nav aria-label="精读页导航">
-  <strong>Paper Radar · 论文精读</strong>
-  <a href="#teaser">Teaser</a>
-  <a href="#pipeline">Pipeline</a>
-  <a href="#contributions">贡献</a>
-  <a href="#method">方法</a>
-  <a href="#results">实验</a>
-</nav>
-</header>
 <main>
   <article>
     <div class="intro">
       <div class="eyebrow">arXiv:2612.10550v1 · 2026 年 12 月 7 日</div>
       <h1>Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove</h1>
-      <p class="metadata">Alvin Zhu<sup>1,2</sup>、Mengda Xu<sup>1</sup>、Yifan Hou<sup>1</sup>、Shenli Yuan<sup>1</sup>、Ken Goldberg<sup>2</sup>、Pieter Abbeel<sup>2</sup>、Linxi “Jim” Fan<sup>1,†</sup>、Yuke Zhu<sup>1,3,†</sup></p>
+      <p class="metadata">Alvin Zhu<sup>1,2</sup>、Mengda Xu<sup>1</sup>、Yifan Hou<sup>1</sup>、Shenli Yuan<sup>1</sup>、Ken Goldberg<sup>2</sup>、Pieter Abbeel<sup>2</sup>、Linxi “Jim” Fan<sup>1</sup>、Yuke Zhu<sup>1,3</sup></p>
       <div class="orgs" aria-label="作者机构"><span>¹ NVIDIA</span><span>² UC Berkeley</span><span>³ UT Austin</span></div>
-      <p class="metadata">† 共同指导 · <a href="https://arxiv.org/pdf/2612.10550v1">论文 PDF</a> · <a href="https://research.nvidia.com/labs/gear/dex-dagger/">项目与视频</a></p>
+      <div class="resources" aria-label="论文资源">
+        <a href="https://arxiv.org/pdf/2612.10550v1">Paper</a>
+        <a href="https://research.nvidia.com/labs/gear/dex-dagger/">Project</a>
+        <a href="https://research.nvidia.com/labs/gear/dex-dagger/assets/cover.mp4">Video</a>
+      </div>
       <p class="lead">Dex-DAgger 用带力反馈的主动手套，让操作者在策略持续运行时微调机器人手指，并用采集到的纠正轨迹训练 GR00T 2，提高灵巧操作成功率。</p>
     </div>
     <section id="teaser">
