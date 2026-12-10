@@ -21,6 +21,7 @@ from .paper_watchlist import LOOKBACK_DAYS, load_watched_authors, matching_autho
 
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 ARXIV_RSS_URL = "https://rss.arxiv.org/rss/cs"
+ARXIV_QUERY_FALLBACK_STATUSES = frozenset({406, 429})
 ARXIV_CATEGORY_QUERY = "cat:cs.*"
 ARXIV_REQUEST_DELAY_SECONDS = 3.0
 ARXIV_MAX_RETRIES = 4
@@ -146,6 +147,8 @@ def http_get_text(
     params: dict[str, Any],
     timeout: int = 120,
     max_retries: int = ARXIV_MAX_RETRIES,
+    *,
+    skip_retry_statuses: frozenset[int] = frozenset(),
 ) -> str:
     use_post = False
     for attempt in range(max_retries + 1):
@@ -156,11 +159,8 @@ def http_get_text(
                 return response.read().decode(charset)
         except urllib.error.HTTPError as error:
             log_http_error(error)
-            # GitHub-hosted runners can receive a persistent empty 406 from
-            # the query endpoint. The caller handles that response by moving
-            # to arXiv's official computer-science RSS feed instead.
             retryable = error.code == 429 or 500 <= error.code < 600
-            if not retryable or attempt >= max_retries:
+            if error.code in skip_retry_statuses or not retryable or attempt >= max_retries:
                 raise
             delay = retry_delay_seconds(error, attempt)
             log_retry(f"HTTP {error.code}", attempt, max_retries, delay)
@@ -287,12 +287,13 @@ def fetch_arxiv_papers(
                 "sortBy": "submittedDate",
                 "sortOrder": "descending",
             },
+            skip_retry_statuses=ARXIV_QUERY_FALLBACK_STATUSES,
         )
     except urllib.error.HTTPError as error:
-        if error.code != 406:
+        if error.code not in ARXIV_QUERY_FALLBACK_STATUSES:
             raise
         print(
-            "arXiv query endpoint returned HTTP 406; falling back to the official cs RSS feed",
+            f"arXiv query endpoint returned HTTP {error.code}. Falling back to the official cs RSS feed.",
             file=sys.stderr,
         )
         rss_text = http_get_text(ARXIV_RSS_URL, {})

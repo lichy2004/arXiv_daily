@@ -87,10 +87,10 @@ class FetchArxivTests(unittest.TestCase):
         self.assertIn("rss.arxiv.org/rss/cs", urlopen.call_args_list[1].args[0].full_url)
         self.assertEqual(papers[0]["paper_id"], "2609.12345")
         self.assertEqual(papers[0]["authors"], ["Alice", "Bob"])
-        self.assertIn("falling back", stderr.getvalue())
+        self.assertIn("falling back", stderr.getvalue().lower())
 
-    def test_fetch_reuses_rss_after_query_endpoint_is_rejected(self):
-        error = HTTPError("https://example.test", 406, "Not Acceptable", {}, io.BytesIO())
+    def test_fetch_reuses_rss_after_query_endpoint_is_rate_limited(self):
+        error = HTTPError("https://example.test", 429, "Rate exceeded", {"Retry-After": "80"}, io.BytesIO())
         rss = """<?xml version="1.0"?>
         <rss xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><item>
           <title>Physical Agent</title><link>https://arxiv.org/abs/2609.12345</link>
@@ -102,10 +102,13 @@ class FetchArxivTests(unittest.TestCase):
         with (
             patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse(rss)]) as urlopen,
             patch("arxiv_daily.fetch_arxiv.sys.stderr", new_callable=io.StringIO),
+            patch("arxiv_daily.fetch_arxiv.time.sleep") as sleep,
         ):
             agent_papers = fetch_arxiv_papers("agent query", 25, ["agent"], cache)
             physical_papers = fetch_arxiv_papers("physical query", 25, ["physical"], cache)
         self.assertEqual(urlopen.call_count, 2)
+        self.assertIn("rss.arxiv.org/rss/cs", urlopen.call_args_list[1].args[0].full_url)
+        sleep.assert_not_called()
         self.assertEqual(agent_papers[0]["paper_id"], "2609.12345")
         self.assertEqual(physical_papers[0]["paper_id"], "2609.12345")
 
