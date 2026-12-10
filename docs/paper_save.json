@@ -1438,6 +1438,28 @@
     "updated_at": "2026-09-29T23:31:00.000+00:00",
     "web_link": ""
   },
+  "2609.38982": {
+    "abstract": "",
+    "arxiv_id": "2609.38982",
+    "authors": [
+      "Jiaheng Hu",
+      "Roberto Martin-Martin",
+      "Peter Stone",
+      "Rocky Duan",
+      "Zhenyu Jiang",
+      "Guanya Shi"
+    ],
+    "categories": [],
+    "category": "",
+    "code_link": "",
+    "notes": "",
+    "paper_link": "https://arxiv.org/abs/2609.38982",
+    "paper_name": "SimEX: Simulation-Integrated Robotics AutoResearch",
+    "published_date": "",
+    "source": "arxiv",
+    "updated_at": "2026-12-10T11:52:00.000Z",
+    "web_link": ""
+  },
   "2609.40137": {
     "abstract": "",
     "arxiv_id": "2609.40137",
@@ -1615,6 +1637,106 @@
     "paper_link": "https://arxiv.org/abs/2610.22471v2",
     "paper_name": "Has GPT-6-Astra Achieved Embodied Intelligence?",
     "published_date": "2026-10-15",
+    "source": "arxiv",
+    "updated_at": "2026-10-20T22:58:00.000+00:00",
+    "web_link": ""
+  },
+  "2610.26765": {
+    "abstract": "",
+    "arxiv_id": "2610.26765",
+    "authors": [
+      "Tianwei Luo",
+      "Yiming He",
+      "Hongjin Wu",
+      "Ting Pan",
+      "Debin Ren",
+      "Haorui Guo",
+      "Junlin Yang",
+      "Yuxin Zuo",
+      "Zhehao Kou",
+      "Kaisen Yang",
+      "Zhuoqun Lai",
+      "Yi Ding",
+      "Jiale Yu",
+      "Yuchen Zhang",
+      "Zijie Qiu",
+      "Haozhan Li",
+      "Ning Ding"
+    ],
+    "categories": [
+      "Dexterous",
+      "Physical"
+    ],
+    "category": "Dexterous",
+    "code_link": "",
+    "notes": "",
+    "paper_link": "https://arxiv.org/abs/2610.26765v1",
+    "paper_name": "HandsOn: A Large-Scale Simulation Benchmark for Generalizable Dexterous Manipulation",
+    "published_date": "2026-10-19",
+    "source": "arxiv",
+    "updated_at": "2026-10-20T22:58:00.000+00:00",
+    "web_link": ""
+  },
+  "2610.26854": {
+    "abstract": "",
+    "arxiv_id": "2610.26854",
+    "authors": [
+      "Jiaming Liu",
+      "Xinghao Zhu",
+      "Yiming Zhang",
+      "Shanghang Zhang",
+      "Yinxi Wang",
+      "Yichu Yang",
+      "Zhuoyang Liu",
+      "Dantong Niu",
+      "Soha Pouya",
+      "Juekun Li",
+      "Yan Chang"
+    ],
+    "categories": [
+      "Dexterous",
+      "Physical"
+    ],
+    "category": "Dexterous",
+    "code_link": "",
+    "notes": "",
+    "paper_link": "https://arxiv.org/abs/2610.26854v3",
+    "paper_name": "Physical Words: A Vocabulary for Structuring Latent Reasoning in Robot Manipulation",
+    "published_date": "2026-10-19",
+    "source": "arxiv",
+    "updated_at": "2026-10-22T23:01:00.000+00:00",
+    "web_link": ""
+  },
+  "2610.26855": {
+    "abstract": "",
+    "arxiv_id": "2610.26855",
+    "authors": [
+      "Tianqi Liu",
+      "Hanfei Zhao",
+      "Qifeng Liang",
+      "Hui En Pang",
+      "Jiarui Xu",
+      "Sayang Mu",
+      "Penghao Qiu",
+      "YingSheng Zhang",
+      "Jun Wang",
+      "Ziang Cao",
+      "Mingze Sun",
+      "Yukang Cao",
+      "Fangzhou Hong",
+      "Zhaoxi Chen",
+      "Ziwei Liu"
+    ],
+    "categories": [
+      "Agent",
+      "Dexterous"
+    ],
+    "category": "Agent",
+    "code_link": "",
+    "notes": "",
+    "paper_link": "https://arxiv.org/abs/2610.26855v1",
+    "paper_name": "Ropedia W0: Scaling Loco-Manipulation World Models across Embodiments with Human Experience",
+    "published_date": "2026-10-19",
     "source": "arxiv",
     "updated_at": "2026-10-20T22:58:00.000+00:00",
     "web_link": ""
