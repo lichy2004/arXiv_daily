@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Dex-DAgger 论文精读，含原文 teaser、方法图和真机实验。">
-<title>Dex-DAgger · 论文精读</title>
+<title>Dex-DAgger · Paper Reading</title>
 <style>
 :root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
 *{box-sizing:border-box}
@@ -30,6 +30,7 @@ figure{margin:.7rem 0 0}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
 figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
 .list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
 .steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
 .steps p{font-size:.92rem;color:var(--muted)}
@@ -58,43 +59,52 @@ footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--bor
       </div>
       <p class="lead">Dex-DAgger 用带力反馈的主动手套，让操作者在策略持续运行时微调机器人手指，并用采集到的纠正轨迹训练 GR00T 2，提高灵巧操作成功率。</p>
     </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>Remote compliant correction.</strong> The glove conveys the running policy’s intended motion and resistance from object contact, so the operator can adjust individual fingers during a grasp.</div>
+          <p class="translation"><strong>远程柔顺纠正。</strong> 手套让操作者感到策略打算怎样移动，以及物体对手指产生的阻力，从而能在抓握过程中单独微调手指。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>A kinematically matched active glove.</strong> Sixteen glove joints map directly to sixteen of SharpaWave’s twenty-two joints. Policy targets, operator commands, and feedback torques share joint coordinates.</div>
+          <p class="translation"><strong>关节一一对应的主动手套。</strong> 手套的 16 个驱动关节与 SharpaWave 的 22 个关节中的 16 个直接对应。策略目标、操作者指令和反馈力矩共用同一套关节坐标。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Learning from corrections on six real-robot tasks.</strong> The authors retrain the policy on corrections collected at states it actually visits and compare the results with additional demonstrations, passive corrections, and takeover DAgger.</div>
+          <p class="translation"><strong>在六项真机任务上验证纠正学习。</strong> 作者在策略实际到达的状态采集纠正轨迹，用其重新训练策略，并与追加示范、被动纠正和接管式 DAgger 比较。</p>
+        </li>
+      </ul>
+      <p class="note">原文定位 · §1、§3.6–3.7</p>
+    </section>
     <section id="teaser">
       <h2>Teaser</h2>
       <figure>
         <a href="teaser.png"><img src="teaser.png" width="1425" height="810" alt="论文图 1。远程纠正、汇总并重新训练、在机器人上部署。"></a>
-        <figcaption>图 1 · 原图及英文图注（PDF 第 1 页）。以手内转动螺丝刀为例，操作者通过主动手套纠正机器人手，策略始终在运行。随后将纠正轨迹并入初始示范，重新训练并部署到真机。点图可放大。</figcaption>
+        <figcaption>Fig. 1 · 以手内转动螺丝刀为例，操作者通过主动手套纠正机器人手，策略始终在运行。随后将纠正轨迹并入初始示范，重新训练并部署到真机。点图可放大。</figcaption>
       </figure>
     </section>
     <section id="pipeline">
       <h2>Pipeline</h2>
       <figure>
         <a href="pipeline.png"><img src="pipeline.png" loading="lazy" width="1425" height="822" alt="论文图 2。策略目标和机器人接触产生的两路力矩相加，反馈到主动手套。"></a>
-        <figcaption>图 2 · 原图及英文图注（PDF 第 4 页）。平时策略控制机器手，手套跟随策略目标。介入时，手套给出关节指令，同时把朝向策略目标的力矩与反映接触的力矩相加，反馈到操作者的手指。图中以食指一个关节示意，同样的控制律用于配对的 16 个关节。点图可放大。</figcaption>
+        <figcaption>Fig. 2 · 平时策略控制机器手，手套跟随策略目标。介入时，手套给出关节指令，同时把朝向策略目标的力矩与反映接触的力矩相加，反馈到操作者的手指。图中以食指一个关节示意，同样的控制律用于配对的 16 个关节。点图可放大。</figcaption>
       </figure>
     </section>
-    <section id="contributions">
-      <h2>主要贡献</h2>
-      <ul class="list">
-        <li><strong>远程柔顺纠正。</strong> 操作者可以保持机器手与物体接触，只调整快要出错的手指。手套让人感到策略正往哪里动，以及物体何时阻挡手指。</li>
-        <li><strong>关节一一对应的主动手套。</strong> 手套的 16 个驱动关节与 SharpaWave 的 22 个关节中的 16 个对应，策略目标、人给的指令和反馈力矩都在同一关节坐标中传递，省去在线重定向。</li>
-        <li><strong>在策略实际经历的状态采集数据。</strong> 将机器人即将失败时的人类纠正纳入训练，并在工具使用、手内操作和插入等六项真机任务上与等量示范、被动纠正和接管式 DAgger 比较。</li>
-      </ul>
-      <p class="note">原文定位 · §1、§3.6–3.7</p>
-    </section>
     <section id="method">
-      <h2>方法</h2>
+      <h2>Method</h2>
       <div class="steps">
-        <div><h3>同步策略目标</h3><p>GR00T 2 给出机器人手的目标关节角，机器手执行，手套跟随同一目标。遇到物体时，目标关节角与实测角度之间的差仍能维持抓握压力。</p></div>
-        <div><h3>介入与交回</h3><p>按键后，手套控制配对关节。策略继续计算目标，手套用虚拟弹簧和阻尼传回策略意图，再叠加由关节位置偏差估计的接触反馈。操作者逐步放松，待手套接近策略目标后交还控制。</p></div>
-        <div><h3>汇总纠正并训练</h3><p>记录观测和实际发送给机器手的关节指令。每项任务新增 20 段轨迹，和初始示范一起训练。相对示范步，介入步采样权重为 4，新增轨迹中的策略自主执行步为 0.5。</p></div>
+        <div><h3>Policy Synchronization</h3><p>GR00T 2 给出机器人手的目标关节角，机器手执行，手套跟随同一目标。遇到物体时，目标关节角与实测角度之间的差仍能维持抓握压力。</p></div>
+        <div><h3>Intervention and Hand-Back</h3><p>按键后，手套控制配对关节。策略继续计算目标，手套用虚拟弹簧和阻尼传回策略意图，再叠加由关节位置偏差估计的接触反馈。操作者逐步放松，待手套接近策略目标后交还控制。</p></div>
+        <div><h3>Data Aggregation and Retraining</h3><p>记录观测和实际发送给机器手的关节指令。每项任务新增 20 段轨迹，和初始示范一起训练。相对示范步，介入步采样权重为 4，新增轨迹中的策略自主执行步为 0.5。</p></div>
       </div>
       <p class="note">原文定位 · §3.1–3.5、§3.7、算法 1</p>
     </section>
     <section id="results">
-      <h2>实验结论</h2>
+      <h2>Experiment</h2>
       <p>在配备 SharpaWave 的同一套机器人和 GR00T 2 上，每项任务做一轮纠正后，六项任务的平均端到端成功率提高了 <strong>40 个百分点</strong>，九项判据均有改善，增幅为 20–60 个百分点。</p>
       <table>
-        <thead><tr><th scope="col">方法</th><th scope="col">平均端到端成功率</th></tr></thead>
+        <thead><tr><th scope="col">Method</th><th scope="col">Avg. End-to-End Success</th></tr></thead>
         <tbody>
           <tr><th scope="row">基础策略</th><td>29%</td></tr>
           <tr><th scope="row">追加等量示范</th><td>30%</td></tr>
@@ -104,14 +114,14 @@ footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--bor
         </tbody>
       </table>
       <p class="note">图 6 每根柱对应 20 次试验，六项任务平均值取每项任务的最后一道判据。某基线无法采集纠正数据时，论文以该任务的基础策略与等量示范结果中较高者补入均值。</p>
-      <p><strong>交回控制更平滑。</strong> 同款主动手套的对照保留了同步和接触反馈，主要差别在于介入时是否继续提供策略意图反馈。在独立拧螺丝实验中，交回控制时全 22 关节的 RMS 指令误差从接管式 DAgger 的 <strong>10.12°</strong> 降到 <strong>3.19°</strong>。</p>
-      <p><strong>适用范围。</strong> 论文验证了一种机器人手、一类策略和一轮纠正。比较按采集轨迹数对齐，尚未衡量相同人工时间下的收益。关节配对需要针对具体手型设计。</p>
+      <p><strong>Smoother Hand-Back.</strong> 同款主动手套的对照保留了同步和接触反馈，主要差别在于介入时是否继续提供策略意图反馈。在独立拧螺丝实验中，交回控制时全 22 关节的 RMS 指令误差从接管式 DAgger 的 <strong>10.12°</strong> 降到 <strong>3.19°</strong>。</p>
+      <p><strong>Limitations.</strong> 论文验证了一种机器人手、一类策略和一轮纠正。比较按采集轨迹数对齐，尚未衡量相同人工时间下的收益。关节配对需要针对具体手型设计。</p>
       <p class="note">原文定位 · §4.2、§5、图 6、表 2、§6</p>
     </section>
   </article>
 </main>
 <footer>
-  图 1、图 2 截自 Alvin Zhu 等人的 <a href="https://arxiv.org/abs/2612.10550v1">arXiv v1</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），保留了原图和英文图注。
+  图 1、图 2 截自 Alvin Zhu 等人的 <a href="https://arxiv.org/abs/2612.10550v1">arXiv v1</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。
 </footer>
 </body>
 </html>
