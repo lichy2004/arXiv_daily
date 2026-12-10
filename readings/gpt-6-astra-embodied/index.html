@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Has GPT-6-Astra Achieved Embodied Intelligence? · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.7rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
+.steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
+.steps p{font-size:.92rem;color:var(--muted)}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2610.22471">
+<main>
+  <article>
+    <div class="intro">
+      <div class="eyebrow">arXiv:2610.22471v2</div>
+      <h1>Has GPT-6-Astra Achieved Embodied Intelligence?</h1>
+      <p class="metadata">Joint Research Team</p>
+      
+      <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2610.22471v2">Paper</a><a href="https://www.sensenova.ai/has-gpt-6-astra-achieved-embodied-intelligence">Project</a><a href="https://github.com/jianzhou0420/AgentCanvas">Code</a></div>
+      <p class="lead">这份报告用 12 个仿真基准和 8 套真机配置，检验 GPT-6-Astra 的直接控制、上下文学习与双层控制各自能做到什么。</p>
+    </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>A probe of standalone capability.</strong> A common evaluation protocol gives the model access to study material and explicitly varies execution budget.</div>
+          <p class="translation">让模型先研究训练集示范，再改变执行预算，检验这些条件下的模型能力上限。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Separate reasoning from low-level execution.</strong> The report compares direct control with an agentic harness and separates simulated benchmark ability from deployment cost.</div>
+          <p class="translation">比较直接控制和高层推理配合低层控制的效果，并单独考察真机的数据和时间开销。</p>
+        </li>
+      </ul>
+    </section>
+    <section id="teaser">
+      <h2>Teaser</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2610.22471v2/teaser.png"><img src="https://arxiv.org/html/2610.22471v2/teaser.png" width="1302" height="397" alt="Fig. 1 · 总览 12 个基准。看数字前先确认使用了何种示范、执行预算和控制接口。"></a>
+        <figcaption>Fig. 1 · 总览 12 个基准。看数字前先确认使用了何种示范、执行预算和控制接口。</figcaption>
+      </figure>
+    </section>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <a href="pipeline-schematic.svg"><img src="pipeline-schematic.svg" loading="lazy" width="700" height="385" alt="流程示意 · 根据 v2 的评测协议整理。知识包先冻结，再进入测试。"></a>
+        <figcaption>流程示意 · 根据 v2 的评测协议整理。知识包先冻结，再进入测试。</figcaption>
+      </figure>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <p>从训练集示范制作上下文知识包，在测试前冻结，对留出任务改变步数预算。另测不同动作表示与高层规划、低层连续控制的组合，最后验证多套真机配置。</p>
+
+      <p class="note">原文定位 · §2–4</p>
+    </section>
+    <section id="results">
+      <h2>Experiment</h2>
+      <div class="takeaways">
+        <div>
+          <p><strong>高分依赖测试协议。</strong> 长执行预算和训练示范能显著改善不少基准结果。跨论文比较应对齐可用示范、动作接口与步数限制。</p>
+          <p class="note">原文定位 · §2</p>
+        </div>
+        <div>
+          <p><strong>真机瓶颈集中在时间和恢复。</strong> 高层推理和低层控制的闭环配合有效，但增加推理和执行开销。真机有不可逆失败，耗时和失败恢复应与最终成功率一起评估。</p>
+          <p class="note">原文定位 · §3–4，Conclusion</p>
+        </div>
+      </div>
+      <figure>
+        <a href="https://arxiv.org/html/2610.22471v2/fig7_failure_cases_v9.png"><img src="https://arxiv.org/html/2610.22471v2/fig7_failure_cases_v9.png" loading="lazy" width="805" height="418" alt="原文失败案例 · 观察状态核查、过程保持和失败恢复在哪些环节出问题。"></a>
+        <figcaption>原文失败案例 · 观察状态核查、过程保持和失败恢复在哪些环节出问题。</figcaption>
+      </figure>
+    </section>
+  </article>
+</main>
+<footer>阅读依据与原图：<a href="https://arxiv.org/html/2610.22471v2">arXiv 原文 2610.22471v2</a>。</footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

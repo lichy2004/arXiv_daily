@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.7rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
+.steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
+.steps p{font-size:.92rem;color:var(--muted)}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2612.09718">
+<main>
+  <article>
+    <div class="intro">
+      <div class="eyebrow">arXiv:2612.09718v1</div>
+      <h1>DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data</h1>
+      <p class="metadata">Ruowen Zhao、Rongxu Cui、Jingrui Pang、Zuyan Liu、Jiangfeng Liu、Jiahui Tian、Shuhe Huang、Chengwen Zhang、Chendong Xiang、Kai Ma、Hengkai Tan、Jun Zhu</p>
+      <div class="orgs" aria-label="作者机构"><span>Tsinghua University</span><span>ShengShu</span></div>
+      <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2612.09718v1">Paper</a><a href="https://zhaorw02.github.io/DexWAM">Project</a><a href="https://github.com/zhaorw02/DexWAM">Code</a></div>
+      <p class="lead">DexWAM 把超过 5 万小时的第一视角人类视频整理成视频与机器人动作配对的训练数据，再用少量真机数据后训练出双手灵巧控制策略。</p>
+    </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>Curated egocentric pretraining.</strong> Curation and retargeting turn noisy human video into aligned supervision for dexterous actions.</div>
+          <p class="translation">把人类视频筛选、重定向并对齐，让人手操作不仅提供画面，还能作为机器人动作的训练信号。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Joint prediction and robot adaptation.</strong> The model learns future video and action together, then adapts to head and wrist cameras for real execution.</div>
+          <p class="translation">联合预测未来视频与动作，并通过多视角后训练适配真机上头部与腕部相机。</p>
+        </li>
+      </ul>
+    </section>
+    <section id="teaser">
+      <h2>Teaser</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2612.09718v1/teaser.png"><img src="https://arxiv.org/html/2612.09718v1/teaser.png" width="1814" height="772" alt="Fig. 1 · 从第一视角人类视频到双手真机策略，预训练与后训练负责补齐不同的数据缺口。"></a>
+        <figcaption>Fig. 1 · 从第一视角人类视频到双手真机策略，预训练与后训练负责补齐不同的数据缺口。</figcaption>
+      </figure>
+    </section>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2612.09718v1/framework.png"><img src="https://arxiv.org/html/2612.09718v1/framework.png" loading="lazy" width="1419" height="703" alt="Fig. 4 · 看 Video DiT 与 Action DiT 如何配合，语言和多视角观测提供条件。"></a>
+        <figcaption>Fig. 4 · 看 Video DiT 与 Action DiT 如何配合，语言和多视角观测提供条件。</figcaption>
+      </figure>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <p>先筛除跳变、遮挡与不合适的相机运动，将手部关键点映射到机器人手，并对齐动作与视觉；分阶段学习人类视频和视频–动作预测；真机后训练分别编码头、腕视角，随机丢弃腕视角，并在训练时模拟实时动作分块衔接。</p>
+      <figure>
+        <a href="https://arxiv.org/html/2612.09718v1/pipeline.png"><img src="https://arxiv.org/html/2612.09718v1/pipeline.png" loading="lazy" width="2041" height="703" alt="Fig. 3 · 先筛手和相机轨迹连续性，再重定向并检查对齐质量，最后补充分层语言标签。"></a>
+        <figcaption>Fig. 3 · 先筛手和相机轨迹连续性，再重定向并检查对齐质量，最后补充分层语言标签。</figcaption>
+      </figure>
+      <p class="note">原文定位 · §3–4，图 3–4</p>
+    </section>
+    <section id="results">
+      <h2>Experiment</h2>
+      <div class="takeaways">
+        <div>
+          <p><strong>预训练对多阶段操作尤其有用。</strong> 同一论文的真机对照中，物体分类的最终成功率从无预训练的 0% 升到全量预训练的 65%，OpenWAM-α 为 40%；翻盒从 5% 升到 45%，说明困难接触任务仍有明显余量。</p>
+          <p class="note">原文定位 · §5.2，表 1</p>
+        </div>
+        <div>
+          <p><strong>相机配置是迁移的一部分。</strong> 分别编码视角并加入腕部视角 dropout 的完整方案，在作者的视角消融中优于直接拼图或省略腕部观测的设置。</p>
+          <p class="note">原文定位 · §5.4，图 7</p>
+        </div>
+      </div>
+      <figure>
+        <a href="https://arxiv.org/html/2612.09718v1/task.png"><img src="https://arxiv.org/html/2612.09718v1/task.png" loading="lazy" width="1618" height="688" alt="Fig. 5 · 五项真机任务同时包含精细控制、接触、多指协调和长程执行。"></a>
+        <figcaption>Fig. 5 · 五项真机任务同时包含精细控制、接触、多指协调和长程执行。</figcaption>
+      </figure>
+    </section>
+  </article>
+</main>
+<footer>阅读依据与原图：<a href="https://arxiv.org/html/2612.09718v1">arXiv 原文 2612.09718v1</a>。</footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

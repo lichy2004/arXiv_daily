@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>3D Manipulation Sketches Make Robot Data Generation Controllable · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.7rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
+.steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
+.steps p{font-size:.92rem;color:var(--muted)}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2612.01057">
+<main>
+  <article>
+    <div class="intro">
+      <div class="eyebrow">arXiv:2612.01057v1</div>
+      <h1>3D Manipulation Sketches Make Robot Data Generation Controllable</h1>
+      <p class="metadata">Yangtao Chen、Chuan Mao、Zijun Pan、Hongyu Duan、Ziheng Xi、Sipeng Zheng、Haiweng Xu、Chaoyi Xu、Yanwei Fu、Yong-Lu Li、Zongqing Lu</p>
+      <div class="orgs" aria-label="作者机构"><span>Fudan University</span><span>Peking University</span><span>BeingBeyond</span><span>Shanghai Innovation Institute</span><span>Shanghai Jiao Tong University</span><span>Tsinghua University</span></div>
+      <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2612.01057v1">Paper</a><a href="https://research.beingbeyond.com/sketch">Project</a></div>
+      <p class="lead">Sketch 用可编辑的 3D 物体代理和手部路标控制人类视频生成，再用同一份几何恢复可执行的机器人示范。</p>
+    </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>One sketch serves two stages.</strong> The editable scene guides image generation and provides metric geometry for recovering actions.</div>
+          <p class="translation">同一草图既指定生成视频里的互动，又为后续动作恢复提供可量化的物体表面和轨迹。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Contact-constrained demonstration synthesis.</strong> Alignment and contact refinement produce synchronized robot observations, states and actions.</div>
+          <p class="translation">重新对齐生成视频与草图，再优化接触、抓取和机器人运动，产出同步的观察、状态和动作。</p>
+        </li>
+      </ul>
+    </section>
+    <section id="teaser">
+      <h2>Teaser</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2612.01057v1/figures/teaserv4.jpg"><img src="https://arxiv.org/html/2612.01057v1/figures/teaserv4.jpg" width="2140" height="981" alt="Fig. 1 · 左侧草图可以编辑互动，右侧从生成的人类视频恢复机器人轨迹。"></a>
+        <figcaption>Fig. 1 · 左侧草图可以编辑互动，右侧从生成的人类视频恢复机器人轨迹。</figcaption>
+      </figure>
+    </section>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2612.01057v1/figures/methodv3.jpg"><img src="https://arxiv.org/html/2612.01057v1/figures/methodv3.jpg" loading="lazy" width="2260" height="1154" alt="Fig. 2 · 草图引导视频、视频恢复手物交互、再合成机器人动作和观测。"></a>
+        <figcaption>Fig. 2 · 草图引导视频、视频恢复手物交互、再合成机器人动作和观测。</figcaption>
+      </figure>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <p>先用少量平面近似物体，用移动球标记手的路径。生成视频后估计手轨迹，对草图与视频做时间对齐，以物体表面和目标接触修正手物关系，再通过抓取和运动优化合成机器人的训练观测。</p>
+      <figure>
+        <a href="https://arxiv.org/html/2612.01057v1/spatial_alignment.png"><img src="https://arxiv.org/html/2612.01057v1/spatial_alignment.png" loading="lazy" width="815" height="70" alt="Fig. 4 · 看重投影的草图物体怎样与视频中的杯子和纸张对齐。"></a>
+        <figcaption>Fig. 4 · 看重投影的草图物体怎样与视频中的杯子和纸张对齐。</figcaption>
+      </figure>
+      <p class="note">原文定位 · §3，图 2</p>
+    </section>
+    <section id="results">
+      <h2>Experiment</h2>
+      <div class="takeaways">
+        <div>
+          <p><strong>视频可控与轨迹可执行要分别测。</strong> 运动条件命中率为 70.31%，纯文本基线为 9.11%（每方法 384 个请求）；仿真轨迹重放为 40.3%，最强对照为 18.1%（72 个案例）。高命中率并不等同于高重放成功率。</p>
+          <p class="note">原文定位 · §4.2</p>
+        </div>
+        <div>
+          <p><strong>布局覆盖能帮下游策略。</strong> 在五项真机任务和相同训练更新预算下，把合成示范从 216 增至 648 并扩大布局覆盖，π₀.₅ 成功率从 23% 到 41%。这个条件同时改变了规模与布局多样性。</p>
+          <p class="note">原文定位 · §4.2，§5</p>
+        </div>
+      </div>
+      <figure>
+        <a href="https://arxiv.org/html/2612.01057v1/figures/control-comparison.jpg"><img src="https://arxiv.org/html/2612.01057v1/figures/control-comparison.jpg" loading="lazy" width="1445" height="1089" alt="Fig. 3 · 对比文字条件与草图条件下杯子抓取的帧序列。"></a>
+        <figcaption>Fig. 3 · 对比文字条件与草图条件下杯子抓取的帧序列。</figcaption>
+      </figure>
+    </section>
+  </article>
+</main>
+<footer>阅读依据与原图：<a href="https://arxiv.org/html/2612.01057v1">arXiv 原文 2612.01057v1</a>。</footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.7rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
+.steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
+.steps p{font-size:.92rem;color:var(--muted)}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2611.10410">
+<main>
+  <article>
+    <div class="intro">
+      <div class="eyebrow">arXiv:2611.10410v1</div>
+      <h1>SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity</h1>
+      <p class="metadata">Qiyang Yan、Yulin Liu、Akash Sharma、Haozhi Qi、Guanya Shi、C. Karen Liu</p>
+      <div class="orgs" aria-label="作者机构"><span>Amazon FAR</span><span>UC San Diego</span><span>University of Chicago</span><span>Carnegie Mellon University</span><span>Stanford University</span></div>
+      <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2611.10410v1">Paper</a><a href="https://simduoreal.github.io/">Project</a></div>
+      <p class="lead">SimDuoReal 只用物体位姿目标来奖励双手策略，借由不同仿真场景学出换抓、交接等行为，再蒸馏成一个可以直接上真机的策略。</p>
+    </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>A shared object-centric reward.</strong> Different simulation scenarios encourage different coordination behaviors under the same object-pose objective.</div>
+          <p class="translation">改变物体目标的取样区域来诱导不同协作方式，训练一直使用同一个以物体为中心的奖励。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Refine and compose experts.</strong> Transition-state training, DAgger and reinforcement learning combine several specialists into one deployable policy.</div>
+          <p class="translation">在交接等过渡状态精炼专家，再通过 DAgger 和强化学习训练一个能组合这些行为的策略。</p>
+        </li>
+      </ul>
+    </section>
+    <section id="teaser">
+      <h2>Teaser</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2611.10410v1/behaviors.png"><img src="https://arxiv.org/html/2611.10410v1/behaviors.png" width="2043" height="738" alt="Fig. 4 · 真机里的交接与手内调整来自物体目标约束，图中可以看到双手如何分工。"></a>
+        <figcaption>Fig. 4 · 真机里的交接与手内调整来自物体目标约束，图中可以看到双手如何分工。</figcaption>
+      </figure>
+    </section>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2611.10410v1/system_overview_1.png"><img src="https://arxiv.org/html/2611.10410v1/system_overview_1.png" loading="lazy" width="2047" height="693" alt="Fig. 1 · 共享物体表示，分别练不同目标区域的专家，然后合并并部署。"></a>
+        <figcaption>Fig. 1 · 共享物体表示，分别练不同目标区域的专家，然后合并并部署。</figcaption>
+      </figure>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <p>在仿真里给不同专家不同的目标范围，使单手操作和双手交接在策略中自然出现；采样过渡状态进行训练，再把专家蒸馏并用 RL 改善统一策略。</p>
+      <figure>
+        <a href="https://arxiv.org/html/2611.10410v1/figs/representation.png"><img src="https://arxiv.org/html/2611.10410v1/figs/representation.png" loading="lazy" width="1246" height="771" alt="Fig. 2 · 物体的目标和当前表示是不同协作行为共用的输入。"></a>
+        <figcaption>Fig. 2 · 物体的目标和当前表示是不同协作行为共用的输入。</figcaption>
+      </figure>
+      <p class="note">原文定位 · §III</p>
+    </section>
+    <section id="results">
+      <h2>Experiment</h2>
+      <div class="takeaways">
+        <div>
+          <p><strong>交接是能量化的能力收益。</strong> 仿真扫码中，支持交接的策略为 85.0%，两个不能交接的单臂策略为 60.4%；收益来自这项任务中的跨手协调需求。</p>
+          <p class="note">原文定位 · §IV</p>
+        </div>
+        <div>
+          <p><strong>同一策略能覆盖几类真机任务。</strong> 对未见物体的四项真机任务，共 80 次试验成功 61 次，且没有做任务专属微调。这是所测任务和感知配置内的证据。</p>
+          <p class="note">原文定位 · §IV，真机结果</p>
+        </div>
+      </div>
+
+    </section>
+  </article>
+</main>
+<footer>阅读依据与原图：<a href="https://arxiv.org/html/2611.10410v1">arXiv 原文 2611.10410v1</a>。</footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

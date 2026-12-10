@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.7rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
+.steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
+.steps p{font-size:.92rem;color:var(--muted)}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2611.39453">
+<main>
+  <article>
+    <div class="intro">
+      <div class="eyebrow">arXiv:2611.39453v1</div>
+      <h1>Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation</h1>
+      <p class="metadata">Zijian Xiao、Jinkun Hao、Yibin Liu、Zipeng Ye、Zilin Zhou、Zihan Gao、Yuchen Xie、Ran Yi</p>
+      <div class="orgs" aria-label="作者机构"><span>Shanghai Jiao Tong University</span><span>Meituan</span><span>National University of Singapore</span><span>Tsinghua University</span></div>
+      <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2611.39453v1">Paper</a><a href="https://orangerangeangenge.github.io/Demo2Skill/">Project</a><a href="https://github.com/OrangeRangeAngeNge/Demo2Skill">Code</a></div>
+      <p class="lead">Demo2Skill 让智能体把人类第一视角演示变成可编辑的仿真场景、经验证的机器人轨迹和可以再次调用的灵巧技能。</p>
+    </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>Editable and verified simulation.</strong> The agent refines a scene with editable code and checks whether its objects are interactable in simulation.</div>
+          <p class="translation">将视频重建成可编辑、可交互的场景，并在仿真里校验物体能否按任务要求使用。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Reusable dexterous skills.</strong> Contact-aware retargeting produces executable motions and replayable procedures for skill reuse or policy training.</div>
+          <p class="translation">以接触目标为约束重定向演示，保留可复用程序，也可从成功轨迹采集策略训练数据。</p>
+        </li>
+      </ul>
+    </section>
+    <section id="teaser">
+      <h2>Teaser</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2611.39453v1/demo2skill-teaser.png"><img src="https://arxiv.org/html/2611.39453v1/demo2skill-teaser.png" width="840" height="419" alt="Fig. 1 · 人类演示进入仿真后产生真机轨迹和可复用技能。"></a>
+        <figcaption>Fig. 1 · 人类演示进入仿真后产生真机轨迹和可复用技能。</figcaption>
+      </figure>
+    </section>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2611.39453v1/hand_pipeline_new.png"><img src="https://arxiv.org/html/2611.39453v1/hand_pipeline_new.png" loading="lazy" width="1667" height="709" alt="Fig. 3 · 智能体先拆解演示操作和接触目标，再重定向、仿真微调并扩增技能。"></a>
+        <figcaption>Fig. 3 · 智能体先拆解演示操作和接触目标，再重定向、仿真微调并扩增技能。</figcaption>
+      </figure>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <p>从视频定位对象并恢复度量场景，按演示顺序规划手的角色和接触目标；以视频里的腕和手指运动初始化，在仿真里检查物体是否真正达成目标；用验证过的轨迹直接执行、扩增成功示范或封装技能。</p>
+      <figure>
+        <a href="https://arxiv.org/html/2611.39453v1/pipeline_real2sim_agentic.png"><img src="https://arxiv.org/html/2611.39453v1/pipeline_real2sim_agentic.png" loading="lazy" width="2040" height="1067" alt="Fig. 2 · 比较渲染和真实观测，反复修正 Blender 资产，再用 MuJoCo 验证交互。"></a>
+        <figcaption>Fig. 2 · 比较渲染和真实观测，反复修正 Blender 资产，再用 MuJoCo 验证交互。</figcaption>
+      </figure>
+      <p class="note">原文定位 · §3.1–3.3</p>
+    </section>
+    <section id="results">
+      <h2>Experiment</h2>
+      <div class="takeaways">
+        <div>
+          <p><strong>仅看跟踪误差会错过更重要的任务完成差异。</strong> OakInk2 上为 23/25 对 22/25，差距是一条序列；EgoDex 的 12 条仿真执行中为 83.3% 对 50.0%，改进更明显。</p>
+          <p class="note">原文定位 · §4.3，表 2–3</p>
+        </div>
+        <div>
+          <p><strong>同一轨迹可以服务不同下游。</strong> 作者展示了直接真机重放、用仿真数据训练 π₀.₅，以及智能体重用已验证技能。三组实验回答的是不同问题。</p>
+          <p class="note">原文定位 · §4.4–4.6</p>
+        </div>
+      </div>
+      <figure>
+        <a href="https://arxiv.org/html/2611.39453v1/real2sim2real.png"><img src="https://arxiv.org/html/2611.39453v1/real2sim2real.png" loading="lazy" width="1874" height="987" alt="Fig. 5 · 展示仿真轨迹迁移到真机的抓取、双手和手内操作。"></a>
+        <figcaption>Fig. 5 · 展示仿真轨迹迁移到真机的抓取、双手和手内操作。</figcaption>
+      </figure>
+    </section>
+  </article>
+</main>
+<footer>阅读依据与原图：<a href="https://arxiv.org/html/2611.39453v1">arXiv 原文 2611.39453v1</a>。</footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

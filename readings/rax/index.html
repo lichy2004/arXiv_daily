@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Scaling Online Exploration for Robot Agents · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.7rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
+.steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
+.steps p{font-size:.92rem;color:var(--muted)}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2610.22496">
+<main>
+  <article>
+    <div class="intro">
+      <div class="eyebrow">arXiv:2610.22496v1</div>
+      <h1>Scaling Online Exploration for Robot Agents</h1>
+      <p class="metadata">Runhan Huang、Xiangcheng Zhang、Haoyu Chen、Yitong Li、Yen-Jen Wang、Bohan Lyu、Haotian Ye、Chuye Hong、Yixuan Wang、Chloe Su、Haoyu Xiong、Yangzhen Wu、Enze Xie、Travis Manderson、Stefano Ermon、Pieter Abbeel、Antonio Torralba、Dawn Song、Weirui Ye、Yilun Du</p>
+      <div class="orgs" aria-label="作者机构"><span>Harvard University</span><span>NVIDIA</span><span>UC Berkeley</span><span>MIT</span><span>Stanford University</span></div>
+      <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2610.22496v1">Paper</a><a href="https://robot-agent-exploration.com/">Project</a></div>
+      <p class="lead">RAX 让冻结的编码模型通过与仿真或真机在线交互试错，把能完成任务的感知、规划和控制流程写成可复用程序。</p>
+    </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>Online experience as supervision.</strong> A coding agent explores with environment feedback and writes executable programs without action demonstrations.</div>
+          <p class="translation">用环境反馈驱动在线试错，保留能直接运行的控制程序，省去动作示范。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Separate exploration from fast execution.</strong> Compiled programs package the full perception–planning–control loop and can be composed for later tasks.</div>
+          <p class="translation">探索时由模型写和改，执行时运行编好的闭环程序；已获得的技能还可组成更长的任务。</p>
+        </li>
+      </ul>
+    </section>
+    <section id="teaser">
+      <h2>Teaser</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2610.22496v1/teaser_v2.png"><img src="https://arxiv.org/html/2610.22496v1/teaser_v2.png" width="1248" height="862" alt="Fig. 1 · 同一套探索方式跨单臂、双臂、灵巧手和移动平台。"></a>
+        <figcaption>Fig. 1 · 同一套探索方式跨单臂、双臂、灵巧手和移动平台。</figcaption>
+      </figure>
+    </section>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2610.22496v1/architecture_loop.png"><img src="https://arxiv.org/html/2610.22496v1/architecture_loop.png" loading="lazy" width="1400" height="699" alt="Fig. 2 · 模型在工具接口上试错，通过反馈改写代码，再将可靠执行程序留下。"></a>
+        <figcaption>Fig. 2 · 模型在工具接口上试错，通过反馈改写代码，再将可靠执行程序留下。</figcaption>
+      </figure>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <p>先读任务和工具接口，反复观察、编写和执行代码，用反馈更新假设与程序。通过统一接口访问不同机器人，后端仍承担感知、控制与平台约束。</p>
+      <figure>
+        <a href="https://arxiv.org/html/2610.22496v1/articulation.png"><img src="https://arxiv.org/html/2610.22496v1/articulation.png" loading="lazy" width="753" height="386" alt="Fig. 3 · 真机铰接物体的几何理解与规划示例。"></a>
+        <figcaption>Fig. 3 · 真机铰接物体的几何理解与规划示例。</figcaption>
+      </figure>
+      <p class="note">原文定位 · §3–4</p>
+    </section>
+    <section id="results">
+      <h2>Experiment</h2>
+      <div class="takeaways">
+        <div>
+          <p><strong>探索多样性可以替代一部分示范供给。</strong> 论文报告五个仿真基准平均领先各自最强对照 37.4 个百分点，随着探索预算增加，未见环境表现也改善。</p>
+          <p class="note">原文定位 · §实验，附录基准汇总</p>
+        </div>
+        <div>
+          <p><strong>真机展示验证了可行性。</strong> 不同平台展示了铰接物体、高精度和长程任务。此结果依赖可用的感知及控制接口，也需要在线探索时间。</p>
+          <p class="note">原文定位 · 真机实验与限制</p>
+        </div>
+      </div>
+      <figure>
+        <a href="https://arxiv.org/html/2610.22496v1/rby1.png"><img src="https://arxiv.org/html/2610.22496v1/rby1.png" loading="lazy" width="1248" height="847" alt="Fig. 5 · 在 RB-Y1 上用早先获得的技能组成更长的任务。"></a>
+        <figcaption>Fig. 5 · 在 RB-Y1 上用早先获得的技能组成更长的任务。</figcaption>
+      </figure>
+    </section>
+  </article>
+</main>
+<footer>阅读依据与原图：<a href="https://arxiv.org/html/2610.22496v1">arXiv 原文 2610.22496v1</a>。</footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>EgoStudy: How Does Scaling Egocentric Data Affect VLA and WAM Pretraining? · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{color:var(--ink);font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.7rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:white}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
+.steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
+.steps p{font-size:.92rem;color:var(--muted)}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2611.30490">
+<main>
+  <article>
+    <div class="intro">
+      <div class="eyebrow">arXiv:2611.30490v1</div>
+      <h1>EgoStudy: How Does Scaling Egocentric Data Affect VLA and WAM Pretraining?</h1>
+      <p class="metadata">Puzhen Yuan、Yanjiang Guo、Yichen Liu、Xiang Zhu、Qingzhou Lu、Chenxin Liu、Tun Ban、Haodong Yan、Zhide Zhong、Jianyu Chen</p>
+      <div class="orgs" aria-label="作者机构"><span>Tsinghua University</span><span>Shanghai Qi Zhi Institute</span><span>Shanghai Jiao Tong University</span><span>HKUST (GZ)</span></div>
+      <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2611.30490v1">Paper</a><a href="https://puzhenyuan.github.io/EgoStudy-website">Project</a></div>
+      <p class="lead">EgoStudy 固定机器人数据和训练预算，再改变人类第一视角数据的规模与处理方式，比较 VLA 和 WAM 各自从中学到了什么。</p>
+    </div>
+    <section id="contributions">
+      <h2>Contribution</h2>
+      <ul class="list">
+        <li>
+          <div lang="en"><strong>Controlled human-data scaling.</strong> Robot exposure and optimization are held fixed while human-data scale and composition change.</div>
+          <p class="translation">固定机器人样本暴露量和优化预算，分别检验人类数据规模、来源、片段完整度和标注。</p>
+        </li>
+        <li>
+          <div lang="en"><strong>Action components and model families are compared separately.</strong> The study measures wrist and finger predictions and compares how VLA and WAM benefit at different scales.</div>
+          <p class="translation">将腕部平移、其他动作分量和手指运动分开评估，再比较两类模型的缩放趋势。</p>
+        </li>
+      </ul>
+    </section>
+    <section id="teaser">
+      <h2>Teaser</h2>
+      <figure>
+        <a href="https://arxiv.org/html/2611.30490v1/EgoStudy_teaser_v4.png"><img src="https://arxiv.org/html/2611.30490v1/EgoStudy_teaser_v4.png" width="1358" height="736" alt="Fig. 1 · 固定机器人数据，横向比较人类数据增多后各动作分量的误差。"></a>
+        <figcaption>Fig. 1 · 固定机器人数据，横向比较人类数据增多后各动作分量的误差。</figcaption>
+      </figure>
+    </section>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <a href="pipeline-schematic.svg"><img src="pipeline-schematic.svg" loading="lazy" width="700" height="385" alt="流程示意 · 根据 §3 整理。人类数据是实验变量，机器人训练暴露量保持固定。"></a>
+        <figcaption>流程示意 · 根据 §3 整理。人类数据是实验变量，机器人训练暴露量保持固定。</figcaption>
+      </figure>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <p>将人类及双手机器人数据归一到共享动作表示，对人类数据分规模采样；分别改变语义完整性、字幕细节和来源组合，并在机器人留出数据上按动作分量评估。</p>
+      <figure>
+        <a href="https://arxiv.org/html/2611.30490v1/data_examples.png"><img src="https://arxiv.org/html/2611.30490v1/data_examples.png" loading="lazy" width="402" height="236" alt="Fig. 2 · 人手和不同机器人映射到共享动作空间，红点与箭头表示位置和方向。"></a>
+        <figcaption>Fig. 2 · 人手和不同机器人映射到共享动作空间，红点与箭头表示位置和方向。</figcaption>
+      </figure>
+      <p class="note">原文定位 · §3–4</p>
+    </section>
+    <section id="results">
+      <h2>Experiment</h2>
+      <div class="takeaways">
+        <div>
+          <p><strong>规模收益首先体现在手腕平移。</strong> 增加人类数据更稳定地改善末端平移。手指细粒度动作的变化更有限，增加人类视频量仍要和更可靠的手部监督结合。</p>
+          <p class="note">原文定位 · §4.1、§4.3</p>
+        </div>
+        <div>
+          <p><strong>低数据和高数据下的模型选择可以不同。</strong> 实验中的 WAM 在人类数据少时表现较好，VLA 随数据增加的收益更大。完整片段、详细字幕和多样来源能改善迁移；这里主要考察离线预测误差。</p>
+          <p class="note">原文定位 · §4.2、§4.4</p>
+        </div>
+      </div>
+
+    </section>
+  </article>
+</main>
+<footer>阅读依据与原图：<a href="https://arxiv.org/html/2611.30490v1">arXiv 原文 2611.30490v1</a>。</footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>
