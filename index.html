@@ -34,13 +34,11 @@ figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.95rem 0}
 .steps div{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:.85rem}
 .steps p{font-size:.92rem;color:var(--muted)}
-table{border-collapse:collapse;width:100%;margin:.9rem 0;font-variant-numeric:tabular-nums;background:var(--surface)}
-th,td{padding:.52rem .72rem;border-bottom:1px solid var(--border);text-align:left}
-th[scope=col]:last-child,td:last-child{text-align:right;white-space:nowrap}
-tbody tr:last-child{background:var(--tint);font-weight:700}
+.takeaways{display:grid;gap:1.35rem;margin-top:1.15rem}
+.takeaways figure{margin-top:.9rem}
 .note{font-size:.88rem;color:var(--muted)}
 footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
-@media(max-width:550px){.steps{grid-template-columns:1fr}th,td{padding-inline:.45rem}}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -102,26 +100,35 @@ footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--bor
     </section>
     <section id="results">
       <h2>Experiment</h2>
-      <p>在配备 SharpaWave 的同一套机器人和 GR00T 2 上，每项任务做一轮纠正后，六项任务的平均端到端成功率提高了 <strong>40 个百分点</strong>，九项判据均有改善，增幅为 20–60 个百分点。</p>
-      <table>
-        <thead><tr><th scope="col">Method</th><th scope="col">Avg. End-to-End Success</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">基础策略</th><td>29%</td></tr>
-          <tr><th scope="row">追加等量示范</th><td>30%</td></tr>
-          <tr><th scope="row">被动手套纠正</th><td>36%</td></tr>
-          <tr><th scope="row">同款主动手套上的接管式 DAgger</th><td>48%</td></tr>
-          <tr><th scope="row">Dex-DAgger</th><td>69%</td></tr>
-        </tbody>
-      </table>
-      <p class="note">图 6 每根柱对应 20 次试验，六项任务平均值取每项任务的最后一道判据。某基线无法采集纠正数据时，论文以该任务的基础策略与等量示范结果中较高者补入均值。</p>
-      <p><strong>Smoother Hand-Back.</strong> 同款主动手套的对照保留了同步和接触反馈，主要差别在于介入时是否继续提供策略意图反馈。在独立拧螺丝实验中，交回控制时全 22 关节的 RMS 指令误差从接管式 DAgger 的 <strong>10.12°</strong> 降到 <strong>3.19°</strong>。</p>
-      <p><strong>Limitations.</strong> 论文验证了一种机器人手、一类策略和一轮纠正。比较按采集轨迹数对齐，尚未衡量相同人工时间下的收益。关节配对需要针对具体手型设计。</p>
-      <p class="note">原文定位 · §4.2、§5、图 6、表 2、§6</p>
+      <p class="lead">遇到抓握快失稳、手指角度不对这类局部错误，应该优先采集策略实际遇到的失败状态，并教它做完这次修正后如何接着走。</p>
+      <div class="takeaways">
+        <div>
+          <h3>Where to Collect Data</h3>
+          <p>从策略自己走到的失败前状态采集纠正，比追加同样数量的完整示范更有用。每项任务各增加 20 段轨迹，六项任务的平均端到端成功率从 <strong>29% 升至 69%</strong>，追加示范只到 <strong>30%</strong>。需要补的是实际执行中暴露出的恢复动作，例如螺丝刀开始滑动时怎样重新抓稳。</p>
+          <figure>
+            <a href="task-success.png"><img src="task-success.png" loading="lazy" width="1425" height="612" alt="图 6。六项任务平均端到端成功率，以及九项判据中各方法的表现。"></a>
+            <figcaption>Fig. 6 · 左上是六项任务平均值，其余是各阶段结果。最明显的改善是剪纸，从 20% 升到 80%。n/c 表示该方法未能采集可用纠正，计算均值时用对应任务的基础策略或等量示范结果中较高者补入。</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>How to Hand Back Control</h3>
+          <p>同一只主动手套上的对照说明，介入时保留策略意图反馈也有价值。操作者可以沿着策略原有的拧转动作加一点幅度，再回到策略接得住的位置。独立拧螺丝实验中，交回控制时的全手关节 RMS 指令差从 <strong>10.12° 降到 3.19°</strong>。对于只靠手指托住的工具，这个指令跳变足以打断抓握。</p>
+          <figure>
+            <a href="correction-comparison.png"><img src="correction-comparison.png" loading="lazy" width="1425" height="465" alt="图 7。接管后手套指令与策略目标留有差距，柔顺纠正交回前接近策略目标。"></a>
+            <figcaption>Fig. 7 · 左图的接管多拧了一次，交回时指令仍有落差。中图的两次柔顺纠正沿着原有拧转加大幅度，并在交回前回到策略目标附近。右图只测螺栓已插入后的拧紧阶段，基础策略为 70%，接管式 DAgger 为 60%，Dex-DAgger 为 90%。</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>Which Corrections Can Be Collected</h3>
+          <p>采集界面也决定了哪些失败能变成训练数据。被动手套在手内转螺丝刀、调整并拧紧螺栓、剪纸后贴胶带这三项任务中未能收集可用纠正。Dex-DAgger 在六项任务都收到了数据。这个收益目前验证于一套机器人和一类策略，比较按轨迹数对齐。</p>
+        </div>
+      </div>
+      <p class="note">原文定位 · §4.2、§5.1–5.5、图 6–7、表 2</p>
     </section>
   </article>
 </main>
 <footer>
-  图 1、图 2 截自 Alvin Zhu 等人的 <a href="https://arxiv.org/abs/2612.10550v1">arXiv v1</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。
+  图 1、2、6、7 截自 Alvin Zhu 等人的 <a href="https://arxiv.org/abs/2612.10550v1">arXiv v1</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。
 </footer>
 </body>
 </html>
