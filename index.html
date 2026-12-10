@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<base href="readings/dex-dagger/">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Dex-DAgger 论文精读，含原文 teaser、方法图和真机实验。">
 <title>Dex-DAgger · Paper Reading</title>
@@ -41,8 +42,9 @@ footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--bor
 @media(max-width:550px){.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../reader.css">
 </head>
-<body>
+<body data-paper-id="arxiv:2612.10550">
 <main>
   <article>
     <div class="intro">
@@ -96,7 +98,15 @@ footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--bor
         <div><h3>Intervention and Hand-Back</h3><p>按键后，手套控制配对关节。策略继续计算目标，手套用虚拟弹簧和阻尼传回策略意图，再叠加由关节位置偏差估计的接触反馈。操作者逐步放松，待手套接近策略目标后交还控制。</p></div>
         <div><h3>Data Aggregation and Retraining</h3><p>记录观测和实际发送给机器手的关节指令。每项任务新增 20 段轨迹，和初始示范一起训练。相对示范步，介入步采样权重为 4，新增轨迹中的策略自主执行步为 0.5。</p></div>
       </div>
-      <p class="note">原文定位 · §3.1–3.5、§3.7、算法 1</p>
+      <figure>
+        <a href="correction-examples.png"><img src="correction-examples.png" loading="lazy" width="1425" height="300" alt="四种纠正示意，包括压得过深、压得不够、自由空间和过早松手。"></a>
+        <figcaption>Fig. 3 · 看绿色的策略目标与蓝色的手套指令。操作者可以减小或加大手指位移，也可以推迟松手。蓝线回到绿线附近后，再把控制交回策略。</figcaption>
+      </figure>
+      <figure>
+        <a href="active-glove.png"><img src="active-glove.png" loading="lazy" width="1425" height="543" alt="主动手套实物、16 个关节以及手指模块的远程运动中心连杆。"></a>
+        <figcaption>Fig. 4 · 中图标出手套和机器手的 16 个对应关节。右图的连杆把屈曲的旋转中心移到手指关节处，让佩戴者与机器人能直接交换关节指令和力矩。</figcaption>
+      </figure>
+      <p class="note">原文定位 · §3.1–3.7、算法 1</p>
     </section>
     <section id="results">
       <h2>Experiment</h2>
@@ -128,7 +138,9 @@ footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--bor
   </article>
 </main>
 <footer>
-  图 1、2、6、7 截自 Alvin Zhu 等人的 <a href="https://arxiv.org/abs/2612.10550v1">arXiv v1</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。
+  图 1–4、6–7 截自 Alvin Zhu 等人的 <a href="https://arxiv.org/abs/2612.10550v1">arXiv v1</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。
 </footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
 </body>
 </html>

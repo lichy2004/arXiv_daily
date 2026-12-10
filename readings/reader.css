@@ -1,0 +1,39 @@
+body[data-paper-id] {
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+
+.paper-controls {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  padding: .55rem 1rem calc(.55rem + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-top: 1px solid #d8d8d8;
+}
+
+.paper-controls-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  max-width: 560px;
+  margin: auto;
+}
+
+.paper-controls :is(a, button, span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #d8d8d8;
+  border-radius: 7px;
+  background: #fff;
+  color: #171717;
+  font: 600 .88rem system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.paper-controls :is(a, button) { cursor: pointer; }
+.paper-controls :is(a, button):hover { background: #ebebeb; }
+.paper-controls [aria-disabled="true"] { color: #686868; }
+.paper-controls button[aria-pressed="true"] { background: #171717; color: #fff; }
+.paper-controls button:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
