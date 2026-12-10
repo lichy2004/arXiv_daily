@@ -6,7 +6,9 @@ import re
 import unicodedata
 from pathlib import Path
 
-WATCHLIST_PATH = Path(__file__).resolve().with_name("paper_watchlist.json")
+from . import REPO_ROOT
+
+WATCHLIST_PATH = REPO_ROOT / "config" / "paper_watchlist.json"
 LOOKBACK_DAYS = 14
 
 

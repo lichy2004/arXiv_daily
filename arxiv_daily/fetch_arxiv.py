@@ -16,7 +16,8 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
-from paper_watchlist import LOOKBACK_DAYS, load_watched_authors, matching_authors, normalize_author
+from . import REPO_ROOT
+from .paper_watchlist import LOOKBACK_DAYS, load_watched_authors, matching_authors, normalize_author
 
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 ARXIV_RSS_URL = "https://rss.arxiv.org/rss/cs"
@@ -420,7 +421,7 @@ def update_output(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Fetch arXiv papers and merge them into JSON.")
-    parser.add_argument("--config", default="config.json", help="Configuration file.")
+    parser.add_argument("--config", default=REPO_ROOT / "config" / "arxiv.json", help="Configuration file.")
     parser.add_argument("--output", help="Override output_path from the configuration.")
     return parser
 

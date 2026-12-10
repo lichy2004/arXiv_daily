@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from notion_papers import (
+from .notion_papers import (
     NotionClient,
     append_github_summary,
     notion_settings_from_env,

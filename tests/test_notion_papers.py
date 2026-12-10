@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from notion_papers import (
+from arxiv_daily.notion_papers import (
     PROPERTY_ARXIV_ID,
     PROPERTY_CATEGORY,
     PROPERTY_CODE_LINK,
@@ -68,10 +68,10 @@ class NotionPapersTests(unittest.TestCase):
         client = NotionClient("token", max_retries=2)
         with (
             patch(
-                "notion_papers.urllib.request.urlopen",
+                "arxiv_daily.notion_papers.urllib.request.urlopen",
                 side_effect=[TimeoutError(), TimeoutError(), FakeResponse('{"ok": true}')],
             ),
-            patch("notion_papers.time.sleep") as sleep,
+            patch("arxiv_daily.notion_papers.time.sleep") as sleep,
         ):
             self.assertEqual(client._request("GET", "/test"), {"ok": True})
         self.assertEqual([call.args[0] for call in sleep.call_args_list], [1.0, 2.0])
@@ -79,8 +79,8 @@ class NotionPapersTests(unittest.TestCase):
     def test_notion_client_wraps_exhausted_timeout(self):
         client = NotionClient("token", max_retries=1)
         with (
-            patch("notion_papers.urllib.request.urlopen", side_effect=TimeoutError()),
-            patch("notion_papers.time.sleep"),
+            patch("arxiv_daily.notion_papers.urllib.request.urlopen", side_effect=TimeoutError()),
+            patch("arxiv_daily.notion_papers.time.sleep"),
             self.assertRaisesRegex(NotionAPIError, "POST /data_sources/test/query timed out after retries"),
         ):
             client._request("POST", "/data_sources/test/query", {})

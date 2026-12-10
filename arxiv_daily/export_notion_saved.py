@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from notion_papers import (
+from .notion_papers import (
     PROPERTY_ABSTRACT,
     PROPERTY_ARXIV_ID,
     PROPERTY_AUTHORS,

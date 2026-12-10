@@ -41,7 +41,7 @@ jobs:
       - name: Export saved papers
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-        run: python export_notion_saved.py --output docs/paper_save.json
+        run: python -m arxiv_daily.export_notion_saved --output docs/paper_save.json
 
       - name: Validate saved paper JSON
         run: python -m json.tool docs/paper_save.json > /dev/null

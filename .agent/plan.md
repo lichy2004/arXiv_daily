@@ -8,15 +8,15 @@ Maintain one clear workflow:
 arXiv → GitHub JSON → Notion review → saved JSON → GitHub
 ```
 
-Notion is the only review interface. The repository keeps fetched metadata and generated saved-paper exports.
+Notion owns review status. The repository keeps fetched metadata and generated saved-paper exports.
 
 ## Implemented structure
 
 ### GitHub → Notion
 
-- `fetch_arxiv.py` fetches configured keyword groups and updates `docs/paper_arxiv.json`.
-- `.github/workflows/daily_arxiv.yml` runs daily at 00:00 UTC, commits the archive, and calls `sync_to_notion.py`.
-- `sync_to_notion.py` upserts by normalized `Arxiv ID`.
+- `arxiv_daily/fetch_arxiv.py` fetches configured keyword groups and required authors and updates `docs/paper_arxiv.json`.
+- `.github/workflows/daily_arxiv.yml` runs daily at 20:00 UTC, commits the archive, and runs `python -m arxiv_daily.sync_to_notion`.
+- `arxiv_daily/sync_to_notion.py` upserts by normalized `Arxiv ID`.
 - New records use `Status = Unread`.
 - User-owned Notion fields are protected from later fetches.
 
@@ -30,7 +30,7 @@ Notion is the only review interface. The repository keeps fetched metadata and g
 
 ### Notion → GitHub
 
-- `export_notion_saved.py` exports all `Save` records to `docs/paper_save.json`.
+- `arxiv_daily/export_notion_saved.py` exports all `Save` records to `docs/paper_save.json`.
 - arXiv records use their arXiv ID as the JSON key.
 - Manual records use a stable `notion:<page-id>` key.
 - `.github/workflows/export_notion_saved.yml` runs daily at 00:30 UTC and supports manual runs.
@@ -40,7 +40,7 @@ Notion is the only review interface. The repository keeps fetched metadata and g
 
 | Data | Owner |
 | --- | --- |
-| Fetched title, authors, paper link, date, abstract | GitHub/arXiv sync |
+| Fetched title, authors, paper link, date | GitHub/arXiv sync |
 | Status, Category, Notes, Cover Image | Notion user |
 | Web Link, Code Link | Notion user; sync only fills empty values |
 | `paper_save.json` | Generated from Notion |

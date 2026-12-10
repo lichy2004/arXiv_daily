@@ -22,12 +22,12 @@ Read `README.md` before changing behavior. Use English for all Notion page, view
 
 ## Active files
 
-- `config.json`: keyword groups and archive limits.
-- `paper_watchlist.json`: required author names and aliases. Update this file when the user adds or removes an author to always collect.
-- `fetch_arxiv.py`: standard-library arXiv fetcher.
-- `notion_papers.py`: Notion API, mapping, and upsert helpers.
-- `sync_to_notion.py`: GitHub JSON → Notion.
-- `export_notion_saved.py`: Notion `Save` records → saved JSON.
+- `config/arxiv.json`: keyword groups and archive limits.
+- `config/paper_watchlist.json`: required author names and aliases. Update this file when the user adds or removes an author to always collect.
+- `arxiv_daily/fetch_arxiv.py`: standard-library arXiv fetcher.
+- `arxiv_daily/notion_papers.py`: Notion API, mapping, and upsert helpers.
+- `arxiv_daily/sync_to_notion.py`: GitHub JSON → Notion.
+- `arxiv_daily/export_notion_saved.py`: Notion `Save` records → saved JSON.
 - `.github/workflows/daily_arxiv.yml`: daily fetch and Notion sync.
 - `.github/workflows/export_notion_saved.yml`: saved-paper export.
 - `tests/`: behavior tests.
@@ -66,14 +66,15 @@ Read `README.md` before changing behavior. Use English for all Notion page, view
 
 ## Configuration and validation
 
-The workflows require the `NOTION_TOKEN` GitHub Actions secret. The data source ID is configured in the workflow files and defaults in `notion_papers.py`.
+The workflows require the `NOTION_TOKEN` GitHub Actions secret. The data source ID is configured in the workflow files and defaults in `arxiv_daily/notion_papers.py`.
 
 After changes, run:
 
 ```bash
 python -m unittest discover -s tests -v
-python -m py_compile fetch_arxiv.py notion_papers.py sync_to_notion.py export_notion_saved.py
-python -m json.tool config.json >/dev/null
+python -m compileall -q arxiv_daily
+python -m json.tool config/arxiv.json >/dev/null
+python -m json.tool config/paper_watchlist.json >/dev/null
 python -m json.tool docs/paper_arxiv.json >/dev/null
 python -m json.tool docs/paper_save.json >/dev/null
 git diff --check

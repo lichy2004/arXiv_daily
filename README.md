@@ -42,23 +42,25 @@ Add both arXiv and non-arXiv papers from `Review Papers`:
 
 Manual records are not changed by the arXiv sync. A saved manual paper is exported with a stable `notion:<page-id>` key; an arXiv paper uses its versionless arXiv ID.
 
-## Repository files
+## Repository layout
 
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `config.json` | Keywords, categories, result limit, and archive size |
-| `fetch_arxiv.py` | Fetch and merge arXiv metadata |
-| `notion_papers.py` | Shared Notion API and mapping logic |
-| `sync_to_notion.py` | Upsert fetched arXiv papers into Notion |
-| `export_notion_saved.py` | Export `Status = Save` records |
-| `docs/paper_arxiv.json` | Versioned arXiv archive |
-| `docs/paper_save.json` | Versioned saved-paper export |
+| [`arxiv_daily/`](arxiv_daily/) | Python modules for collection, Notion sync, and saved-paper export |
+| [`config/arxiv.json`](config/arxiv.json) | Topic queries, result limits, and archive settings |
+| [`config/paper_watchlist.json`](config/paper_watchlist.json) | Required authors and byline aliases |
+| [`docs/paper_arxiv.json`](docs/paper_arxiv.json) | Generated arXiv archive |
+| [`docs/paper_save.json`](docs/paper_save.json) | Generated export of Notion records marked Save |
+| [`.github/workflows/`](.github/workflows/) | Scheduled fetch, sync, and export |
+| [`tests/`](tests/) | Standard-library unit tests |
 
-The project uses Python 3.11+ and only the standard library.
+Run the commands from the repository root with Python 3.11 or later. The modules use only the Python standard library.
+
+The [mobile paper reader](https://lichy2004.github.io/arXiv_daily/) is deployed from the separate [`paper-readings` branch](https://github.com/lichy2004/arXiv_daily/tree/paper-readings).
 
 ## Configuration
 
-Edit `config.json`:
+Edit [`config/arxiv.json`](config/arxiv.json).
 
 ```json
 {
@@ -76,7 +78,7 @@ Edit `config.json`:
 
 Keyword queries are restricted to arXiv Computer Science categories (`cat:cs.*`). Filters within one category are joined with `OR`. A paper matching multiple categories keeps all matching category names.
 
-Maintain required authors in [paper_watchlist.json](paper_watchlist.json). Each key is the display name and each value lists verified byline spellings. The daily arXiv job searches these names independently of keyword and subject filters, using a rolling 14-day UTC window. It keeps papers with a matching byline, deduplicates by arXiv ID, and gives recent matches priority when trimming the archive. A paper found only by author gets no topic category. New arXiv records follow the usual Notion review status.
+Maintain required authors in [`config/paper_watchlist.json`](config/paper_watchlist.json). Each key is the display name and each value lists verified byline spellings. The daily arXiv job searches these names independently of keyword and subject filters, using a rolling 14-day UTC window. It keeps papers with a matching byline, deduplicates by arXiv ID, and gives recent matches priority when trimming the archive. A paper found only by author gets no topic category. New arXiv records follow the usual Notion review status.
 
 The fetcher waits three seconds between category requests. HTTP 429, server errors, and network timeouts are retried up to four times with `Retry-After` support or exponential backoff (10, 20, 40, 80 seconds). Retries wait at least three seconds, even when `Retry-After` is shorter.
 
@@ -87,20 +89,20 @@ HTTP failures log the request URL, UTC time, selected response headers, and the 
 Fetch papers:
 
 ```bash
-python fetch_arxiv.py
+python -m arxiv_daily.fetch_arxiv
 ```
 
 Preview or run the Notion sync:
 
 ```bash
-NOTION_TOKEN=secret_xxx python sync_to_notion.py --dry-run
-NOTION_TOKEN=secret_xxx python sync_to_notion.py
+NOTION_TOKEN=secret_xxx python -m arxiv_daily.sync_to_notion --dry-run
+NOTION_TOKEN=secret_xxx python -m arxiv_daily.sync_to_notion
 ```
 
 Export saved papers:
 
 ```bash
-NOTION_TOKEN=secret_xxx python export_notion_saved.py
+NOTION_TOKEN=secret_xxx python -m arxiv_daily.export_notion_saved
 ```
 
 Run tests:

@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from fetch_arxiv import (
+from arxiv_daily.fetch_arxiv import (
     ARXIV_USER_AGENT,
     build_arxiv_request,
     build_query,
@@ -53,9 +53,9 @@ class FetchArxivTests(unittest.TestCase):
         body = io.BytesIO(b"upstream rejection")
         error = HTTPError("https://example.test", 406, "Not Acceptable", {"Via": "1.1 varnish"}, body)
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=error) as urlopen,
-            patch("fetch_arxiv.time.sleep") as sleep,
-            patch("fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=error) as urlopen,
+            patch("arxiv_daily.fetch_arxiv.time.sleep") as sleep,
+            patch("arxiv_daily.fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
             self.assertRaises(HTTPError),
         ):
             http_get_text("https://example.test", {}, max_retries=4)
@@ -78,8 +78,8 @@ class FetchArxivTests(unittest.TestCase):
           <dc:creator>Alice, Bob</dc:creator>
         </item></channel></rss>"""
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse(rss)]) as urlopen,
-            patch("fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse(rss)]) as urlopen,
+            patch("arxiv_daily.fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
         ):
             papers = fetch_arxiv_papers("cat:cs.* AND (all:agent)", 25, ["agent"])
         self.assertEqual(urlopen.call_count, 2)
@@ -100,8 +100,8 @@ class FetchArxivTests(unittest.TestCase):
         </item></channel></rss>"""
         cache = {}
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse(rss)]) as urlopen,
-            patch("fetch_arxiv.sys.stderr", new_callable=io.StringIO),
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse(rss)]) as urlopen,
+            patch("arxiv_daily.fetch_arxiv.sys.stderr", new_callable=io.StringIO),
         ):
             agent_papers = fetch_arxiv_papers("agent query", 25, ["agent"], cache)
             physical_papers = fetch_arxiv_papers("physical query", 25, ["physical"], cache)
@@ -112,8 +112,8 @@ class FetchArxivTests(unittest.TestCase):
     def test_http_error_body_logging_is_bounded(self):
         error = HTTPError("https://example.test", 406, "Not Acceptable", {}, io.BytesIO(b"x" * 2000 + b"TAIL"))
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=error),
-            patch("fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=error),
+            patch("arxiv_daily.fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
             self.assertRaises(HTTPError),
         ):
             http_get_text("https://example.test", {}, max_retries=0)
@@ -125,9 +125,9 @@ class FetchArxivTests(unittest.TestCase):
         body.close()
         error = HTTPError("https://example.test", 503, "Unavailable", {}, body)
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse("ok")]),
-            patch("fetch_arxiv.time.sleep"),
-            patch("fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse("ok")]),
+            patch("arxiv_daily.fetch_arxiv.time.sleep"),
+            patch("arxiv_daily.fetch_arxiv.sys.stderr", new_callable=io.StringIO) as stderr,
         ):
             self.assertEqual(http_get_text("https://example.test", {}, max_retries=1), "ok")
         self.assertIn("could not read response", stderr.getvalue())
@@ -144,10 +144,10 @@ class FetchArxivTests(unittest.TestCase):
             }), encoding="utf-8")
             errors = [HTTPError("https://example.test", 406, "Not Acceptable", {}, io.BytesIO()) for _ in range(5)]
             with (
-                patch("fetch_arxiv.sys.argv", ["fetch_arxiv.py", "--config", str(config)]),
-                patch("fetch_arxiv.urllib.request.urlopen", side_effect=errors),
-                patch("fetch_arxiv.time.sleep"),
-                patch("fetch_arxiv.sys.stderr", new_callable=io.StringIO),
+                patch("arxiv_daily.fetch_arxiv.sys.argv", ["fetch_arxiv.py", "--config", str(config)]),
+                patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=errors),
+                patch("arxiv_daily.fetch_arxiv.time.sleep"),
+                patch("arxiv_daily.fetch_arxiv.sys.stderr", new_callable=io.StringIO),
                 self.assertRaises(HTTPError),
             ):
                 main()
@@ -156,8 +156,8 @@ class FetchArxivTests(unittest.TestCase):
     def test_retry_after_respects_minimum_request_interval(self):
         error = HTTPError("https://example.test", 429, "rate limited", {"Retry-After": "0"}, None)
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse("ok")]),
-            patch("fetch_arxiv.time.sleep") as sleep,
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse("ok")]),
+            patch("arxiv_daily.fetch_arxiv.time.sleep") as sleep,
         ):
             self.assertEqual(http_get_text("https://example.test", {}, max_retries=1), "ok")
         sleep.assert_called_once_with(3.0)
@@ -165,8 +165,8 @@ class FetchArxivTests(unittest.TestCase):
     def test_http_retries_429_and_honors_retry_after(self):
         error = HTTPError("https://example.test", 429, "rate limited", {"Retry-After": "7"}, None)
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse("ok")]),
-            patch("fetch_arxiv.time.sleep") as sleep,
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=[error, FakeResponse("ok")]),
+            patch("arxiv_daily.fetch_arxiv.time.sleep") as sleep,
         ):
             self.assertEqual(http_get_text("https://example.test", {}, max_retries=1), "ok")
         sleep.assert_called_once_with(7.0)
@@ -174,8 +174,8 @@ class FetchArxivTests(unittest.TestCase):
     def test_http_does_not_retry_non_retryable_client_error(self):
         error = HTTPError("https://example.test", 400, "bad request", {}, None)
         with (
-            patch("fetch_arxiv.urllib.request.urlopen", side_effect=error),
-            patch("fetch_arxiv.time.sleep") as sleep,
+            patch("arxiv_daily.fetch_arxiv.urllib.request.urlopen", side_effect=error),
+            patch("arxiv_daily.fetch_arxiv.time.sleep") as sleep,
             self.assertRaises(HTTPError),
         ):
             http_get_text("https://example.test", {}, max_retries=4)
@@ -184,10 +184,10 @@ class FetchArxivTests(unittest.TestCase):
     def test_http_retries_timeout_with_exponential_backoff(self):
         with (
             patch(
-                "fetch_arxiv.urllib.request.urlopen",
+                "arxiv_daily.fetch_arxiv.urllib.request.urlopen",
                 side_effect=[TimeoutError(), TimeoutError(), FakeResponse("ok")],
             ),
-            patch("fetch_arxiv.time.sleep") as sleep,
+            patch("arxiv_daily.fetch_arxiv.time.sleep") as sleep,
         ):
             self.assertEqual(http_get_text("https://example.test", {}, max_retries=2), "ok")
         self.assertEqual([call.args[0] for call in sleep.call_args_list], [10.0, 20.0])
@@ -200,8 +200,8 @@ class FetchArxivTests(unittest.TestCase):
             ]
         }
         with (
-            patch("fetch_arxiv.fetch_arxiv_papers", return_value=[]) as fetch,
-            patch("fetch_arxiv.time.sleep") as sleep,
+            patch("arxiv_daily.fetch_arxiv.fetch_arxiv_papers", return_value=[]) as fetch,
+            patch("arxiv_daily.fetch_arxiv.time.sleep") as sleep,
         ):
             collect_papers(config)
         self.assertEqual(fetch.call_count, 2)
@@ -216,8 +216,8 @@ class FetchArxivTests(unittest.TestCase):
         }
         homonym = {"paper_id": "2612.00002", "paper_name": "Another paper", "authors": ["Ken A. Goldberg"]}
         with (
-            patch("fetch_arxiv.fetch_arxiv_papers", side_effect=[[topic.copy()], [topic, author_only, homonym]]) as fetch,
-            patch("fetch_arxiv.time.sleep"),
+            patch("arxiv_daily.fetch_arxiv.fetch_arxiv_papers", side_effect=[[topic.copy()], [topic, author_only, homonym]]) as fetch,
+            patch("arxiv_daily.fetch_arxiv.time.sleep"),
         ):
             papers = collect_papers(config, watched_authors=watched)
         self.assertEqual(papers["2612.10550"]["categories"], ["Dexterous"])

@@ -37,7 +37,7 @@ jobs:
 
       - name: Fetch arXiv papers
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.sync_only }}
-        run: python -u fetch_arxiv.py
+        run: python -u -m arxiv_daily.fetch_arxiv
 
       - name: Validate paper JSON
         run: python -m json.tool docs/paper_arxiv.json > /dev/null
@@ -63,4 +63,4 @@ jobs:
       - name: Sync papers to Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-        run: python sync_to_notion.py --input docs/paper_arxiv.json
+        run: python -m arxiv_daily.sync_to_notion --input docs/paper_arxiv.json

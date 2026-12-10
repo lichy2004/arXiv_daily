@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from export_notion_saved import atomic_write_json, build_saved_export
-from notion_papers import (
+from arxiv_daily.export_notion_saved import atomic_write_json, build_saved_export
+from arxiv_daily.notion_papers import (
     PROPERTY_ARXIV_ID,
     PROPERTY_AUTHORS,
     PROPERTY_CATEGORY,
