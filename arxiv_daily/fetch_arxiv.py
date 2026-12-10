@@ -65,9 +65,26 @@ def quote_filter(term: str) -> str:
     return f'"{term}"' if " " in term or "-" in term else term
 
 
-def build_query(filters: list[str]) -> str:
-    keyword_query = " OR ".join(f"all:{quote_filter(term)}" for term in filters if term.strip())
-    return f"{ARXIV_CATEGORY_QUERY} AND ({keyword_query})" if keyword_query else ""
+def build_query(filters: list[str], required_context: list[str] | None = None) -> str:
+    keywords = [term for term in filters if term.strip()]
+    if not keywords:
+        return ""
+
+    context = [term for term in (required_context or []) if term.strip()]
+    groups = [keywords, context] if context else [keywords]
+    fields = ("ti", "abs") if context else ("all",)
+    clauses = [
+        " OR ".join(f"{field}:{quote_filter(term)}" for term in terms for field in fields)
+        for terms in groups
+    ]
+    return " AND ".join([ARXIV_CATEGORY_QUERY, *(f"({clause})" for clause in clauses)])
+
+
+def keyword_pattern(terms: list[str]) -> re.Pattern[str] | None:
+    alternatives = "|".join(re.escape(term.strip()) for term in terms if term.strip())
+    if not alternatives:
+        return None
+    return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)", re.IGNORECASE)
 
 
 def retry_delay_seconds(error: urllib.error.HTTPError, attempt: int) -> float:
@@ -202,10 +219,12 @@ def parse_rss_date(value: str) -> str:
 def parse_arxiv_rss(
     xml_text: str, filters: list[str], max_results: int, *,
     author_aliases: frozenset[str] | None = None,
+    required_context: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     root = ET.fromstring(xml_text)
     papers: list[dict[str, Any]] = []
-    normalized_filters = [term.casefold().strip() for term in filters if term.strip()]
+    keywords = keyword_pattern(filters)
+    context = keyword_pattern(required_context or [])
     dc_creator = "{http://purl.org/dc/elements/1.1/}creator"
 
     for item in root.findall("./channel/item"):
@@ -214,8 +233,12 @@ def parse_arxiv_rss(
         creator = normalize_whitespace(item.findtext(dc_creator, default=""))
         authors = [normalize_whitespace(author) for author in creator.split(",") if author.strip()]
         if author_aliases is None:
-            searchable = " ".join((title, description, creator)).casefold()
-            if not any(term in searchable for term in normalized_filters):
+            searchable = " ".join((title, description))
+            if context is None:
+                searchable = f"{searchable} {creator}"
+            if keywords is None or not keywords.search(searchable):
+                continue
+            if context is not None and not context.search(searchable):
                 continue
         elif not any(normalize_author(author) in author_aliases for author in authors):
             continue
@@ -243,12 +266,13 @@ def fetch_arxiv_papers(
     rss_cache: dict[str, str] | None = None,
     *,
     author_aliases: frozenset[str] | None = None,
+    required_context: list[str] | None = None,
     start: int = 0,
 ) -> list[dict[str, Any]]:
     def from_rss(xml_text: str) -> list[dict[str, Any]]:
         return parse_arxiv_rss(
             xml_text, filters, start + max_results,
-            author_aliases=author_aliases,
+            author_aliases=author_aliases, required_context=required_context,
         )[start:]
 
     if rss_cache is not None and "xml" in rss_cache:
@@ -290,7 +314,8 @@ def collect_papers(
     for category in config["categories"]:
         category_name = str(category.get("name", "")).strip()
         filters = [str(value) for value in category.get("filters", [])]
-        query = build_query(filters)
+        context = [str(value) for value in category.get("required_context", [])]
+        query = build_query(filters, context)
         if not category_name or not query:
             continue
 
@@ -298,7 +323,7 @@ def collect_papers(
             print(f"Waiting {ARXIV_REQUEST_DELAY_SECONDS:g}s before fetching {category_name}...")
             time.sleep(ARXIV_REQUEST_DELAY_SECONDS)
         print(f"Fetching arXiv category {category_name}: {query}")
-        papers = fetch_arxiv_papers(query, max_results, filters, rss_cache)
+        papers = fetch_arxiv_papers(query, max_results, filters, rss_cache, required_context=context)
         request_count += 1
         print(f"Fetched {len(papers)} papers for {category_name}")
 

@@ -4,20 +4,28 @@
   "max_items": 1000,
   "categories": [
     {
-      "name": "Agent",
-      "filters": ["self-improv", "RSI", "embodied agent"]
-    },
-    {
       "name": "Dexterous",
-      "filters": ["Dexterous Manipulation", "Dexterous hand", "Dexterity", "Dexterous"]
+      "filters": [
+        "dexterous"
+      ]
     },
     {
       "name": "Physical",
-      "filters": ["physics", "physical", "dynamic"]
+      "filters": [
+        "physical"
+      ],
+      "required_context": [
+        "robot",
+        "robots",
+        "robotic",
+        "robotics"
+      ]
     },
     {
-      "name": "Code World Model",
-      "filters": ["code world model"]
+      "name": "RSI",
+      "filters": [
+        "RSI"
+      ]
     }
   ]
 }

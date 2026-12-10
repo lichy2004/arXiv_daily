@@ -252,6 +252,38 @@ class FetchArxivTests(unittest.TestCase):
         )
         self.assertEqual(build_query(["", "  "]), "")
 
+    def test_physical_query_requires_robotics_in_title_or_abstract(self):
+        self.assertEqual(
+            build_query(["physical"], ["robot", "robotics"]),
+            "cat:cs.* AND (ti:physical OR abs:physical)"
+            " AND (ti:robot OR abs:robot OR ti:robotics OR abs:robotics)",
+        )
+
+    def test_rss_physical_filter_requires_both_terms_in_title_or_abstract(self):
+        xml = """<rss xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
+          <item><title>Physical constraints</title><description>We control a robot.</description>
+            <link>https://arxiv.org/abs/2612.00001</link></item>
+          <item><title>Physical chemistry of materials</title><description>Pure physics.</description>
+            <link>https://arxiv.org/abs/2612.00002</link></item>
+          <item><title>Physical properties of materials</title><dc:creator>J. Robot</dc:creator>
+            <link>https://arxiv.org/abs/2612.00003</link></item>
+          <item><title>Metaphysical foundations of robotics</title>
+            <link>https://arxiv.org/abs/2612.00004</link></item>
+        </channel></rss>"""
+        [paper] = fetch_arxiv_papers(
+            "physical query", 25, ["physical"], {"xml": xml},
+            required_context=["robot", "robotics"],
+        )
+        self.assertEqual(paper["paper_id"], "2612.00001")
+
+    def test_rss_rsi_keyword_does_not_match_version(self):
+        xml = """<rss><channel>
+          <item><title>Version control</title><link>https://arxiv.org/abs/2612.00001</link></item>
+          <item><title>RSI for agents</title><link>https://arxiv.org/abs/2612.00002</link></item>
+        </channel></rss>"""
+        [paper] = parse_arxiv_rss(xml, ["RSI"], 25)
+        self.assertEqual(paper["paper_id"], "2612.00002")
+
     def test_feed_uses_versionless_id_and_omits_abstract(self):
         xml = """<?xml version="1.0"?>
         <feed xmlns="http://www.w3.org/2005/Atom">

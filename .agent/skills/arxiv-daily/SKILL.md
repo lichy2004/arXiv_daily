@@ -37,7 +37,7 @@ Read `README.md` before changing behavior. Use English for all Notion page, view
 ### Fetch
 
 - Query required authors independently of keyword and subject filters. Check complete bylines, merge by arXiv ID, and retain recent matches ahead of older topical records.
-- Build each category query from its `filters`, joined with `OR`.
+- Build each category query from its `filters`, joined with `OR`. If a category also has `required_context`, require at least one term from each list in title or abstract in both API and RSS modes.
 - Normalize arXiv IDs by removing version suffixes.
 - Do not store abstracts in `docs/paper_arxiv.json`; preserve all matching configured categories.
 - Merge into `docs/paper_arxiv.json` and trim the oldest records beyond `max_items`.

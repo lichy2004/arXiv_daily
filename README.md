@@ -68,15 +68,18 @@ Edit [`config/arxiv.json`](config/arxiv.json).
   "max_results_per_category": 25,
   "max_items": 1000,
   "categories": [
-    {"name": "Agent", "filters": ["self-improv", "embodied agent"]},
-    {"name": "Dexterous", "filters": ["Dexterous Manipulation", "Dexterity"]},
-    {"name": "Physical", "filters": ["physics", "physical", "dynamic"]},
-    {"name": "Code World Model", "filters": ["code world model"]}
+    {"name": "Dexterous", "filters": ["dexterous"]},
+    {
+      "name": "Physical",
+      "filters": ["physical"],
+      "required_context": ["robot", "robots", "robotic", "robotics"]
+    },
+    {"name": "RSI", "filters": ["RSI"]}
   ]
 }
 ```
 
-Keyword queries are restricted to arXiv Computer Science categories (`cat:cs.*`). Filters within one category are joined with `OR`. A paper matching multiple categories keeps all matching category names.
+Keyword queries are restricted to arXiv Computer Science categories (`cat:cs.*`). Filters within one category are joined with `OR`. A category with `required_context` must match a filter term and a context term in the title or abstract. The Physical category requires `physical` plus at least one of `robot`, `robots`, `robotic`, or `robotics`. The RSS fallback applies the same constraint and matches whole terms, so `version` does not match `RSI`. A paper matching multiple categories keeps all matching category names.
 
 Maintain required authors in [`config/paper_watchlist.json`](config/paper_watchlist.json). Each key is the display name and each value lists verified byline spellings. The daily arXiv job searches these names independently of keyword and subject filters, using a rolling 14-day UTC window. It keeps papers with a matching byline, deduplicates by arXiv ID, and gives recent matches priority when trimming the archive. A paper found only by author gets no topic category. New arXiv records follow the usual Notion review status.
 
