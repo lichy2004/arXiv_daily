@@ -37,3 +37,23 @@ body[data-paper-id] {
 .paper-controls [aria-disabled="true"] { color: #686868; }
 .paper-controls button[aria-pressed="true"] { background: #171717; color: #fff; }
 .paper-controls button:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+
+.paper-export { display: block; margin-top: .7rem; }
+.paper-export, .paper-export-dialog button {
+  padding: .45rem .75rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 7px;
+  background: #fff;
+  color: #171717;
+  font: inherit;
+  cursor: pointer;
+}
+.paper-export-dialog {
+  width: min(480px, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 10px;
+}
+.paper-export-dialog::backdrop { background: #0008; }
+.paper-export-dialog textarea { display: block; width: 100%; margin: .75rem 0; font-size: 16px; }
+.paper-export-dialog button { margin-right: .5rem; }
