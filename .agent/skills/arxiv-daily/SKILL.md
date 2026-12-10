@@ -23,6 +23,7 @@ Read `README.md` before changing behavior. Use English for all Notion page, view
 ## Active files
 
 - `config.json`: keyword groups and archive limits.
+- `paper_watchlist.json`: required author names and aliases. Update this file when the user adds or removes an author to always collect.
 - `fetch_arxiv.py`: standard-library arXiv fetcher.
 - `notion_papers.py`: Notion API, mapping, and upsert helpers.
 - `sync_to_notion.py`: GitHub JSON → Notion.
@@ -35,6 +36,7 @@ Read `README.md` before changing behavior. Use English for all Notion page, view
 
 ### Fetch
 
+- Query required authors independently of keyword and subject filters. Check complete bylines, merge by arXiv ID, and retain recent matches ahead of older topical records.
 - Build each category query from its `filters`, joined with `OR`.
 - Normalize arXiv IDs by removing version suffixes.
 - Do not store abstracts in `docs/paper_arxiv.json`; preserve all matching configured categories.

@@ -207,6 +207,40 @@ class FetchArxivTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 2)
         sleep.assert_called_once_with(3.0)
 
+    def test_author_discovery_is_independent_of_topics_and_preserves_categories(self):
+        config = {"categories": [{"name": "Dexterous", "filters": ["dexterous"]}]}
+        watched = {"Ken Goldberg": ["Ken Goldberg", "Kenneth Y. Goldberg"]}
+        topic = {"paper_id": "2612.10550", "paper_name": "Dex-DAgger", "authors": ["Ken Goldberg"]}
+        author_only = {
+            "paper_id": "2612.00001", "paper_name": "An unrelated title", "authors": ["Kenneth Y. Goldberg"],
+        }
+        homonym = {"paper_id": "2612.00002", "paper_name": "Another paper", "authors": ["Ken A. Goldberg"]}
+        with (
+            patch("fetch_arxiv.fetch_arxiv_papers", side_effect=[[topic.copy()], [topic, author_only, homonym]]) as fetch,
+            patch("fetch_arxiv.time.sleep"),
+        ):
+            papers = collect_papers(config, watched_authors=watched)
+        self.assertEqual(papers["2612.10550"]["categories"], ["Dexterous"])
+        self.assertEqual(papers["2612.00001"]["categories"], [])
+        self.assertNotIn("2612.00002", papers)
+        author_query = fetch.call_args.args[0]
+        self.assertIn('au:"ken goldberg"', author_query)
+        self.assertIn('au:"kenneth y goldberg"', author_query)
+        self.assertNotIn("cat:", author_query)
+        self.assertNotIn("dexterous", author_query)
+
+    def test_rss_author_fallback_matches_the_byline_only(self):
+        rss = """<rss xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
+          <item><title>Generic paper</title><link>https://arxiv.org/abs/2612.00001</link>
+            <dc:creator>Jane Doe, Linxi "Jim" Fan</dc:creator></item>
+          <item><title>Linxi Jim Fan profile</title><link>https://arxiv.org/abs/2612.00002</link>
+            <dc:creator>Robin Kim</dc:creator></item>
+        </channel></rss>"""
+        [paper] = fetch_arxiv_papers(
+            "author query", 100, [], {"xml": rss}, author_aliases=frozenset({"linxi jim fan"}),
+        )
+        self.assertEqual(paper["paper_id"], "2612.00001")
+
     def test_query_is_scoped_to_computer_science(self):
         self.assertEqual(
             build_query(["physics", "physical", "dynamic"]),

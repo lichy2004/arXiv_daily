@@ -11,10 +11,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
+
+from paper_watchlist import LOOKBACK_DAYS, load_watched_authors, matching_authors, normalize_author
 
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 ARXIV_RSS_URL = "https://rss.arxiv.org/rss/cs"
@@ -26,6 +28,8 @@ ARXIV_RETRY_MAX_SECONDS = 120.0
 ARXIV_USER_AGENT = "arXiv_daily/1.0 (https://github.com/lichy2004/arXiv_daily)"
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 DEFAULT_OUTPUT = "docs/paper_arxiv.json"
+AUTHOR_BATCH_SIZE = 6
+AUTHOR_PAGE_SIZE = 100
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -194,7 +198,10 @@ def parse_rss_date(value: str) -> str:
         return ""
 
 
-def parse_arxiv_rss(xml_text: str, filters: list[str], max_results: int) -> list[dict[str, Any]]:
+def parse_arxiv_rss(
+    xml_text: str, filters: list[str], max_results: int, *,
+    author_aliases: frozenset[str] | None = None,
+) -> list[dict[str, Any]]:
     root = ET.fromstring(xml_text)
     papers: list[dict[str, Any]] = []
     normalized_filters = [term.casefold().strip() for term in filters if term.strip()]
@@ -204,13 +211,16 @@ def parse_arxiv_rss(xml_text: str, filters: list[str], max_results: int) -> list
         title = normalize_whitespace(item.findtext("title", default=""))
         description = normalize_whitespace(item.findtext("description", default=""))
         creator = normalize_whitespace(item.findtext(dc_creator, default=""))
-        searchable = " ".join((title, description, creator)).casefold()
-        if not any(term in searchable for term in normalized_filters):
+        authors = [normalize_whitespace(author) for author in creator.split(",") if author.strip()]
+        if author_aliases is None:
+            searchable = " ".join((title, description, creator)).casefold()
+            if not any(term in searchable for term in normalized_filters):
+                continue
+        elif not any(normalize_author(author) in author_aliases for author in authors):
             continue
 
         paper_link = normalize_whitespace(item.findtext("link", default=""))
         paper_id = arxiv_id_from_entry_id(paper_link)
-        authors = [normalize_whitespace(author) for author in creator.split(",") if author.strip()]
         papers.append(
             {
                 "paper_id": paper_id,
@@ -230,15 +240,24 @@ def fetch_arxiv_papers(
     max_results: int,
     filters: list[str],
     rss_cache: dict[str, str] | None = None,
+    *,
+    author_aliases: frozenset[str] | None = None,
+    start: int = 0,
 ) -> list[dict[str, Any]]:
+    def from_rss(xml_text: str) -> list[dict[str, Any]]:
+        return parse_arxiv_rss(
+            xml_text, filters, start + max_results,
+            author_aliases=author_aliases,
+        )[start:]
+
     if rss_cache is not None and "xml" in rss_cache:
-        return parse_arxiv_rss(rss_cache["xml"], filters, max_results)
+        return from_rss(rss_cache["xml"])
     try:
         xml_text = http_get_text(
             ARXIV_API_URL,
             {
                 "search_query": query,
-                "start": 0,
+                "start": start,
                 "max_results": max_results,
                 "sortBy": "submittedDate",
                 "sortOrder": "descending",
@@ -254,11 +273,14 @@ def fetch_arxiv_papers(
         rss_text = http_get_text(ARXIV_RSS_URL, {})
         if rss_cache is not None:
             rss_cache["xml"] = rss_text
-        return parse_arxiv_rss(rss_text, filters, max_results)
+        return from_rss(rss_text)
     return parse_arxiv_feed(xml_text)
 
 
-def collect_papers(config: dict[str, Any]) -> dict[str, Any]:
+def collect_papers(
+    config: dict[str, Any], *,
+    watched_authors: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
     collected: dict[str, Any] = {}
     max_results = int(config.get("max_results_per_category", 25))
     request_count = 0
@@ -287,7 +309,44 @@ def collect_papers(config: dict[str, Any]) -> dict[str, Any]:
                     categories.append(category_name)
                 continue
             collected[paper_id] = {**paper, "category": category_name, "categories": [category_name]}
+    if watched_authors:
+        collect_watched_papers(collected, watched_authors, rss_cache, request_count)
     return collected
+
+
+def collect_watched_papers(
+    collected: dict[str, Any], authors: dict[str, list[str]], rss_cache: dict[str, str],
+    request_count: int,
+) -> None:
+    today = datetime.now(timezone.utc).date()
+    earliest = today - timedelta(days=LOOKBACK_DAYS - 1)
+    groups = list(authors.values())
+    for index in range(0, len(groups), AUTHOR_BATCH_SIZE):
+        names = frozenset(
+            normalize_author(alias) for aliases in groups[index:index + AUTHOR_BATCH_SIZE]
+            for alias in aliases
+        )
+        author_query = " OR ".join(f'au:"{name}"' for name in sorted(names))
+        query = f"({author_query}) AND submittedDate:[{earliest:%Y%m%d}0000 TO {today:%Y%m%d}2359]"
+        start = 0
+        while True:
+            if request_count and "xml" not in rss_cache:
+                time.sleep(ARXIV_REQUEST_DELAY_SECONDS)
+            rows = fetch_arxiv_papers(
+                query, AUTHOR_PAGE_SIZE, [], rss_cache, start=start,
+                author_aliases=names,
+            )
+            request_count += 1
+            for paper in rows:
+                if not any(normalize_author(author) in names for author in paper["authors"]):
+                    continue
+                paper_id = paper.pop("paper_id")
+                if paper_id not in collected:
+                    collected[paper_id] = {**paper, "category": "", "categories": []}
+            if len(rows) < AUTHOR_PAGE_SIZE:
+                break
+            start += AUTHOR_PAGE_SIZE
+        print(f"Checked arXiv author batch {index // AUTHOR_BATCH_SIZE + 1}: {author_query}")
 
 
 def merge_record(existing: dict[str, Any], fetched: dict[str, Any]) -> dict[str, Any]:
@@ -327,19 +386,33 @@ def parse_published_date(record: dict[str, Any]) -> date:
         return date.min
 
 
-def trim_oldest_papers(data: dict[str, Any], max_items: int) -> dict[str, Any]:
+def trim_oldest_papers(
+    data: dict[str, Any], max_items: int, priority_ids: set[str] | None = None,
+) -> dict[str, Any]:
     if max_items <= 0 or len(data) <= max_items:
         return data
-    newest = sorted(data.items(), key=lambda item: (parse_published_date(item[1]), item[0]))[-max_items:]
+    priority = priority_ids or set()
+    newest = sorted(
+        data.items(), key=lambda item: (item[0] in priority, parse_published_date(item[1]), item[0]),
+    )[-max_items:]
     return dict(sorted(newest))
 
 
-def update_output(output_path: Path, fetched: dict[str, Any], max_items: int | None = None) -> dict[str, Any]:
+def update_output(
+    output_path: Path, fetched: dict[str, Any], max_items: int | None = None,
+    *, watched_authors: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
     merged = read_json(output_path)
     for paper_id, record in fetched.items():
         merged[paper_id] = merge_record(merged.get(paper_id, {}), record)
     if max_items is not None:
-        merged = trim_oldest_papers(merged, max_items)
+        earliest = datetime.now(timezone.utc).date() - timedelta(days=LOOKBACK_DAYS - 1)
+        priority_ids = {
+            paper_id for paper_id, record in merged.items()
+            if parse_published_date(record) >= earliest
+            and matching_authors(record.get("authors", []), watched_authors or {})
+        }
+        merged = trim_oldest_papers(merged, max_items, priority_ids)
     merged = dict(sorted(merged.items()))
     write_json(output_path, merged)
     return merged
@@ -357,8 +430,9 @@ def main() -> int:
     config = load_config(Path(args.config))
     output_path = Path(args.output or config.get("output_path", DEFAULT_OUTPUT))
     max_items = int(config["max_items"]) if config.get("max_items") is not None else None
-    fetched = collect_papers(config)
-    total = len(update_output(output_path, fetched, max_items))
+    watched_authors = load_watched_authors()
+    fetched = collect_papers(config, watched_authors=watched_authors)
+    total = len(update_output(output_path, fetched, max_items, watched_authors=watched_authors))
     print(f"Fetched {len(fetched)} papers; archive contains {total}: {output_path}")
     return 0
 
