@@ -1,19 +1,7 @@
 window.paperReadingCatalog = [
   {
-    "id": "arxiv:2612.13193",
-    "path": "robota-rsi/index.html"
-  },
-  {
     "id": "arxiv:2612.00957",
     "path": "robosimready/index.html"
-  },
-  {
-    "id": "arxiv:2612.06021",
-    "path": "fast-rua/index.html"
-  },
-  {
-    "id": "arxiv:2611.40331",
-    "path": "pixel-code-policy/index.html"
   },
   {
     "id": "arxiv:2611.36670",

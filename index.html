@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<base href="readings/robota-rsi/">
+<base href="readings/robosimready/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Robota-RSI 让 coding agent 根据机器人执行反馈迭代工具和指令，把跨任务反复出现的操作固化为技能，再用同一套技能适配新任务。">
-<title>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents · Paper Reading</title>
+<meta name="description" content="RoboSimReady 给 coding agent 真实图像、视频或机器人示范，要求它构建能被机器人实际操作的 MuJoCo 或 Isaac Sim 场景，并逐层验证物理和交互。">
+<title>RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction? · Paper Reading</title>
 <style>
 :root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
 *{box-sizing:border-box}
@@ -39,63 +39,63 @@ footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--bor
 </style>
 <link rel="stylesheet" href="../reader.css">
 </head>
-<body data-paper-id="arxiv:2612.13193">
+<body data-paper-id="arxiv:2612.00957">
 <main>
 <article>
   <div class="intro">
-    <div class="eyebrow">arXiv:2612.13193v1 · 2026 年 12 月 8 日</div>
-    <h1>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents</h1>
-    <p class="metadata">Yunze Liu、Jing Wang、Jin Cao、Haonan Ge、Wenkun He、Zhuoyang Zhang、Dantong Niu、Yunong Liu、Boyi Li、Zhen Dong、Yuke Zhu、Linxi “Jim” Fan、Song Han、Han Cai</p>
-    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>NVIDIA</span></div>
-    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2612.13193v1">Paper</a> <a href="https://robota-ai.github.io/robota-rsi/">Project</a> <a href="https://github.com/robota-ai/robota">Code</a></div>
-    <p class="lead">Robota-RSI 让 coding agent 根据机器人执行反馈迭代工具和指令，把跨任务反复出现的操作固化为技能，再用同一套技能适配新任务。</p>
+    <div class="eyebrow">arXiv:2612.00957v1 · 2026 年 12 月 1 日</div>
+    <h1>RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</h1>
+    <p class="metadata">Bingxuan Li、Siqi Song、Rui Yang、Jiarui Yao、Yizhuo Wu、Hanyang Chen、Chenyu Wan、Ziwen Chen、Mingru Zhu、Chinar Deshpande、Nan Huang、Yifan Shen、Huan Zhang、Tong Zhang</p>
+    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>University of Illinois Urbana-Champaign</span></div>
+    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2612.00957v1">Paper</a> <a href="https://robosimready.github.io/">Project</a> <a href="https://github.com/RoboSimReady/code">Code</a> <a href="https://robosimready.github.io/assets/video/overview.mp4">Video</a></div>
+    <p class="lead">RoboSimReady 给 coding agent 真实图像、视频或机器人示范，要求它构建能被机器人实际操作的 MuJoCo 或 Isaac Sim 场景，并逐层验证物理和交互。</p>
   </div>
   <section id="contributions">
     <h2>Contribution</h2>
     <ul class="list">
-<li><div lang="en">Harness pre-training optimizes a shared strategy and tool library across source tasks.</div><p class="translation">在多项源任务上反复比较执行结果，改进一套共享策略文档和可执行工具库。</p></li>
-<li><div lang="en">Consolidation packages recurring operations, checks, and recovery into callable skills.</div><p class="translation">把反复出现的感知、运动、检查和恢复流程封装成可直接调用的工具。</p></li>
-<li><div lang="en">Task-specific post-training adapts independent copies of the shared harness.</div><p class="translation">从共享 harness 复制出独立版本，把新一轮修改限定在目标任务上。</p></li>
+<li><div lang="en">The benchmark tests simulated objects, rooms, and demonstration replay from real observations.</div><p class="translation">用物体、完整房间和示范复现三条赛道，分别测不同规模的真实到仿真转换。</p></li>
+<li><div lang="en">Evaluation separately checks loading, physical validity, and interaction.</div><p class="translation">将加载、物理有效性与交互执行分开评估，定位场景在哪一层失效。</p></li>
+<li><div lang="en">Standardized probes expose errors that are hard to spot in screenshots.</div><p class="translation">通过静置、跌落、碰撞、抓取和回放等自动测试发现渲染图里看不出来的问题。</p></li>
     </ul>
   </section>
   <section id="teaser">
     <h2>Teaser</h2>
 <figure>
-  <a href="https://arxiv.org/html/2612.13193v1/fig-teaser.png"><img src="https://arxiv.org/html/2612.13193v1/fig-teaser.png" loading="lazy" decoding="async" alt="Fig. 1 · 上半部分是三阶段训练和工具调用，下面分别展示仿真性能、跨模型与跨平台迁移、目标任务适配。"></a>
-  <figcaption>Fig. 1 · 上半部分是三阶段训练和工具调用，下面分别展示仿真性能、跨模型与跨平台迁移、目标任务适配。</figcaption>
+  <a href="https://arxiv.org/html/2612.00957v1/teaser.png"><img src="https://arxiv.org/html/2612.00957v1/teaser.png" loading="lazy" decoding="async" alt="Fig. 1 · Agent 读取真实观测并编写场景与元数据，提交物既要能加载，也要支持抓取与交互。"></a>
+  <figcaption>Fig. 1 · Agent 读取真实观测并编写场景与元数据，提交物既要能加载，也要支持抓取与交互。</figcaption>
 </figure>
   </section>
   <section id="pipeline">
     <h2>Pipeline</h2>
 <figure>
-  <a href="https://arxiv.org/html/2612.13193v1/fig-lifecycle.png"><img src="https://arxiv.org/html/2612.13193v1/fig-lifecycle.png" loading="lazy" decoding="async" alt="Fig. 2 · 先在源任务上预训练一份共享 harness，再把常用流程压缩为技能。后训练从这份共享版本分别初始化。"></a>
-  <figcaption>Fig. 2 · 先在源任务上预训练一份共享 harness，再把常用流程压缩为技能。后训练从这份共享版本分别初始化。</figcaption>
+  <a href="https://arxiv.org/html/2612.00957v1/metrics.png"><img src="https://arxiv.org/html/2612.00957v1/metrics.png" loading="lazy" decoding="async" alt="Fig. 2 · 三条赛道共享部分物理和交互测试，评分卡和通过门槛分别呈现。"></a>
+  <figcaption>Fig. 2 · 三条赛道共享部分物理和交互测试，评分卡和通过门槛分别呈现。</figcaption>
 </figure>
   </section>
   <section id="method">
     <h2>Method</h2>
 <div class="details">
-<div><h3>Shared Pre-Training</h3><p>编码 agent 读取同一场景、不同候选版本的运行记录，提取跨任务规律，修改策略文档与库。先用针对性测试检查改动，再用源任务组回归评估。</p></div>
-<div><h3>Skill Consolidation</h3><p>把多次出现的调用序列变成原生工具接口。工具内部检查执行结果，并在有明确条件时做有限次数的恢复。</p></div>
-<div><h3>Target Adaptation</h3><p>各目标任务有自己的 harness 副本，继承公共技能，在目标任务回放上继续调整策略。控制模型的权重冻结。</p></div>
-</div>
-<figure>
-  <a href="https://arxiv.org/html/2612.13193v1/fig-consolidation.png"><img src="https://arxiv.org/html/2612.13193v1/fig-consolidation.png" loading="lazy" decoding="async" alt="Fig. 4 · 将重复调用序列改成技能，再用微基准和末端任务验证故障检查与恢复。"></a>
-  <figcaption>Fig. 4 · 将重复调用序列改成技能，再用微基准和末端任务验证故障检查与恢复。</figcaption>
-</figure>
-  </section>
-  <section id="results">
-    <h2>Experiment</h2>
-    <p class="lead">重点看工具和策略怎样在固定模型权重下变得可复用。文中的成功率和部署速度有各自的比较口径。</p>
-<div class="details">
-<div><h3>Packaging Skills Improves Source-Task Execution</h3><p>34 个 RoboDojo 配置上，Opus 5.5 从无 harness 的 9.1% 到预训练后的 38.5%，Consolidation 后达到 49.4%。1.49 倍提速按两版都成功的场景计算。</p></div>
-<div><h3>Transfer Depends on the Interface</h3><p>原样移用整理后的 harness，PEAR 和 GPT-6.2 Astra 分别达到 24.4% 和 65.3%。迁移到 LIBERO-Long 需要平台适配器。十项 RoboWild 任务上，30 轮后训练的平均进度为 0.488，从头开始为 0.293。</p></div>
+<div><h3>Scene Construction</h3><p>Agent 在给定时间预算下构造碰撞体、关节、材质和场景文件。测试覆盖刚体、关节结构和可变形对象。</p></div>
+<div><h3>Physical Validation</h3><p>无界面加载场景后测静置、跌落、接触和目标对象状态。不同赛道使用各自适用的通过条件和分数。</p></div>
+<div><h3>Interaction Tests</h3><p>在搭好的场景里调用固定的机器人探针，报告接近、抓取、抬起、释放及示范回放结果。</p></div>
 </div>
 
   </section>
+  <section id="results">
+    <h2>Experiment</h2>
+    <p class="lead">评估 real-to-sim 生成器时，建议直接看交互测试与失败分层，渲染质量只覆盖其中一部分。</p>
+<div class="details">
+<div><h3>Object Assets Are Easier Than Interactive Rooms</h3><p>Claude Opus 5.5 在 MuJoCo／Isaac Sim 的总体分数为 43／42 分。按 MuJoCo 赛道拆分，物体 67、房间 35、示范 28，说明物体重建的成功难以直接外推到整场景。</p></div>
+<div><h3>Replay Is Especially Sensitive to Physical Mismatch</h3><p>最强 agent 的回放接触成功率也只有 18%。碰撞几何和物体位置的小偏差会沿着动作轨迹累积。</p></div>
+</div>
+<figure>
+  <a href="https://arxiv.org/html/2612.00957v1/res_agents.svg"><img src="https://arxiv.org/html/2612.00957v1/res_agents.svg" loading="lazy" decoding="async" alt="Fig. 3 · 各模型在固定 45 分钟预算下的多指标画像。加载失败会影响所在评估指标。"></a>
+  <figcaption>Fig. 3 · 各模型在固定 45 分钟预算下的多指标画像。加载失败会影响所在评估指标。</figcaption>
+</figure>
+  </section>
 </article>
 </main>
-<footer>图与正文依据 · <a href="https://arxiv.org/abs/2612.13193v1">arXiv 2612.13193v1</a> · <a href="https://robota-ai.github.io/robota-rsi/">作者项目页</a></footer>
+<footer>图与正文依据 · <a href="https://arxiv.org/abs/2612.00957v1">arXiv 2612.00957v1</a> · <a href="https://robosimready.github.io/">作者项目页</a></footer>
 <script src="../catalog.js" defer></script>
 <script src="../reader.js" defer></script>
 </body>
