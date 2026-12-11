@@ -173,1417 +173,6 @@
     "paper_name": "Tactus: Tactile & Pose Sensing Glove for Natural Dexterity Data Collection",
     "published_date": "2026-12-10"
   },
-  "2611.06913": {
-    "authors": [
-      "Balakumar Sundaralingam",
-      "Adithyavairavan Murali",
-      "Stan Birchfield"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.06913v1",
-    "paper_name": "cuRoboV2-Fast: Fast Torque-Limited Collision-Free Motion Planning",
-    "published_date": "2026-11-04"
-  },
-  "2611.07048": {
-    "authors": [
-      "Andrew W. Lo",
-      "Chaoyi Zhao"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.07048v1",
-    "paper_name": "Adapting the Process of Adaptation: Darwinian, Lamarckian, and Agent-Directed Evolution in AI",
-    "published_date": "2026-11-04"
-  },
-  "2611.07319": {
-    "authors": [
-      "Mengran Li",
-      "Bo Li",
-      "Weijing Zhao",
-      "Chengyang Zhang",
-      "Boyu Zhang",
-      "Jinfeng Xu",
-      "Zelin Zang",
-      "Victor C. M. Leung",
-      "Stan Z. Li"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.07319v1",
-    "paper_name": "WeightLoop: Weight-Space Programming with Experimental Feedback",
-    "published_date": "2026-11-05"
-  },
-  "2611.07469": {
-    "authors": [
-      "Y. L. Li",
-      "Y. H. Wu"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.07469v1",
-    "paper_name": "Recursive Self-Improvement for Long-Horizon Role-Playing Dialogue",
-    "published_date": "2026-11-05"
-  },
-  "2611.07624": {
-    "authors": [
-      "Xiaobo Wang",
-      "Zimu Wang",
-      "Siyu Ye",
-      "Jiaqi Li",
-      "Min Tang",
-      "Jun Bai",
-      "Yuling Shi",
-      "Ruobing Wang",
-      "Jingjing Zhang",
-      "Chaofan Wang",
-      "Kai Wu",
-      "Mengnan Qi",
-      "Kai Cai",
-      "Xiaodong Gu",
-      "Qi Liu",
-      "Zilong Zheng"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.07624v1",
-    "paper_name": "Beneath the Surface: What We Overlook When We Talk About Agent Evolution",
-    "published_date": "2026-11-05"
-  },
-  "2611.07712": {
-    "authors": [
-      "Nikita Kuzmin",
-      "Georgii Demianchuk",
-      "Mariya Lezina",
-      "Yara Mahmoud",
-      "Iana Zhura",
-      "Miguel Altamirano Cabrera",
-      "Dzmitry Tsetserukou"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.07712v1",
-    "paper_name": "AffectiveVLA: Safe and Intent-Aware VLA Control for Human-Humanoid Social Interaction",
-    "published_date": "2026-11-05"
-  },
-  "2611.07755": {
-    "authors": [
-      "Jaival Chauhan",
-      "Vikram Singh",
-      "Pruthwik Mishra"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.07755v1",
-    "paper_name": "Automated Video-to-QA Pipeline: End-to-End Question Generation and Verification Using Large Language Models",
-    "published_date": "2026-11-05"
-  },
-  "2611.07825": {
-    "authors": [
-      "Jisen Lei",
-      "Huizhi Liang"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.07825v1",
-    "paper_name": "Generate-then-Rank: Learning Symbolic Goal Interpretation for Embodied Agents",
-    "published_date": "2026-11-05"
-  },
-  "2611.07881": {
-    "authors": [
-      "Yijiong Lin",
-      "Wenhao He",
-      "Toby Jack",
-      "Max Yang",
-      "Haoran Li",
-      "Nathan F. Lepora"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.07881v1",
-    "paper_name": "TactileLab: Sim-to-Real Dexterous Robot Manipulation with Efficient Shear-Sensitive Tactile Simulation",
-    "published_date": "2026-11-05"
-  },
-  "2611.08314": {
-    "authors": [
-      "Timon S. Gutleb"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08314v1",
-    "paper_name": "Interpretable many-body interaction laws for collective motion from few trajectories",
-    "published_date": "2026-11-05"
-  },
-  "2611.08318": {
-    "authors": [
-      "Wenbo Huang",
-      "Jianxin Bi",
-      "Shunyu Yang",
-      "Ruiyang Si",
-      "Rui Ni",
-      "Qiang Wang",
-      "Shulong Jiang",
-      "Yintianrun Zhang",
-      "Feixiang Ruan",
-      "Kewei Zhang",
-      "Ye Huang",
-      "Shukai Gong",
-      "Daquan Zhou"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.08318v1",
-    "paper_name": "Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement",
-    "published_date": "2026-11-05"
-  },
-  "2611.08321": {
-    "authors": [
-      "Bektur Ryskeldiev"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08321v1",
-    "paper_name": "ControlAnything: Generative UI and On-Demand Device Integration for Mixed-Reality Hand Interaction by a Coding Agent",
-    "published_date": "2026-11-05"
-  },
-  "2611.08338": {
-    "authors": [
-      "Robert Ren",
-      "Matthew Bronars",
-      "He Zhu",
-      "Yikai Tang",
-      "Jianing Zhang",
-      "Sergey Zakharov",
-      "Pavel Tokmakov",
-      "Katerina Fragkiadaki"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08338v1",
-    "paper_name": "GPWM: Modeling the World as 3D Particle Motion",
-    "published_date": "2026-11-05"
-  },
-  "2611.08342": {
-    "authors": [
-      "Adnan Armouti",
-      "Guanyue Qian",
-      "Rajalakshmi Nandakumar"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08342v1",
-    "paper_name": "4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering",
-    "published_date": "2026-11-05"
-  },
-  "2611.08343": {
-    "authors": [
-      "Howard Halim",
-      "Eyasu Getahun Chekole",
-      "Jianying Zhou"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08343v1",
-    "paper_name": "LABBA: LLM-Assisted Behavioral Biometric Authentication",
-    "published_date": "2026-11-05"
-  },
-  "2611.08351": {
-    "authors": [
-      "Bardiya Aryanfard",
-      "Monika Henzinger",
-      "John Kuszmaul",
-      "Jakob Nogler",
-      "Virginia Vassilevska Williams"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08351v1",
-    "paper_name": "Connectivity in a New Bounded-Space Dynamic Model",
-    "published_date": "2026-11-05"
-  },
-  "2611.08368": {
-    "authors": [
-      "Sacha Jungerman",
-      "Kaustubh Sadekar",
-      "Avery Gump",
-      "Sriram Narayanan",
-      "Shantanu Gupta",
-      "Bhuyashi Deka",
-      "Srinivasa Narasimhan",
-      "Atul Ingle",
-      "Mohit Gupta"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08368v1",
-    "paper_name": "VisionSIM: Beyond Idealized Sensors - A Multi-Modal Simulator for Robot Perception",
-    "published_date": "2026-11-05"
-  },
-  "2611.08371": {
-    "authors": [
-      "František Stloukal",
-      "Fabienne Jézéquel"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08371v1",
-    "paper_name": "Lord of the Precision, the Two Floats: Double-Word Arithmetic for Complex Numbers",
-    "published_date": "2026-11-05"
-  },
-  "2611.08372": {
-    "authors": [
-      "Sateesh Kumar",
-      "Arnav Balaji",
-      "Arpit Bahety",
-      "Skand Peri",
-      "Georgios Pavlakos",
-      "Roberto Martín-Martín"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08372v1",
-    "paper_name": "MOMASPLAT: Dynamic Novel-View Demonstration Augmentation for Mobile Manipulation",
-    "published_date": "2026-11-05"
-  },
-  "2611.08389": {
-    "authors": [
-      "Mëmëdhe Ibrahimi",
-      "Giovanni Simone Sticca",
-      "Angelo Ferrara",
-      "Francesco Musumeci",
-      "Massimo Tornatore"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08389v1",
-    "paper_name": "When Less is More: Emerging Network-Wide Use Cases for Hollow-Core Fibers in Optical Networks [Invited]",
-    "published_date": "2026-11-05"
-  },
-  "2611.08390": {
-    "authors": [
-      "Shanghao Shi",
-      "Jian Xiao",
-      "Ching-Hsiang Chan",
-      "Sanjoy Baruah",
-      "Sastry Kompella",
-      "Yevgeniy Vorobeychik",
-      "William Yeoh",
-      "Ning Zhang"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08390v1",
-    "paper_name": "SCALE: Real-Time Latent Communication for Cyber-Physical Agents",
-    "published_date": "2026-11-05"
-  },
-  "2611.08392": {
-    "authors": [
-      "Yingtai Li",
-      "Ruoyan Wang",
-      "Yu Li",
-      "Shaohua Kevin Zhou"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08392v1",
-    "paper_name": "Learning a patient world model for health system simulation in intensive care",
-    "published_date": "2026-11-05"
-  },
-  "2611.08393": {
-    "authors": [
-      "Obed Honour Eje",
-      "Oluwatosin Kolade",
-      "Glory Bagai",
-      "Taliha Abiodun Folorunso"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08393v1",
-    "paper_name": "Adaptive Low-Light Enhancement for Road Anomaly Detection: A Multi-Architecture Benchmark and Edge Deployment Study",
-    "published_date": "2026-11-05"
-  },
-  "2611.08407": {
-    "authors": [
-      "Vongani H. Maluleke",
-      "James Ni",
-      "Kie Horiuchi",
-      "Lea Wilken",
-      "Jiahui Lei",
-      "Evonne Ng",
-      "Roei Herzig",
-      "Jitendra Malik",
-      "Trevor Darrell",
-      "Angjoo Kanazawa"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08407v1",
-    "paper_name": "Social Humanoid: Socially Responsive Human-Humanoid Interaction",
-    "published_date": "2026-11-05"
-  },
-  "2611.08409": {
-    "authors": [
-      "Joshua Stiller",
-      "Annika Schneider",
-      "Eyke Hüllermeier"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08409v1",
-    "paper_name": "Conformal Prediction for Time-Dependent PDEs",
-    "published_date": "2026-11-05"
-  },
-  "2611.08414": {
-    "authors": [
-      "Chenruo Liu",
-      "Zihan Wang",
-      "Yijun Dong",
-      "Qi Lei"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08414v1",
-    "paper_name": "Spectral and Subspace Dynamics of LoRA in Supervised Fine-Tuning and Reinforcement Learning",
-    "published_date": "2026-11-05"
-  },
-  "2611.08416": {
-    "authors": [
-      "Andreas Galanis",
-      "Daniel Stefankovic"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08416v1",
-    "paper_name": "Low-Temperature Sampling via Equilibrium Disagreements",
-    "published_date": "2026-11-05"
-  },
-  "2611.08426": {
-    "authors": [
-      "Wooyoung Chung",
-      "Stas Tiomkin"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08426v1",
-    "paper_name": "Dynamics Aware Past-Future Information Bottleneck",
-    "published_date": "2026-11-05"
-  },
-  "2611.08436": {
-    "authors": [
-      "Pang-Chi Lo",
-      "Jhao-Syun Lai",
-      "Tsung-Wei Ke"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08436v1",
-    "paper_name": "SM4RT: Cascaded Feed-forward Model for 4D Reconstruction",
-    "published_date": "2026-11-05"
-  },
-  "2611.08438": {
-    "authors": [
-      "Fazl Barez",
-      "Tung-Yu Wu",
-      "Hunar Batra",
-      "Gabriele Dominici",
-      "Florent Draye",
-      "Yanai Elazar",
-      "Damiano Fornasiere",
-      "Antía García",
-      "Abir Harrasse",
-      "Riley Harris",
-      "Sara Hooker",
-      "Michael Lan",
-      "Belinda Z. Li",
-      "Aaron Maiwald",
-      "Narmeen Fatimah Oozeer",
-      "Naomi Saphra",
-      "Or David Shafran",
-      "Adi Simhi",
-      "Robert Trager",
-      "Shriyash Kaustubh Upadhyay",
-      "Ziyu Yao",
-      "Yu Zhao",
-      "Shay B. Cohen",
-      "Mor Geva",
-      "Yoshua Bengio",
-      "Stella Biderman",
-      "Hassan Sajjad"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08438v1",
-    "paper_name": "Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety",
-    "published_date": "2026-11-05"
-  },
-  "2611.08441": {
-    "authors": [
-      "Hongsen Cao",
-      "Chia-Yen Chiang",
-      "Mona Jaber",
-      "Meihui Wang",
-      "Yasmin Fathy"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08441v1",
-    "paper_name": "Edge-Assisted Crowdsensing for Explainable Cyclist Safety Perception",
-    "published_date": "2026-11-05"
-  },
-  "2611.08444": {
-    "authors": [
-      "Armando Angrisani",
-      "Hela Mhiri"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08444v1",
-    "paper_name": "Polynomial-time classical simulation of boson and fermion sampling under thermal loss",
-    "published_date": "2026-11-05"
-  },
-  "2611.08449": {
-    "authors": [
-      "Yu-Cheng Chou",
-      "Shihao Wang",
-      "Jin Huang",
-      "Chi-Pin Huang",
-      "Chiao-An Yang",
-      "Xianzhe Fan",
-      "Jing Wang",
-      "Zhiqi Li",
-      "Yuanguo Kuang",
-      "Ruijie Zheng",
-      "Johan Bjorck",
-      "Sifei Liu",
-      "Hang Su",
-      "Abhishek Badki",
-      "Lei Zhang",
-      "Alan Yuille",
-      "Linxi \"Jim'' Fan",
-      "Jan Kautz",
-      "Zhiding Yu"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08449v1",
-    "paper_name": "VFlash: Fast, Accurate Visual Planning via Flash Primitive Decoding",
-    "published_date": "2026-11-05"
-  },
-  "2611.08457": {
-    "authors": [
-      "Yi Feng",
-      "Andrea Paudice"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08457v1",
-    "paper_name": "Adversarial Training with Large Step Sizes: Implicit Bias, Optimization, and Sharpness",
-    "published_date": "2026-11-05"
-  },
-  "2611.08458": {
-    "authors": [
-      "Yixiao Wang",
-      "Peiyi Chen",
-      "Mustafa Mukadam",
-      "Shreekant Gayaka",
-      "Masayoshi Tomizuka",
-      "Son Tran"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.08458v1",
-    "paper_name": "Latent RL Priors for Data-Efficient Dexterous Manipulation",
-    "published_date": "2026-11-05"
-  },
-  "2611.08477": {
-    "authors": [
-      "Yanlin Jin",
-      "Bowen Yang",
-      "Cheng Zhang",
-      "Yifan Yang",
-      "Zhe Li",
-      "Jianfei Cai",
-      "Kai Zhu"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.08477v1",
-    "paper_name": "EgoGeneralist: Unifying Egocentric Action-Video Tasks through Video-Native Modeling",
-    "published_date": "2026-11-05"
-  },
-  "2611.08577": {
-    "authors": [
-      "Meituan Robotics Team",
-      "Caicheng Wang",
-      "Chen Zhao",
-      "Chengpeng Jin",
-      "Duo Xu",
-      "Fengjiao Chen",
-      "Guanglu Wan",
-      "Heqing Yang",
-      "Jia Wang",
-      "Jiacong Zhou",
-      "Jie Hu",
-      "Jiyuan Ru",
-      "Lingfeng Zhang",
-      "Linjiang Huang",
-      "Manyuan Zhang",
-      "Ningchu Liu",
-      "Shijie Zhou",
-      "Si Liu",
-      "Shuo Li",
-      "Tianyi Zhang",
-      "Xi Zhang",
-      "Xin Chen",
-      "Xuezhi Cao",
-      "Xunliang Cai",
-      "Yanbin Zeng",
-      "Yang Yang",
-      "Yang Yi",
-      "Yanli Tan",
-      "Yifu Xu",
-      "Yimeng Jia",
-      "Yuchen Tang",
-      "Yuchen Xie",
-      "Yuxiang Zheng",
-      "Zerwei Chng",
-      "Zilong Huang",
-      "Zipeng Ye",
-      "Ziyuan Qin",
-      "Ziqin Wang"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.08577v1",
-    "paper_name": "Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation",
-    "published_date": "2026-11-05"
-  },
-  "2611.08939": {
-    "authors": [
-      "Ke Zhang",
-      "Lixin Xu",
-      "Ziyi Wang",
-      "Xiyue Dong",
-      "Jie Tan",
-      "Lianghu Shao",
-      "Xianpeng Wang",
-      "Chuanyu Li",
-      "Renjing Xu"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.08939v1",
-    "paper_name": "RevoSim: Scalable Multimodal Tactile Simulation for Dexterous Manipulation",
-    "published_date": "2026-11-06"
-  },
-  "2611.08946": {
-    "authors": [
-      "Jingdong Zhang",
-      "Jionghao Wang",
-      "Zhengming Yu",
-      "Yancheng Cai",
-      "Wei Chow",
-      "Chris Choy",
-      "Zhiyang Dou",
-      "Hang Hua",
-      "Jiachen Li",
-      "Zhixuan Liu",
-      "Chen Wang",
-      "Songlin Wei",
-      "Siyuan Yang",
-      "Yu Yuan",
-      "Xiaohang Zhan",
-      "Yucheng Zhang",
-      "Shuhong Zheng",
-      "Xin Li",
-      "Lingjie Liu",
-      "Wojciech Matusik",
-      "Zhengzhong Tu",
-      "Wenping Wang"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.08946v1",
-    "paper_name": "Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents",
-    "published_date": "2026-11-06"
-  },
-  "2611.09036": {
-    "authors": [
-      "Mohamed Elmoghany",
-      "Kehan Li",
-      "Ruoqu Chen",
-      "Tarun Chiruvolu",
-      "Shutong Zhang",
-      "Ryan Wang",
-      "Stephen Tian",
-      "Yaru Niu",
-      "Michelle Guo",
-      "Ding Zhao",
-      "Weiyu Liu",
-      "Mengdi Xu",
-      "Li Fei-Fei",
-      "Jiajun Wu"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.09036v1",
-    "paper_name": "ToolDex: An Ego-Exo Human Demonstration Dataset for Creative Physical Tool Use",
-    "published_date": "2026-11-06"
-  },
-  "2611.09218": {
-    "authors": [
-      "Yuhao Tan",
-      "Hanyun Jiang",
-      "Fangkai Yang",
-      "Yuan Yao",
-      "Taolue Chen",
-      "Bo Qiao",
-      "Yu Kang",
-      "Lu Wang",
-      "Pu Zhao",
-      "Xiaoxing Ma",
-      "Qingwei Lin"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.09218v2",
-    "paper_name": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
-    "published_date": "2026-11-06"
-  },
-  "2611.09318": {
-    "authors": [
-      "Baolin Chong",
-      "Dongfang Xu",
-      "Qiaosi Wang",
-      "Fuhui Zhou",
-      "Qihui Wu"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.09318v1",
-    "paper_name": "Recursively Self-Improving Electromagnetic Spectrum Agents: Architecture and Operation",
-    "published_date": "2026-11-06"
-  },
-  "2611.10089": {
-    "authors": [
-      "Mahabubur Rahman Miraj",
-      "Hongyu Huang",
-      "Nankun Mu",
-      "Chao Chen",
-      "Shanqin Yi"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.10089v1",
-    "paper_name": "META-IR: Meta-Introspective Reasoning for Adaptive Safety Alignment in LLM",
-    "published_date": "2026-11-06"
-  },
-  "2611.10261": {
-    "authors": [
-      "Vincent Conitzer"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.10261v1",
-    "paper_name": "Is Recursive Self-Improvement Safe?",
-    "published_date": "2026-11-06"
-  },
-  "2611.10283": {
-    "authors": [
-      "Stephen P. Jordan",
-      "Quynh T. Nguyen",
-      "Leo Zhou"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10283v1",
-    "paper_name": "Regev's Reduction Reaches Reconstruction",
-    "published_date": "2026-11-06"
-  },
-  "2611.10298": {
-    "authors": [
-      "Weijie Yuan"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10298v1",
-    "paper_name": "Mobility Information Capacity of Multi-Robot Systems: Safety-Aware Maneuver Design",
-    "published_date": "2026-11-06"
-  },
-  "2611.10316": {
-    "authors": [
-      "Prerana Ramkumar",
-      "Suhas Suresh Bharadwaj",
-      "Fazal Hameed"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10316v1",
-    "paper_name": "The World Model Planning Accelerator (WMPA): Hardware-Algorithm Co-Design for Embedded AI in Robotics",
-    "published_date": "2026-11-06"
-  },
-  "2611.10341": {
-    "authors": [
-      "Shengqi Zhu",
-      "Sheshera Mysore",
-      "Bahareh Sarrafzadeh"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10341v1",
-    "paper_name": "Collaboration Signatures: Tracking Long-Horizon Dynamics of Cross-Meeting Collaboration Networks",
-    "published_date": "2026-11-07"
-  },
-  "2611.10343": {
-    "authors": [
-      "Aryaman Gupta",
-      "Xiaoyue Wu",
-      "Rana Soltani Zarrin",
-      "Mark Van der Merwe"
-    ],
-    "categories": [
-      "Dexterous",
-      "Physical"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.10343v1",
-    "paper_name": "GUARD: Anomaly-Informed Q-Steering for Generative Robot Policies in Dexterous Manipulation",
-    "published_date": "2026-11-07"
-  },
-  "2611.10345": {
-    "authors": [
-      "Yan Dai",
-      "Tao Lin",
-      "Aleksandrs Slivkins"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10345v1",
-    "paper_name": "The Power of Two Choices in Dynamic Pricing: As Good As Full Feedback, Instance-Wise",
-    "published_date": "2026-11-07"
-  },
-  "2611.10349": {
-    "authors": [
-      "Jingtong Yang",
-      "Dongding Lin",
-      "Jian Wang",
-      "Wenjie Li"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10349v1",
-    "paper_name": "SituRecBench: Evaluating Frontier Models as Situated Recommendation Assistants in 3D Environments",
-    "published_date": "2026-11-07"
-  },
-  "2611.10359": {
-    "authors": [
-      "Lleyton Ariton"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10359v1",
-    "paper_name": "Spiking Sensory Networks",
-    "published_date": "2026-11-07"
-  },
-  "2611.10360": {
-    "authors": [
-      "Mohab Bahnassy",
-      "Omar Saqr",
-      "Hamada Rizk",
-      "Moustafa Youssef"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10360v1",
-    "paper_name": "MambaLoc: Lightweight Indoor Localization Using Cross-Modal Knowledge Distillation",
-    "published_date": "2026-11-07"
-  },
-  "2611.10376": {
-    "authors": [
-      "Rayen Dhahri",
-      "Lei Sun",
-      "Victor Javier Kartsch Morinigo",
-      "Alice Pagnoux",
-      "Luca Benini",
-      "Danda Pani Paudel",
-      "Luc Van Gool"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10376v1",
-    "paper_name": "PhysDNet: Physics-Driven Gradient Amplification for Real-Time Image Dehazing",
-    "published_date": "2026-11-07"
-  },
-  "2611.10377": {
-    "authors": [
-      "Zhangding Liu",
-      "Neda Mohammadi",
-      "John E. Taylor"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10377v1",
-    "paper_name": "Vision Language Models for Primary Structure Threat Identification in Wildland Urban Interface Fires",
-    "published_date": "2026-11-07"
-  },
-  "2611.10379": {
-    "authors": [
-      "Yiren Lu",
-      "Disheng Liu",
-      "Sreya Srinidhi",
-      "Yunlai Zhou",
-      "Yiran Qiao",
-      "Chaoda Song",
-      "Tuo Liang",
-      "Jing Ma",
-      "Huan Wang",
-      "Yu Yin"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10379v1",
-    "paper_name": "RefineSplat: Reconstruction-Guided Object-Centric Gaussian Splatting for Open-Vocabulary Querying",
-    "published_date": "2026-11-07"
-  },
-  "2611.10380": {
-    "authors": [
-      "Sergio Rincón",
-      "Gabriel González",
-      "Nicolás Andrade",
-      "Rafael Velásquez",
-      "Sebastián Ojeda",
-      "Juanita Puentes",
-      "Nicolás Aparicio",
-      "Paula Cárdenas",
-      "Pablo Arbeláez"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10380v1",
-    "paper_name": "Quantitative Assessment of Crystal Structure Prediction",
-    "published_date": "2026-11-07"
-  },
-  "2611.10386": {
-    "authors": [
-      "Faias Satter",
-      "Shaker Islam",
-      "Aminul Islam"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10386v1",
-    "paper_name": "Pruning DNA Sequence",
-    "published_date": "2026-11-07"
-  },
-  "2611.10400": {
-    "authors": [
-      "Riad Ahmed",
-      "Sujosh Nag",
-      "Moniruzzaman Akash",
-      "Momotaz Begum"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10400v1",
-    "paper_name": "Detecting and Explaining Robot Policy Failures from Sparse Internal Features",
-    "published_date": "2026-11-07"
-  },
-  "2611.10410": {
-    "authors": [
-      "Qiyang Yan",
-      "Yulin Liu",
-      "Akash Sharma",
-      "Haozhi Qi",
-      "Guanya Shi",
-      "C. Karen Liu"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.10410v1",
-    "paper_name": "SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity",
-    "published_date": "2026-11-07"
-  },
-  "2611.10413": {
-    "authors": [
-      "Song Qiya",
-      "Tian Siyu",
-      "Li Shutao",
-      "Dian Renwei",
-      "Sun Long",
-      "Liu Jinyang"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10413v1",
-    "paper_name": "Frequency-Structure Complementary Modeling for Hyperspectral Image Fusion",
-    "published_date": "2026-11-07"
-  },
-  "2611.10425": {
-    "authors": [
-      "Raditio Ghifiardi",
-      "Rifny Rachman"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.10425v1",
-    "paper_name": "Governed Self-Improvement for a Local-First Security Analyzer: Baseline Measurements and a Preregistered Evaluation Protocol for Tantular Cyber",
-    "published_date": "2026-11-07"
-  },
-  "2611.10430": {
-    "authors": [
-      "Phillip J. K. Christoffersen",
-      "Rachel Ma",
-      "Patrick Barragán",
-      "Dylan Hadfield-Menell"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10430v1",
-    "paper_name": "Deploying Physically and Epistemically Compliant Agents by Distilling Belief-Space Task and Motion Planners",
-    "published_date": "2026-11-07"
-  },
-  "2611.10435": {
-    "authors": [
-      "Jamie Santos",
-      "Kagan Tumer"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10435v1",
-    "paper_name": "Multi-Objective Adaptation After Deployment: A Position on World Models for Remote Robot Teams",
-    "published_date": "2026-11-07"
-  },
-  "2611.10443": {
-    "authors": [
-      "Jungin Park",
-      "Chaoran Zhu",
-      "Changjae Oh",
-      "Kwanghoon Sohn"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10443v1",
-    "paper_name": "Spatial Representation Distillation and Knowledge Routing for Vision-Language-Action Models",
-    "published_date": "2026-11-07"
-  },
-  "2611.10451": {
-    "authors": [
-      "Rongqian Chen",
-      "Yiding Chen",
-      "Jijie Zhou",
-      "Tom Z. Jiahao"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.10451v1",
-    "paper_name": "Grip, Trace, Write: Force-Aware Imitation and Reinforcement Learning for High-DoF Robotic Handwriting",
-    "published_date": "2026-11-07"
-  },
-  "2611.10454": {
-    "authors": [
-      "Md. Abu Horaira"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10454v1",
-    "paper_name": "Decentralised Drone Swarm Formation under Silent Failures with ACO Pheromone Claims and PSO Tuning",
-    "published_date": "2026-11-07"
-  },
-  "2611.10461": {
-    "authors": [
-      "Stefano Bruno",
-      "Dong-Young Lim"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10461v1",
-    "paper_name": "Zeroth-Order Langevin Dynamics for Stochastic Nonconvex Optimization: Curvature Regularization and Non-Asymptotic Guarantees",
-    "published_date": "2026-11-07"
-  },
-  "2611.10463": {
-    "authors": [
-      "Tao Zhang",
-      "Yuhang He"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.10463v1",
-    "paper_name": "LongCapHarness: Capability-Guided Auto-Harnessing for Long-Context Reasoning",
-    "published_date": "2026-11-07"
-  },
-  "2611.10468": {
-    "authors": [
-      "Huy Hoang Le",
-      "Haoguang Wang",
-      "Christian Moya",
-      "Marcos Netto",
-      "Guang Lin"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10468v1",
-    "paper_name": "Dynamic State Estimation from Sparse PMUs via Physics-Informed Graph Neural Operators",
-    "published_date": "2026-11-07"
-  },
-  "2611.10483": {
-    "authors": [
-      "Mengyu Wang",
-      "Ken Deng",
-      "Yftah Ziser",
-      "Shay B. Cohen",
-      "Tiejun Ma"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10483v1",
-    "paper_name": "They Can See It but Not Say It: Iterative Self Knowledge Re-expression in Visual Reasoning Relative Pose Identification",
-    "published_date": "2026-11-07"
-  },
-  "2611.10485": {
-    "authors": [
-      "Jiaxin Gao",
-      "Ziyu Yue",
-      "Yaohua Liu",
-      "Danchen Cui",
-      "Zhihui Zhao",
-      "Zhixun Su"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10485v1",
-    "paper_name": "Decoupling Direction and Magnitude: Language-Steered Flow Matching for Super-Resolution in the Dark",
-    "published_date": "2026-11-07"
-  },
-  "2611.10490": {
-    "authors": [
-      "Aijia Yang",
-      "Arsh Tangri",
-      "Sergey Zakharov",
-      "Krishna Murthy Jatavallabhula"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.10490v1",
-    "paper_name": "Tactile Sensors Are an Effective Substitute for Wrist Cameras in Contact-Rich or Occluded Manipulation",
-    "published_date": "2026-11-07"
-  },
-  "2611.10498": {
-    "authors": [
-      "Rajat Bhattacharjya",
-      "Changwoon Lee",
-      "Hyeonjong Ju",
-      "Sing-Yao Wu",
-      "Hamidreza Alikhani",
-      "Zhuoyi Yang",
-      "Ian Harris",
-      "Nalini Venkatasubramanian",
-      "Nikil Dutt"
-    ],
-    "categories": [
-      "Physical"
-    ],
-    "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2611.10498v1",
-    "paper_name": "EmbodiedIntentBench: Benchmarking Intent-Driven Runtime Adaptation for Mobile Robotic Missions",
-    "published_date": "2026-11-07"
-  },
-  "2611.10510": {
-    "authors": [
-      "Zheng Sun",
-      "Zhihao Li",
-      "Zhuo Li",
-      "Wenrui Liu",
-      "Xin Wang",
-      "Fei Chen"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.10510v1",
-    "paper_name": "ReSkill: Selective Self-Improvement for Robot Manipulation",
-    "published_date": "2026-11-07"
-  },
-  "2611.10647": {
-    "authors": [
-      "Taeyun Kim",
-      "Jinsoo Shin",
-      "Taehwa Kim",
-      "Taeyoon Kim",
-      "Jinyoung Choi"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.10647v1",
-    "paper_name": "Which Taxels, Not How Many: Tactile Sensor Placement for Dexterous Policies",
-    "published_date": "2026-11-07"
-  },
-  "2611.10719": {
-    "authors": [
-      "Xiaojie Cai",
-      "Jiayi Chen",
-      "Junwei Chen",
-      "Yu Chen",
-      "Sikai Cheng",
-      "Jinquan Dai",
-      "Siyuan Feng",
-      "Bin Fu",
-      "Dayuan Fu",
-      "Guosheng Gao",
-      "Qipeng Guo",
-      "Chenwei He",
-      "Zhulin Hu",
-      "Yaxing Huang",
-      "Shuomeng Jia",
-      "Mohan Jiang",
-      "Keyang Lei",
-      "Hongliang Li",
-      "Xuefeng Li",
-      "Zhaocheng Li",
-      "Jifan Lin",
-      "Pengfei Liu",
-      "Xinghan Liu",
-      "Yixiu Liu",
-      "Pengrui Lu",
-      "Siyuan Lu",
-      "Kai Lv",
-      "Tiantian Mi",
-      "Yang Nan",
-      "Yu Qiao",
-      "Yiwei Qin",
-      "Xipeng Qiu",
-      "Junhao Shi",
-      "Runzhou Shi",
-      "Jiadi Su",
-      "Bohao Tang",
-      "Hanning Wang",
-      "Keqi Wang",
-      "Pan Wang",
-      "Ran Wang",
-      "Shaojing Wang",
-      "Yishuo Wang",
-      "Zhixin Wang",
-      "Shenyu Wu",
-      "Muhang Xie",
-      "Tianze Xu",
-      "Hang Yan",
-      "Lvmanshan Ye",
-      "Hongche Yu",
-      "Junjie Yu",
-      "Lantian Zhang",
-      "Ruihang Zhang",
-      "Bin Zhao",
-      "Chenyang Zhou",
-      "Zijin Zhou",
-      "Wenhong Zhu",
-      "Zemu Zhu",
-      "Yumin Zhuang",
-      "Haoyang Zou"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.10719v1",
-    "paper_name": "No Second Run: Does RSI Stop at Frontier Pre-training?",
-    "published_date": "2026-11-07"
-  },
-  "2611.10787": {
-    "authors": [
-      "Zihe Gao",
-      "Zhengling Qi",
-      "Yifan Cui"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.10787v1",
-    "paper_name": "Trustworthy Recursive Self-Improvement with Statistical Guarantees",
-    "published_date": "2026-11-07"
-  },
-  "2611.10967": {
-    "authors": [
-      "Dong Fang",
-      "Feixuan Huang",
-      "Yuanxin Zhong",
-      "Yuxiang Gao",
-      "Qi Song",
-      "Yunlong Wang",
-      "Xiaosong Jia",
-      "Yu-Gang Jiang"
-    ],
-    "categories": [
-      "Dexterous"
-    ],
-    "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2611.10967v1",
-    "paper_name": "BAT-WAM: Bridging Action and Touch in World-Action Models for Dexterous Hands",
-    "published_date": "2026-11-07"
-  },
-  "2611.11023": {
-    "authors": [
-      "Wanlu Sun",
-      "Zhenhui Yuan",
-      "Xiang Ji",
-      "Yi Han",
-      "Qing Li",
-      "Gan Zheng"
-    ],
-    "categories": [
-      "Agent"
-    ],
-    "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.11023v1",
-    "paper_name": "Where Should Models Run? A Collaborative Inference Framework for Embodied Intelligence in 6G",
-    "published_date": "2026-11-07"
-  },
   "2611.11166": {
     "authors": [
       "Zhongxi Chen",
@@ -10285,6 +8874,30 @@
     "paper_name": "Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions",
     "published_date": "2026-11-27"
   },
+  "2611.38518": {
+    "authors": [
+      "Kuo-Han Hung",
+      "Perry Dong",
+      "Dorsa Sadigh",
+      "Chelsea Finn"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.38518v1",
+    "paper_name": "Vision Pretraining for Efficient Online Reinforcement Learning",
+    "published_date": "2026-11-28"
+  },
+  "2611.38520": {
+    "authors": [
+      "Oliver Jenkinson",
+      "Hang Zhao"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.38520v1",
+    "paper_name": "Sharpness of the Dini condition in Livšic's theorem and the Mañé lemma",
+    "published_date": "2026-11-28"
+  },
   "2611.38542": {
     "authors": [
       "Zihao Liu",
@@ -10320,6 +8933,46 @@
     "paper_link": "https://arxiv.org/abs/2611.38699v1",
     "paper_name": "DexWM-Bench: Evaluating Fine-Grained Control and Interaction Fidelity for Dexterous World Models",
     "published_date": "2026-11-28"
+  },
+  "2611.39194": {
+    "authors": [
+      "Junli Ren",
+      "Kaixiang Yao",
+      "Junfeng Long",
+      "Tao Huang",
+      "Huayi Wang",
+      "Yuxiao Chen",
+      "Wenhao Ding",
+      "Yan Wang",
+      "Wenjie Luo",
+      "Boris Ivanovic",
+      "Ping Luo",
+      "Masayoshi Tomizuka",
+      "Pieter Abbeel",
+      "Marco Pavone",
+      "Yuxin Chen",
+      "Ran Tian"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.39194v1",
+    "paper_name": "ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video",
+    "published_date": "2026-11-29"
+  },
+  "2611.39249": {
+    "authors": [
+      "Ahmet Berke Gokmen",
+      "Atakan Topcu",
+      "Fiona Ryan",
+      "Yutong Bai",
+      "Sergey Levine",
+      "Trevor Darrell"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.39249v1",
+    "paper_name": "Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction",
+    "published_date": "2026-11-29"
   },
   "2611.39251": {
     "authors": [
@@ -10378,6 +9031,82 @@
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2611.39342v1",
     "paper_name": "Recursive Self-Models for Efficient and Long-Horizon JEPA Planning",
+    "published_date": "2026-11-29"
+  },
+  "2611.39356": {
+    "authors": [
+      "Zhiyuan Song",
+      "Dezhi Qin",
+      "Zhihai Bi",
+      "Jinglan Xu",
+      "Kai Chen",
+      "Hang Zhao",
+      "Jun Ma"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.39356v1",
+    "paper_name": "Intent-Aware Whole-Body Coordination for Human-Humanoid Collaborative Transport",
+    "published_date": "2026-11-29"
+  },
+  "2611.39431": {
+    "authors": [
+      "Jingxiang Guo",
+      "Jiaqi Bai",
+      "Weize Li",
+      "Yujie Zang",
+      "Haoyuan Deng",
+      "Haichao Liu",
+      "Puming Jiang",
+      "Huang Huang",
+      "Peiqi Yu",
+      "Zihan Ding",
+      "Quanyi Li",
+      "Zeyi Li",
+      "Jiayi Li",
+      "Yanzhe Chen",
+      "Yiyuan Pan",
+      "Shangtao Li",
+      "Siyuan Cen",
+      "Haoyi Duan",
+      "Chen Gao",
+      "Jindou Jia",
+      "Jiachen Li",
+      "Zhigen Zhao",
+      "Kaixin Li",
+      "Kevin Qinghong Lin",
+      "Kevin Yuchen Ma",
+      "Anxing Xiao",
+      "Cunjun Yu",
+      "Kaiyuan Chen",
+      "Yongxi Lai",
+      "Shuangyu Xie",
+      "Xiaopan Zhang",
+      "Haoyu Zhao",
+      "Uksang Yoo",
+      "Zehao Wang",
+      "Yuhang Zheng",
+      "Xinyue Zhu",
+      "Kaichen Zhou",
+      "Zhenyu Wei",
+      "Mike Zheng Shou",
+      "Ziwei Wang",
+      "Yan Wu",
+      "Mingyu Ding",
+      "Zhuo Xu",
+      "Jiachen Li",
+      "Yilun Du",
+      "Yuke Zhu",
+      "Jiajun Wu",
+      "David Hsu",
+      "Ken Goldberg",
+      "Jianfei Yang",
+      "Shuicheng Yan"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.39431v1",
+    "paper_name": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
     "published_date": "2026-11-29"
   },
   "2611.39453": {
@@ -10506,7 +9235,7 @@
       "Agent"
     ],
     "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2611.39809v1",
+    "paper_link": "https://arxiv.org/abs/2611.39809v2",
     "paper_name": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
     "published_date": "2026-11-29"
   },
@@ -10555,6 +9284,23 @@
     "paper_link": "https://arxiv.org/abs/2611.39968v1",
     "paper_name": "Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop",
     "published_date": "2026-11-29"
+  },
+  "2611.40248": {
+    "authors": [
+      "Jinkun Cao",
+      "Shibo Zhao",
+      "Adam Setapen",
+      "Guanya Shi",
+      "Karen Liu",
+      "Pieter Abbeel",
+      "Rocky Duan",
+      "Carmelo Sferrazza"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.40248v1",
+    "paper_name": "Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking",
+    "published_date": "2026-11-30"
   },
   "2611.40290": {
     "authors": [
@@ -10965,6 +9711,26 @@
     "paper_name": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
     "published_date": "2026-11-30"
   },
+  "2611.41502": {
+    "authors": [
+      "Tianyuan Dai",
+      "Kevin Lin",
+      "Yunfan Jiang",
+      "Minghuan Liu",
+      "Junhong Xu",
+      "Justin Tran",
+      "Benjamin Nguyen",
+      "Yingrui Huang",
+      "Linxi \"Jim\" Fan",
+      "Ajay Mandlekar",
+      "Yuke Zhu"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.41502v1",
+    "paper_name": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning",
+    "published_date": "2026-11-30"
+  },
   "2611.41643": {
     "authors": [
       "Liu Liu",
@@ -11250,6 +10016,17 @@
     "paper_name": "Power-Dependent Optimal Detuning of Microring Modulators Under Fabrication Variations",
     "published_date": "2026-11-30"
   },
+  "2611.41771": {
+    "authors": [
+      "Matthias Heyrman",
+      "Marco Hutter"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.41771v1",
+    "paper_name": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
+    "published_date": "2026-11-30"
+  },
   "2611.41776": {
     "authors": [
       "Vladyslav Havriutkin",
@@ -11362,6 +10139,33 @@
     "category": "Physical",
     "paper_link": "https://arxiv.org/abs/2611.41839v1",
     "paper_name": "Flowsh: An Information Flow-Controlled Shell for AI Agents",
+    "published_date": "2026-11-30"
+  },
+  "2611.41846": {
+    "authors": [
+      "Zekai Li",
+      "Jiayi Yu",
+      "Jinlu Zhang",
+      "Leyao Wei",
+      "Xinze Liu",
+      "Zekun Qi",
+      "Yuxuan Wan",
+      "Luyang Niu",
+      "Sikai Liang",
+      "Ruixi Yu",
+      "Xuchuan Chen",
+      "Zhuo Cao",
+      "Dairu Liu",
+      "Yintianrun Zhang",
+      "YingSheng Zhang",
+      "He Wang",
+      "Yizhou Wang",
+      "Li Yi"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2611.41846v2",
+    "paper_name": "Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
     "published_date": "2026-11-30"
   },
   "2611.41851": {
@@ -11547,6 +10351,20 @@
     "paper_name": "Self-Improving AI Agents on Heterogeneous Edge-Cloud Hardware: Fundamentals, Framework, and Case Study",
     "published_date": "2026-11-30"
   },
+  "2612.00607": {
+    "authors": [
+      "Aravind Elanjimattathil Vijayan",
+      "Emilio Palma",
+      "Andrei Cramariuc",
+      "Christian Gehring",
+      "Marco Hutter"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.00607v2",
+    "paper_name": "Perceptive whole-body loco-manipulation in the wild",
+    "published_date": "2026-12-01"
+  },
   "2612.00636": {
     "authors": [
       "Mohsen Kaboli"
@@ -11719,6 +10537,27 @@
     "paper_name": "Bounded Reflexes Below the Policy: Robust Grasping with Less Motor Heat",
     "published_date": "2026-12-01"
   },
+  "2612.00997": {
+    "authors": [
+      "Guoying Sun",
+      "Weiyu Guo",
+      "Tong Shao",
+      "Yiren Zhao",
+      "Yongkui Yang",
+      "Junyu Long",
+      "Chenyang Jiang",
+      "Jianyu Chen",
+      "Ziyang Rao",
+      "Yandong Guo",
+      "Jie Liu",
+      "Jingyong Su"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.00997v1",
+    "paper_name": "SpikeFlowVLA: Vision-Language-Action Modeling with Logic-Gated Spiking Flow Matching",
+    "published_date": "2026-12-01"
+  },
   "2612.01057": {
     "authors": [
       "Yangtao Chen",
@@ -11812,6 +10651,36 @@
     "paper_name": "Code World Models: Architectures, Capabilities, and Evaluation",
     "published_date": "2026-12-01"
   },
+  "2612.01352": {
+    "authors": [
+      "Haonan Zhang",
+      "Yipeng Zhu",
+      "Yuedong Fang",
+      "Chengyang Li",
+      "Xiaolong Wang"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.01352v1",
+    "paper_name": "CoMeT-VLA: Towards Compact Driving Decisions through Trajectory Feedback",
+    "published_date": "2026-12-01"
+  },
+  "2612.01356": {
+    "authors": [
+      "Wei Zhang",
+      "Jian Yang",
+      "Jiajun Wu",
+      "Junhang Cheng",
+      "Chufan He",
+      "Yihang Lou",
+      "Xianglong Liu"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.01356v1",
+    "paper_name": "VeriScope: Measuring Verification-Ready Verilog Artifacts",
+    "published_date": "2026-12-01"
+  },
   "2612.01380": {
     "authors": [
       "Jaeyoon Lee",
@@ -11876,6 +10745,65 @@
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.01439v1",
     "paper_name": "BioAVNav: Emulating Biological Multisensory Integration in a Hierarchical Framework for Audio-Visual Navigation",
+    "published_date": "2026-12-01"
+  },
+  "2612.01473": {
+    "authors": [
+      "Hanning Zhang",
+      "Huizi Mao",
+      "Shizhe Diao",
+      "Jindong Jiang",
+      "Hao Zhang",
+      "Zhen Dong",
+      "Song Han",
+      "Pavlo Molchanov"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.01473v1",
+    "paper_name": "Help Is Not Always a Cost: Difficulty-Aware RL for Efficient Hybrid Intelligence",
+    "published_date": "2026-12-01"
+  },
+  "2612.01613": {
+    "authors": [
+      "Yijin Xing",
+      "Jianyi Chen",
+      "Changhao Jiang",
+      "Heyang Xue",
+      "Fuqiang Jiang",
+      "Hangyu Liu",
+      "Yi Peng",
+      "Bo Zhu",
+      "Jiuxin Lin",
+      "Weiya You",
+      "Tianfan Xu",
+      "Yixiao Zhang",
+      "Haolin Chen",
+      "Dehu Li",
+      "Yu Han",
+      "Weilin Zhou",
+      "Jing Dai",
+      "Yu-Hua Chen",
+      "Hanyu Chen",
+      "Tong Feng",
+      "Xi Cheng",
+      "Qi Cui",
+      "Yinliang Qiu",
+      "Jianyu Chen",
+      "Jiahao Liu",
+      "Chao Yang",
+      "Zhenyuan Guo",
+      "Liuwei Wei",
+      "Shuai Yuan",
+      "Chien-Hung Liu",
+      "Max W. Y. Lam",
+      "Guibin Chen",
+      "Yahui Zhou"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.01613v1",
+    "paper_name": "Mureka-Synth: Unified Zero-Shot Synthesis of Singing Voices and Instruments",
     "published_date": "2026-12-01"
   },
   "2612.01632": {
@@ -12658,6 +11586,90 @@
     "paper_name": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
     "published_date": "2026-12-02"
   },
+  "2612.03329": {
+    "authors": [
+      "Bohan Lyu",
+      "Hengyu Fu",
+      "Zhifei Li",
+      "Siqiao Huang",
+      "Jiaru Zhang",
+      "Fang Wu",
+      "Wenduo Cheng",
+      "Wenkun He",
+      "Zichen Wang",
+      "Ji Xie",
+      "Shuaike Shen",
+      "Bingda Tang",
+      "Qixin Xu",
+      "Haozhe Jiang",
+      "Zixuan Wang",
+      "Xingyu Dang",
+      "Jingxu Xie",
+      "Zhining Zhang",
+      "Yucheng Yang",
+      "Haixu Wu",
+      "Kazusato Oko",
+      "Gan Luo",
+      "Ruogu Chen",
+      "Ming Liu",
+      "Jayden Teoh",
+      "Kunjun Li",
+      "Zirui Wang",
+      "Zeyun Deng",
+      "Benhao Huang",
+      "Sumanth Varambally",
+      "Salva Rühling Cachay",
+      "Kun Wang",
+      "Hantao Lou",
+      "Yihan Geng",
+      "Hermann Kumbong",
+      "Yichuan Wang",
+      "Wenhao Chai",
+      "Xingyang Li",
+      "Runhan Huang",
+      "Xiangcheng Zhang",
+      "Yanay Rosen",
+      "Xinyue Ai",
+      "Zeyuan Hu",
+      "Evan Trop",
+      "Fan Nie",
+      "Haotian Ye",
+      "Yiran Zhang",
+      "Rushi Qiang",
+      "Yunjia He",
+      "Xinghan Li",
+      "Yuetai Li",
+      "Xinyang Han",
+      "Chengshuai Shi",
+      "Yadi Cao",
+      "Ruqi Zhang",
+      "Ziran Wang",
+      "Chao Beyond Zhou",
+      "Rose Yu",
+      "Serina Chang",
+      "Max Simchowitz",
+      "Louis-Philippe Morency",
+      "Jian Ma",
+      "Yilun Du",
+      "Kannan Ramchandran",
+      "Trevor Darrell",
+      "Pieter Abbeel",
+      "Jason D. Lee",
+      "Jose Blanchet",
+      "Jure Leskovec",
+      "Ravi Netravali",
+      "Tri Dao",
+      "Danqi Chen",
+      "Jiantao Jiao",
+      "Ion Stoica",
+      "Dawn Song"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.03329v1",
+    "paper_name": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+    "published_date": "2026-12-02"
+  },
   "2612.03374": {
     "authors": [
       "Dong Fang",
@@ -12694,6 +11706,18 @@
     "paper_name": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
     "published_date": "2026-12-02"
   },
+  "2612.03439": {
+    "authors": [
+      "Dingkai Zhang",
+      "He Wang",
+      "Minghui Du"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.03439v1",
+    "paper_name": "Joint Bayesian inference of massive black-hole binaries and instrumental noise with learned Galactic foreground subtraction",
+    "published_date": "2026-12-02"
+  },
   "2612.03452": {
     "authors": [
       "Caibo Fu",
@@ -12724,6 +11748,21 @@
     "paper_name": "EPGS-World: Contactable Physical Gaussian Worlds for Real-Time Simulation of Robot Interaction with Elastoplastic Environments",
     "published_date": "2026-12-02"
   },
+  "2612.03534": {
+    "authors": [
+      "Ji Woong Kim",
+      "Ke Wang",
+      "Ajay Sridhar",
+      "Aneesh Muppidi",
+      "Marcel Torne",
+      "Chelsea Finn"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.03534v1",
+    "paper_name": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+    "published_date": "2026-12-02"
+  },
   "2612.03667": {
     "authors": [
       "Liyou Zhou",
@@ -12737,6 +11776,24 @@
     "category": "Dexterous",
     "paper_link": "https://arxiv.org/abs/2612.03667v1",
     "paper_name": "WARM-T: A Whole Arm Teleoperation Framework for Dexterous Manipulation and Robot Learning",
+    "published_date": "2026-12-02"
+  },
+  "2612.03734": {
+    "authors": [
+      "Xuqian Ren",
+      "Hao Li",
+      "Yalun Dai",
+      "Fangzhou Hong",
+      "Zhaoxi Chen",
+      "Kim-Hui Yap",
+      "Juho Kannala",
+      "Minye Wu",
+      "Ziwei Liu"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.03734v1",
+    "paper_name": "Splagent: 3DGS-Guided Agentic Discovery and Reconstruction of Compositional Indoor Scenes",
     "published_date": "2026-12-02"
   },
   "2612.03948": {
@@ -13650,6 +12707,18 @@
     "paper_name": "Generalized Residual Closure: A Unified Theory of Continual Learning and Recursive Self-Improvement",
     "published_date": "2026-12-02"
   },
+  "2612.04681": {
+    "authors": [
+      "Václav Knapp",
+      "Neerja Thakkar",
+      "Jitendra Malik"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.04681v1",
+    "paper_name": "Remembering Faces for Long-Range Human Tracking",
+    "published_date": "2026-12-02"
+  },
   "2612.04773": {
     "authors": [
       "Yin Ching Zhao",
@@ -13789,6 +12858,33 @@
     "paper_name": "SpikeRSI: Recursive Self-Improvement for Spiking Neural Network Design",
     "published_date": "2026-12-03"
   },
+  "2612.05524": {
+    "authors": [
+      "Yuchao Gu",
+      "Guian Fang",
+      "Yiren Song",
+      "Junyi Wu",
+      "Lan Chen",
+      "Jingyu Xin",
+      "Yuxin Jiang",
+      "Guanqi Zhan",
+      "Liming Lu",
+      "Junyu Chen",
+      "Wenhang Ge",
+      "Qi Mao",
+      "Yixuan Ye",
+      "Dongyue Lu",
+      "Junchao Huang",
+      "Mike Zheng Shou",
+      "Song Han",
+      "Han Cai"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.05524v1",
+    "paper_name": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+    "published_date": "2026-12-03"
+  },
   "2612.05553": {
     "authors": [
       "Haifei Liu",
@@ -13873,6 +12969,25 @@
     "category": "Dexterous",
     "paper_link": "https://arxiv.org/abs/2612.05756v1",
     "paper_name": "DexTacHIL-RL: Task-Constrained Human Intervention for Visuo-Tactile Dexterous Reinforcement Learning",
+    "published_date": "2026-12-03"
+  },
+  "2612.05796": {
+    "authors": [
+      "Hui En Pang",
+      "Fangzhou Hong",
+      "Hanfei Zhao",
+      "Xinhao Ji",
+      "Tianqi Liu",
+      "Kairui Hu",
+      "Bo Zhou",
+      "Rui Qian",
+      "Zhaoxi Chen",
+      "Ziwei Liu"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.05796v1",
+    "paper_name": "Ego Hands' Last Exam",
     "published_date": "2026-12-03"
   },
   "2612.05815": {
@@ -14018,9 +13133,9 @@
     ],
     "categories": [],
     "category": "",
-    "paper_link": "https://arxiv.org/abs/2612.06021",
+    "paper_link": "https://arxiv.org/abs/2612.06021v3",
     "paper_name": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-03"
   },
   "2612.06090": {
     "authors": [
@@ -14291,6 +13406,23 @@
     "paper_name": "QAPT: Question-Aware Path Tracing for Vision-Language Models",
     "published_date": "2026-12-03"
   },
+  "2612.06252": {
+    "authors": [
+      "Xinyue Zhu",
+      "Shuangyu Xie",
+      "Kaiyuan Chen",
+      "Uksang Yoo",
+      "Yuke Zhu",
+      "Linxi Fan",
+      "Spencer Huang",
+      "Ken Goldberg"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.06252v2",
+    "paper_name": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+    "published_date": "2026-12-03"
+  },
   "2612.06259": {
     "authors": [
       "Kehlani Fay",
@@ -14547,6 +13679,18 @@
     "paper_name": "Agentic Geometric Perception",
     "published_date": "2026-12-03"
   },
+  "2612.06459": {
+    "authors": [
+      "Hanming Ye",
+      "Yiding Song",
+      "Yilun Du"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.06459v1",
+    "paper_name": "Few-shot Task Learning via Compositional Concept Inference",
+    "published_date": "2026-12-03"
+  },
   "2612.06486": {
     "authors": [
       "Duy Le Dinh Anh",
@@ -14576,6 +13720,25 @@
     "paper_name": "Bayesian In-Situ Joint-Torque Sensor Calibration for Robotic Hands via Self-Consistency under Contact Constraints",
     "published_date": "2026-12-03"
   },
+  "2612.06756": {
+    "authors": [
+      "Junde Wu",
+      "Jiayuan Zhu",
+      "Minhao Hu",
+      "Weixiang Shen",
+      "Fenglin Liu",
+      "Jiazhen Pan",
+      "Qirong Ho",
+      "Min Xu"
+    ],
+    "categories": [
+      "RSI"
+    ],
+    "category": "RSI",
+    "paper_link": "https://arxiv.org/abs/2612.06756v1",
+    "paper_name": "CoEvo-RSI: A Recursive Self-Improvement Framework for Long-Horizon Model--Harness Co-Evolution",
+    "published_date": "2026-12-04"
+  },
   "2612.07016": {
     "authors": [
       "Yitong Li",
@@ -14604,7 +13767,8 @@
       "Yong Hu"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.07186v1",
@@ -14641,6 +13805,22 @@
     "paper_link": "https://arxiv.org/abs/2612.07398v1",
     "paper_name": "Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?",
     "published_date": "2026-12-04"
+  },
+  "2612.07444": {
+    "authors": [
+      "Zizhang Li",
+      "Carlos Esteves",
+      "Haochen Wang",
+      "Aleksander Holynski",
+      "Noah Snavely",
+      "Jiajun Wu",
+      "Ameesh Makadia"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.07444v1",
+    "paper_name": "Building New York City with Agents",
+    "published_date": "2026-12-03"
   },
   "2612.07676": {
     "authors": [
@@ -14690,6 +13870,42 @@
     "paper_name": "Harnessing MLLMs through Stateful Active Perception for 3D Fine-Grained Embodied Reasoning",
     "published_date": "2026-12-04"
   },
+  "2612.07853": {
+    "authors": [
+      "Adrian Rodriguez",
+      "Angelica Kim",
+      "Yunhui Guo",
+      "Yilun Du"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.07853v1",
+    "paper_name": "Unifying Reasoning and Planning through Energy Minimization",
+    "published_date": "2026-12-04"
+  },
+  "2612.07934": {
+    "authors": [
+      "Junyi Zhang",
+      "Wenli Xiao",
+      "Zihan Wang",
+      "Jiaxin Ge",
+      "Chuyao Fu",
+      "Haozhe Jiang",
+      "Ken Zheng",
+      "Shaofeng Yin",
+      "Xiuyu Li",
+      "Pieter Abbeel",
+      "Guanya Shi",
+      "Trevor Darrell",
+      "Angjoo Kanazawa",
+      "Haiwen Feng"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.07934v1",
+    "paper_name": "Cléo: From Robot-Use To Robot-Dev Agents",
+    "published_date": "2026-12-04"
+  },
   "2612.07980": {
     "authors": [
       "Jaden Park",
@@ -14729,7 +13945,8 @@
       "Zhengtao Ding"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.08379v1",
@@ -14749,11 +13966,26 @@
       "Kaipeng Zhang"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.08539v1",
     "paper_name": "GameRecon: Benchmarking and Advancing Interactive World Reconstruction through Recursive Self-Improvement",
+    "published_date": "2026-12-05"
+  },
+  "2612.08573": {
+    "authors": [
+      "Deming Li",
+      "Shuang Wu",
+      "Yuke Zhu",
+      "Yilun Du",
+      "Hongyuan Yuan"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.08573v1",
+    "paper_name": "PhySpark: Physics-Aligned Post-Training for Video World Models",
     "published_date": "2026-12-05"
   },
   "2612.08689": {
@@ -14859,7 +14091,8 @@
     ],
     "categories": [
       "Agent",
-      "Dexterous"
+      "Dexterous",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.08903v1",
@@ -14907,6 +14140,23 @@
     "paper_name": "PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations",
     "published_date": "2026-12-05"
   },
+  "2612.09232": {
+    "authors": [
+      "Juhyun Jung",
+      "Hao Li",
+      "Max Du",
+      "Jaden Clark",
+      "Keunjae Kwak",
+      "Joshua Citron",
+      "Shuran Song",
+      "Mark Cutkosky"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.09232v1",
+    "paper_name": "Swim-out-of-Sim: Precise and Robust Underwater Manipulation with Sim-to-Real Controller",
+    "published_date": "2026-12-05"
+  },
   "2612.09314": {
     "authors": [
       "Zihan Chen",
@@ -14952,12 +14202,27 @@
     "paper_name": "Hear the Contact: Retargeting Human Hand Motion and Sound to a Dexterous Robot Hand with an Acoustic World Model",
     "published_date": "2026-12-06"
   },
+  "2612.09497": {
+    "authors": [
+      "Perry Dong",
+      "Kevin On",
+      "Junik Bae",
+      "Dorsa Sadigh",
+      "Chelsea Finn"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.09497v1",
+    "paper_name": "EXPO2: Performant Expressive Policy RL That Works Out of the Box",
+    "published_date": "2026-12-06"
+  },
   "2612.09570": {
     "authors": [
       "Xiaoxian Duan"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.09570v1",
@@ -15000,7 +14265,8 @@
       "Zixiang Lu"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.09625v1",
@@ -15081,7 +14347,8 @@
       "Shuxin Zheng"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.09708v1",
@@ -15109,6 +14376,17 @@
     "category": "Dexterous",
     "paper_link": "https://arxiv.org/abs/2612.09718v1",
     "paper_name": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
+    "published_date": "2026-12-06"
+  },
+  "2612.09746": {
+    "authors": [
+      "Alexandru Oarga",
+      "Yilun Du"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.09746v1",
+    "paper_name": "Generalizable Physics Simulation through Compositional Energy Minimization",
     "published_date": "2026-12-06"
   },
   "2612.09755": {
@@ -15258,6 +14536,44 @@
     "paper_name": "From Editable Task Rules to Robot Videos: A Spatiotemporal Code World Model",
     "published_date": "2026-12-07"
   },
+  "2612.10332": {
+    "authors": [
+      "Shunkai Zhou",
+      "Puzhen Yuan",
+      "Yanjiang Guo",
+      "Yingdian Cao",
+      "Jianyu Chen",
+      "Hongbin Zha"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.10332v1",
+    "paper_name": "Code as DAgger: Teaching Robot Policies to Recover through Agentic Coding",
+    "published_date": "2026-12-07"
+  },
+  "2612.10354": {
+    "authors": [
+      "Yukang Chen",
+      "Weian Mao",
+      "Yi Ge",
+      "Tianhe Ren",
+      "Wei Huang",
+      "Bohan Zhang",
+      "Shuai Yang",
+      "Zhengqin Li",
+      "Shaoteng Liu",
+      "Zeming Li",
+      "Haotong Lin",
+      "Xihui Liu",
+      "Xiaojuan Qi",
+      "Song Han"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.10354v1",
+    "paper_name": "Nanolize Code with Agents",
+    "published_date": "2026-12-07"
+  },
   "2612.10445": {
     "authors": [
       "Liang Su",
@@ -15267,11 +14583,12 @@
       "Teresa Lv"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2612.10445v1",
-    "paper_name": "Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure",
+    "paper_link": "https://arxiv.org/abs/2612.10445v2",
+    "paper_name": "Anydev-Auto: A Self-Improving System for AI Inference, from Human-in-the-Loop to Fully Automatic",
     "published_date": "2026-12-07"
   },
   "2612.10515": {
@@ -15418,7 +14735,8 @@
       "Li Yuan"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.10785v1",
@@ -15882,6 +15200,21 @@
     "paper_name": "The Blind Skateboarder: Unlocking Dexterous Robotic Skateboarding via Interactive Perception",
     "published_date": "2026-12-07"
   },
+  "2612.11205": {
+    "authors": [
+      "Junyi Wu",
+      "Yuchao Gu",
+      "Junyu Chen",
+      "Wenhang Ge",
+      "Song Han",
+      "Han Cai"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.11205v1",
+    "paper_name": "SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop",
+    "published_date": "2026-12-07"
+  },
   "2612.11277": {
     "authors": [
       "Wei Yang",
@@ -15957,9 +15290,9 @@
       "RSI"
     ],
     "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2612.11416",
+    "paper_link": "https://arxiv.org/abs/2612.11416v2",
     "paper_name": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-07"
   },
   "2612.11498": {
     "authors": [
@@ -16006,6 +15339,26 @@
     "paper_name": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
     "published_date": "2026-12-07"
   },
+  "2612.11634": {
+    "authors": [
+      "Uksang Yoo",
+      "Shamak Gowda",
+      "Nikhil Jain",
+      "Daehwa Kim",
+      "Shutong Jin",
+      "Ziyang Chen",
+      "Holly Dinkel",
+      "Yuki Shirai",
+      "Devesh Jha",
+      "Kris Hauser",
+      "Ken Goldberg"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.11634v1",
+    "paper_name": "R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects",
+    "published_date": "2026-12-07"
+  },
   "2612.11705": {
     "authors": [
       "Lifang Liang",
@@ -16019,6 +15372,19 @@
     "category": "Dexterous",
     "paper_link": "https://arxiv.org/abs/2612.11705v1",
     "paper_name": "ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model",
+    "published_date": "2026-12-07"
+  },
+  "2612.11856": {
+    "authors": [
+      "Geunbin Yu",
+      "Inho Choi"
+    ],
+    "categories": [
+      "RSI"
+    ],
+    "category": "RSI",
+    "paper_link": "https://arxiv.org/abs/2612.11856v1",
+    "paper_name": "Constitutional Multi-Order Recursive Self-Improvement: Anytime-Valid Statistical Gating and Sandboxed Meta-Optimization",
     "published_date": "2026-12-07"
   },
   "2612.11989": {
@@ -16059,6 +15425,24 @@
     "category": "Dexterous",
     "paper_link": "https://arxiv.org/abs/2612.11989v1",
     "paper_name": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+    "published_date": "2026-12-07"
+  },
+  "2612.12064": {
+    "authors": [
+      "Yi Ru Wang",
+      "Carter Ung",
+      "Evan Gubarev",
+      "Christopher Tan",
+      "Max Argus",
+      "Florian Shkurti",
+      "Homanga Bharadhwaj",
+      "Siddhartha Srinivasa",
+      "Dieter Fox"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.12064v1",
+    "paper_name": "RoboCommons: Open, Evolving Evaluation for Generalist Robot Policies",
     "published_date": "2026-12-07"
   },
   "2612.12202": {
@@ -16102,7 +15486,8 @@
       "Maureese Williams"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.12330v1",
@@ -16198,7 +15583,8 @@
       "Yunpu Ma"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.12732v1",
@@ -16393,7 +15779,8 @@
       "Huaxiu Yao"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.12838v1",
@@ -16414,7 +15801,8 @@
       "Zhi Wang"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.12927v1",
@@ -16429,7 +15817,8 @@
       "Yiren Zhao"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.12957v1",
@@ -16449,11 +15838,30 @@
       "Wei Xi"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.12962v1",
     "paper_name": "CAMEL: Capability-Aware Motif Self-Evolution for Video LLMs",
+    "published_date": "2026-12-08"
+  },
+  "2612.13002": {
+    "authors": [
+      "Shenghan Lin",
+      "Qicheng Xu",
+      "Zhecheng Yuan",
+      "Xiangchen Tian",
+      "Chenhao Lu",
+      "Zilin Kang",
+      "Muhan Wang",
+      "Xiuyu Xie",
+      "Huazhe Xu"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.13002v1",
+    "paper_name": "PIVOT: Policy Improvement via Trust-Region Optimization from Deployment Experience",
     "published_date": "2026-12-08"
   },
   "2612.13193": {
@@ -16474,7 +15882,8 @@
       "Han Cai"
     ],
     "categories": [
-      "Agent"
+      "Agent",
+      "RSI"
     ],
     "category": "Agent",
     "paper_link": "https://arxiv.org/abs/2612.13193v1",
@@ -17042,9 +16451,9 @@
     ],
     "categories": [],
     "category": "",
-    "paper_link": "https://arxiv.org/abs/2612.13865",
+    "paper_link": "https://arxiv.org/abs/2612.13865v2",
     "paper_name": "HARP: Hindsight Reflection Autonomously Improves Robot Policies",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-08"
   },
   "2612.13899": {
     "authors": [
@@ -17092,7 +16501,7 @@
   "2612.14021": {
     "authors": [
       "Xinyu Zhang",
-      "Tobias J\\\"ulg",
+      "Tobias Jülg",
       "Naman Shah",
       "Max Argus",
       "Jason Lee",
@@ -17104,9 +16513,9 @@
     ],
     "categories": [],
     "category": "",
-    "paper_link": "https://arxiv.org/abs/2612.14021",
+    "paper_link": "https://arxiv.org/abs/2612.14021v1",
     "paper_name": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-08"
   },
   "2612.14114": {
     "authors": [
@@ -17142,9 +16551,9 @@
       "Dexterous"
     ],
     "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2612.14276",
+    "paper_link": "https://arxiv.org/abs/2612.14276v1",
     "paper_name": "TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14294": {
     "authors": [
@@ -17259,9 +16668,9 @@
       "Dexterous"
     ],
     "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2612.14365",
+    "paper_link": "https://arxiv.org/abs/2612.14365v1",
     "paper_name": "Principal Policy Refinement",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14378": {
     "authors": [
@@ -17278,9 +16687,9 @@
       "Dexterous"
     ],
     "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2612.14378",
+    "paper_link": "https://arxiv.org/abs/2612.14378v1",
     "paper_name": "Dataset as Policy: Generalizing Dexterity through Agentic Composition",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14388": {
     "authors": [
@@ -17296,9 +16705,9 @@
     ],
     "categories": [],
     "category": "",
-    "paper_link": "https://arxiv.org/abs/2612.14388",
+    "paper_link": "https://arxiv.org/abs/2612.14388v1",
     "paper_name": "RoboMemo: Semantic-Guided Online Memory for Long-Horizon Vision-Language-Action Policies",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14407": {
     "authors": [
@@ -17373,12 +16782,13 @@
       "Yunfeng Yan"
     ],
     "categories": [
-      "Physical"
+      "Physical",
+      "Dexterous"
     ],
     "category": "Physical",
-    "paper_link": "https://arxiv.org/abs/2612.14455",
+    "paper_link": "https://arxiv.org/abs/2612.14455v2",
     "paper_name": "EXSM: A Compiled Physical Self-Model Framework for Embodied Foundation Models",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14487": {
     "authors": [
@@ -17469,9 +16879,9 @@
       "Dexterous"
     ],
     "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2612.14616",
+    "paper_link": "https://arxiv.org/abs/2612.14616v1",
     "paper_name": "Unified Grasp Planning: Feasibility-Aware Refinement for Dexterous Grasping",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14623": {
     "authors": [
@@ -17484,9 +16894,9 @@
       "Dexterous"
     ],
     "category": "Dexterous",
-    "paper_link": "https://arxiv.org/abs/2612.14623",
+    "paper_link": "https://arxiv.org/abs/2612.14623v1",
     "paper_name": "DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14646": {
     "authors": [
@@ -17522,9 +16932,9 @@
     ],
     "categories": [],
     "category": "",
-    "paper_link": "https://arxiv.org/abs/2612.14682",
+    "paper_link": "https://arxiv.org/abs/2612.14682v1",
     "paper_name": "Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.14717": {
     "authors": [
@@ -17630,6 +17040,22 @@
     "paper_name": "AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction",
     "published_date": "2026-12-10"
   },
+  "2612.15198": {
+    "authors": [
+      "Tian-Yang Sun",
+      "Ji-Guo Zhang",
+      "Wan-Peng Sun",
+      "Tian-Nuo Li",
+      "He Wang",
+      "Jing-Fei Zhang",
+      "Xin Zhang"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.15198v1",
+    "paper_name": "Large Language Models in Fast Radio Burst Cosmology: A Multi-Agent Search for Dispersion Measure Distributions",
+    "published_date": "2026-12-09"
+  },
   "2612.15202": {
     "authors": [
       "Anup Teejo Mathew",
@@ -17679,9 +17105,9 @@
       "RSI"
     ],
     "category": "Agent",
-    "paper_link": "https://arxiv.org/abs/2612.15230",
+    "paper_link": "https://arxiv.org/abs/2612.15230v1",
     "paper_name": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.15247": {
     "authors": [
@@ -17696,9 +17122,9 @@
     ],
     "categories": [],
     "category": "",
-    "paper_link": "https://arxiv.org/abs/2612.15247",
+    "paper_link": "https://arxiv.org/abs/2612.15247v1",
     "paper_name": "LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze",
-    "published_date": "2026-12-10"
+    "published_date": "2026-12-09"
   },
   "2612.15249": {
     "authors": [
@@ -18140,5 +17566,725 @@
     "paper_link": "https://arxiv.org/abs/2612.15488v1",
     "paper_name": "On the science of autonomous research and discovery I",
     "published_date": "2026-12-09"
+  },
+  "2612.16065": {
+    "authors": [
+      "Yirui Yuan",
+      "Chenxu Zhang",
+      "Wolin Liang",
+      "Zhanpeng Jin",
+      "Yang Gao"
+    ],
+    "categories": [
+      "Dexterous"
+    ],
+    "category": "Dexterous",
+    "paper_link": "https://arxiv.org/abs/2612.16065v1",
+    "paper_name": "Hold with a Plate, Act with Two Digits: An Asymmetric Hand for Supported Dexterity",
+    "published_date": "2026-12-10"
+  },
+  "2612.16126": {
+    "authors": [
+      "Aneesh Muppidi",
+      "Lars Ankile",
+      "John Hua Yao",
+      "Ajay Sridhar",
+      "Brian Kim",
+      "Chelsea Finn"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.16126v1",
+    "paper_name": "Live Imitation: Robot Learning in Minutes",
+    "published_date": "2026-12-10"
+  },
+  "2612.16165": {
+    "authors": [
+      "Siyuan Li",
+      "Zhiyong Lu",
+      "Taiyan Lang",
+      "Yichao Zhu",
+      "Jing He",
+      "Aoqi Yan",
+      "Peng Liu",
+      "Wangmeng Zuo"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16165v1",
+    "paper_name": "Spatially-Grounded Lifelong Memory for Safe Task Planning of Embodied Agents",
+    "published_date": "2026-12-10"
+  },
+  "2612.16214": {
+    "authors": [
+      "Yifei Liu",
+      "Junbin Pan",
+      "Juntong Wu",
+      "Junyi Chen",
+      "Haiyuan Zhao",
+      "Xiaoxu Chen",
+      "Weihang Chen"
+    ],
+    "categories": [
+      "RSI"
+    ],
+    "category": "RSI",
+    "paper_link": "https://arxiv.org/abs/2612.16214v1",
+    "paper_name": "FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation",
+    "published_date": "2026-12-10"
+  },
+  "2612.16256": {
+    "authors": [
+      "Zirui Li",
+      "Yujie Yan",
+      "Zhi Hou",
+      "Runjia Tan",
+      "Lei Yang",
+      "Yangang Ren",
+      "Ziwei Liu",
+      "Chen Lv"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.16256v1",
+    "paper_name": "GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior",
+    "published_date": "2026-12-10"
+  },
+  "2612.16265": {
+    "authors": [
+      "Maxim Mednikov",
+      "Oren Gal"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16265v1",
+    "paper_name": "Equations, Not Networks: LLM-Written Robot Models for Data-Efficient Control from One Video",
+    "published_date": "2026-12-10"
+  },
+  "2612.16278": {
+    "authors": [
+      "Boxiang Wang",
+      "Huizhi Chen",
+      "Zhiquan Wang",
+      "Zhaolin Yuan",
+      "Chao Yao"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16278v1",
+    "paper_name": "SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery",
+    "published_date": "2026-12-10"
+  },
+  "2612.16334": {
+    "authors": [
+      "Ruichen Deng",
+      "Mutian Tong",
+      "Qinyu Zhao",
+      "Wanxi Dong",
+      "Yong-Hyun Park",
+      "Liang Zheng",
+      "Lingjie Liu",
+      "Jiatao Gu"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16334v1",
+    "paper_name": "STARFlow Policy: Learning Robot Actions with Normalizing Flows",
+    "published_date": "2026-12-10"
+  },
+  "2612.16349": {
+    "authors": [
+      "Jusen Du",
+      "Yuyang Zhao",
+      "Yu Cheng",
+      "Song Han",
+      "Han Cai"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.16349v1",
+    "paper_name": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion",
+    "published_date": "2026-12-10"
+  },
+  "2612.16356": {
+    "authors": [
+      "Dijia Zhan",
+      "Zhuo Li",
+      "Songhua Yang",
+      "Xuemiao Xu",
+      "Jie Tang"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16356v1",
+    "paper_name": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
+    "published_date": "2026-12-10"
+  },
+  "2612.16385": {
+    "authors": [
+      "Zirui Li",
+      "Zhiqi Mao",
+      "Dongming Wu",
+      "Qihang Huang",
+      "Zhan Chen",
+      "Zhidong Wang",
+      "Zitong Shan",
+      "Ziwei Liu",
+      "Chen Lv"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.16385v1",
+    "paper_name": "DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing",
+    "published_date": "2026-12-10"
+  },
+  "2612.16392": {
+    "authors": [
+      "Tianyu Xiong",
+      "Yi Lu",
+      "Qingrui Zhao",
+      "Xiao-Xiao Long",
+      "Qiu Shen",
+      "Xun Cao"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16392v1",
+    "paper_name": "TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback",
+    "published_date": "2026-12-10"
+  },
+  "2612.16436": {
+    "authors": [
+      "Shayan Ahmadi",
+      "Amir Arsalan Nematollahi",
+      "Mehdi Tale Masouleh",
+      "Ahmad Kalhor"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16436v1",
+    "paper_name": "ReasonGrasp: Grounded Vision-Language Reasoning for Constraint-Aware and Multi-Stage Task-Oriented Grasping",
+    "published_date": "2026-12-10"
+  },
+  "2612.16464": {
+    "authors": [
+      "Zhifei Teng",
+      "Bo Feng",
+      "Zong Chen",
+      "Cheng Jiang",
+      "Yong Chen",
+      "Borui Zhang",
+      "Runchen Wei",
+      "Min Li",
+      "Zhouping Yin",
+      "Yiqun Li"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16464v1",
+    "paper_name": "AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning",
+    "published_date": "2026-12-10"
+  },
+  "2612.16574": {
+    "authors": [
+      "Mohammad Montazeri",
+      "Parsa Namazian",
+      "Mehdi Tale Masouleh",
+      "Mohammadreza Nayeri",
+      "Ahmad Kalhor"
+    ],
+    "categories": [
+      "RSI"
+    ],
+    "category": "RSI",
+    "paper_link": "https://arxiv.org/abs/2612.16574v1",
+    "paper_name": "Kinematic Modeling of Bio-Inspired Hybrid Gough-Stewart Manipulator via Deep-Learning Methods",
+    "published_date": "2026-12-10"
+  },
+  "2612.16579": {
+    "authors": [
+      "Wolin Liang",
+      "Yirui Yuan",
+      "Chenxu Zhang",
+      "Zhoutou Liu",
+      "Yang Gao",
+      "Zhanpeng Jin"
+    ],
+    "categories": [
+      "Dexterous"
+    ],
+    "category": "Dexterous",
+    "paper_link": "https://arxiv.org/abs/2612.16579v1",
+    "paper_name": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+    "published_date": "2026-12-10"
+  },
+  "2612.16581": {
+    "authors": [
+      "Yubo Dong",
+      "Ziqin Xiong",
+      "Jianan Li",
+      "Penghui Yang",
+      "Liansheng Wang",
+      "Bin Zhao",
+      "Peng Dong",
+      "Zhigang Wang"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16581v1",
+    "paper_name": "CDO: Conditioning Deformation Operators for Adaptive Multi-Task Trajectory Generation",
+    "published_date": "2026-12-10"
+  },
+  "2612.16584": {
+    "authors": [
+      "Liangzhi Shi",
+      "Yinghan Wang",
+      "Yitao Wang",
+      "Bingwen Wei",
+      "Hongzhi Zang",
+      "Jiakai Zhou",
+      "Yajun Gao",
+      "Xinlei Chen",
+      "Tongtong Cao",
+      "Chao Yu",
+      "Yu Wang"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16584v1",
+    "paper_name": "Asynchronous Sim-Real Co-training for On-Policy Robot Learning with Limited Real Hardware",
+    "published_date": "2026-12-10"
+  },
+  "2612.16633": {
+    "authors": [
+      "Sergey Arkhangelskiy",
+      "Dmitry Matov",
+      "Vladimir Yakunin",
+      "Alexander Sobol"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16633v1",
+    "paper_name": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+    "published_date": "2026-12-10"
+  },
+  "2612.16642": {
+    "authors": [
+      "Meilin Suo",
+      "Jun Xie",
+      "Junliang Zhang",
+      "Huanxu Lin",
+      "Yangguang Sun",
+      "Zechen Bai",
+      "XiaoGuang Ma"
+    ],
+    "categories": [
+      "Physical",
+      "RSI"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16642v1",
+    "paper_name": "LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints",
+    "published_date": "2026-12-10"
+  },
+  "2612.16674": {
+    "authors": [
+      "Yizhuo Li",
+      "Hongliang Sun",
+      "Bolin Zhang",
+      "Yao Zhu",
+      "Qingbin Liu",
+      "Dianhui Chu",
+      "Zhiying Tu",
+      "Dianbo Sui"
+    ],
+    "categories": [
+      "RSI"
+    ],
+    "category": "RSI",
+    "paper_link": "https://arxiv.org/abs/2612.16674v1",
+    "paper_name": "Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books",
+    "published_date": "2026-12-10"
+  },
+  "2612.16706": {
+    "authors": [
+      "Zirui Li",
+      "Zhiqi Mao",
+      "Dongming Wu",
+      "Qihang Huang",
+      "Yangang Ren",
+      "Boyu Ma",
+      "Ziwei Liu",
+      "Chen Lv"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.16706v1",
+    "paper_name": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
+    "published_date": "2026-12-10"
+  },
+  "2612.16841": {
+    "authors": [
+      "Andrea Dal Prete",
+      "Michele Brambilla",
+      "Georges Jetti",
+      "Giuseppe Andreoni",
+      "Francesco Braghin",
+      "Marta Gandolla"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16841v1",
+    "paper_name": "Surrogate-Guided Reinforcement Learning for Policy Synthesis in Exoskeleton Assistance",
+    "published_date": "2026-12-10"
+  },
+  "2612.16866": {
+    "authors": [
+      "Jiaju Yin",
+      "Ke Zhang",
+      "Zhenhui Zhang",
+      "Lixin Xu",
+      "Heng Zhang",
+      "Jie Tan",
+      "Xiyue Dong",
+      "Menghao Yin",
+      "Renjing Xu"
+    ],
+    "categories": [
+      "Dexterous",
+      "Physical"
+    ],
+    "category": "Dexterous",
+    "paper_link": "https://arxiv.org/abs/2612.16866v1",
+    "paper_name": "REVEAL: Agentic In-Hand Manipulation for Visual Exploration",
+    "published_date": "2026-12-10"
+  },
+  "2612.16912": {
+    "authors": [
+      "Jinhe Tang",
+      "Yuhao Wei",
+      "Ruixiao Dai",
+      "Yanan Zhou",
+      "Weiming Zhi"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16912v1",
+    "paper_name": "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies",
+    "published_date": "2026-12-10"
+  },
+  "2612.16936": {
+    "authors": [
+      "Ali Younes",
+      "Vignesh Prasad",
+      "Davide Tateo",
+      "Georgia Chalvatzaki"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.16936v1",
+    "paper_name": "MIRACLE: A Benchmark for Robot Imitation from Actionless Demonstrations under Embodiment Shift",
+    "published_date": "2026-12-10"
+  },
+  "2612.16940": {
+    "authors": [
+      "Zhaoren Zhou",
+      "He Wang"
+    ],
+    "categories": [],
+    "category": "",
+    "paper_link": "https://arxiv.org/abs/2612.16940v1",
+    "paper_name": "Fractional Fourier Dechirp Filtering for Gravitational-Wave Transients",
+    "published_date": "2026-12-10"
+  },
+  "2612.17163": {
+    "authors": [
+      "Zijian Wu",
+      "Mazeyu Ji",
+      "Yuelei Li",
+      "Xinglei Yu",
+      "Qiming Qiu",
+      "Zhongyuan Bao",
+      "Shengzhe Gan",
+      "Haowen Gong",
+      "Xun Cao",
+      "Hao Zhu",
+      "Fangneng Zhan"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17163v1",
+    "paper_name": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events",
+    "published_date": "2026-12-10"
+  },
+  "2612.17172": {
+    "authors": [
+      "Ruiyang Si",
+      "Guodong Lv",
+      "Jiayu Huang",
+      "Haoqing Wang",
+      "Xiaoyi Zhang",
+      "Kewei Zhang",
+      "Feixiang Ruan",
+      "Yintianrun Zhang",
+      "Yufan Deng",
+      "Yichen Liu",
+      "Xu Huang",
+      "Ye Huang",
+      "Yihao Zhang",
+      "Hao Chen",
+      "Shukai Gong",
+      "Duomin Wang",
+      "Haiwen Feng",
+      "Xiuyu Li",
+      "Zhen Dong",
+      "Daquan Zhou"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17172v1",
+    "paper_name": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+    "published_date": "2026-12-10"
+  },
+  "2612.17181": {
+    "authors": [
+      "Junwei He",
+      "Hongbo Ma",
+      "Qinfeng Xiao",
+      "Jiakui Hu",
+      "Heyuan Li",
+      "Xiangchen Yin",
+      "Meng Luo",
+      "Runyi Yang",
+      "Liaoyuan Fan",
+      "Yapeng Mi",
+      "Song Wang",
+      "Yanjun Zhao",
+      "Yuanhao Su",
+      "Xiao Cui",
+      "Jie Huang",
+      "Zhe Cao",
+      "Dubing Chen",
+      "Sibo Wang",
+      "Shuangkang Fang",
+      "Guanting Dong",
+      "Guanyu Jiang",
+      "Rui Huang",
+      "Yiwu Zhong",
+      "Xiaoguang Han",
+      "Chenfanfu Jiang",
+      "Houqiang Li",
+      "Ping Luo",
+      "Marc Pollefeys",
+      "Luc Van Gool"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17181v1",
+    "paper_name": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+    "published_date": "2026-12-10"
+  },
+  "2612.17195": {
+    "authors": [
+      "Noam Smilovich",
+      "Daniel Polani",
+      "Stas Tiomkin"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17195v1",
+    "paper_name": "Model-Based Reinforcement Learning Through Hybrid Transitions",
+    "published_date": "2026-12-10"
+  },
+  "2612.17223": {
+    "authors": [
+      "Fred Defokue",
+      "Clément Hongler"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17223v1",
+    "paper_name": "The Vase Test: When Honest Work Fails the Check in Robot-Use Agents",
+    "published_date": "2026-12-10"
+  },
+  "2612.17239": {
+    "authors": [
+      "Junyu Zhang",
+      "Sirui Xu",
+      "Margaret Kostyrko",
+      "Xiaohan Zhang",
+      "Shichen Liu",
+      "Kai Xu",
+      "Yu-Xiong Wang",
+      "Liangyan Gui",
+      "Gerard Pons-Moll",
+      "Yuxuan Xue"
+    ],
+    "categories": [
+      "Dexterous"
+    ],
+    "category": "Dexterous",
+    "paper_link": "https://arxiv.org/abs/2612.17239v1",
+    "paper_name": "UpMimic: Unified Physical Grounding of Heterogeneous Motion and Diverse Shapes in Human-Object Interaction",
+    "published_date": "2026-12-10"
+  },
+  "2612.17317": {
+    "authors": [
+      "Gaoxiang Zhao",
+      "Geng Chen",
+      "Lingjie Liu"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17317v1",
+    "paper_name": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
+    "published_date": "2026-12-10"
+  },
+  "2612.17322": {
+    "authors": [
+      "Yulun Zhang",
+      "Ren-jian Wang",
+      "Zixiang Jiang",
+      "Haopu Shang",
+      "Shishen Lin",
+      "Chao Qian"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17322v1",
+    "paper_name": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
+    "published_date": "2026-12-10"
+  },
+  "2612.17324": {
+    "authors": [
+      "Jieneng Chen",
+      "Ruihong Shen",
+      "Chengxin Qian",
+      "Evans Han",
+      "Haowen Zhou",
+      "Sean Wu",
+      "Joshua B. Tenenbaum",
+      "Zhanpeng He",
+      "James Zou",
+      "Jiajun Wu"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17324v1",
+    "paper_name": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+    "published_date": "2026-12-10"
+  },
+  "2612.17331": {
+    "authors": [
+      "Clinton Enwerem",
+      "John S. Baras",
+      "Calin Belta"
+    ],
+    "categories": [
+      "Physical"
+    ],
+    "category": "Physical",
+    "paper_link": "https://arxiv.org/abs/2612.17331v1",
+    "paper_name": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+    "published_date": "2026-12-10"
+  },
+  "2612.17333": {
+    "authors": [
+      "Jiacheng Zhu",
+      "Yuxiang Wei",
+      "Fred Zhang",
+      "Kilian Lieret",
+      "John Yang",
+      "Yichuan Wang",
+      "Zhifei Li",
+      "Andy Su",
+      "Dinghuai Zhang",
+      "Pengcheng Yin",
+      "Yi Zhang",
+      "Yining Yang",
+      "Chao Zhou",
+      "Chen Liang",
+      "JX Lin",
+      "Joseph E. Gonzalez",
+      "Matei Zaharia",
+      "Tri Dao",
+      "Naila Murray",
+      "Luke Zettlemoyer",
+      "Tianhe Yu",
+      "Zhiqing Sun",
+      "Madian Khabsa",
+      "Siqi Zuo",
+      "Rui Hou"
+    ],
+    "categories": [
+      "RSI"
+    ],
+    "category": "RSI",
+    "paper_link": "https://arxiv.org/abs/2612.17333v1",
+    "paper_name": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+    "published_date": "2026-12-10"
+  },
+  "2612.17334": {
+    "authors": [
+      "Elvis Hsieh",
+      "Wen-Han Hsieh",
+      "Zu Wang",
+      "Jiahe Pan",
+      "André Gonçalves Gomes",
+      "Xiaowen Qiu",
+      "Preston Culbertson",
+      "Zhenjia Xu"
+    ],
+    "categories": [
+      "Dexterous"
+    ],
+    "category": "Dexterous",
+    "paper_link": "https://arxiv.org/abs/2612.17334v1",
+    "paper_name": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
+    "published_date": "2026-12-10"
   }
 }
