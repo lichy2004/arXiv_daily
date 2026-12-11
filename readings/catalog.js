@@ -74,5 +74,9 @@ window.paperReadingCatalog = [
   {
     "id": "arxiv:2610.30781",
     "path": "dexplicit/index.html"
+  },
+  {
+    "id": "arxiv:2611.41908",
+    "path": "robopser/index.html"
   }
 ];
