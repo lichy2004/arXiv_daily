@@ -2,6 +2,12 @@ body[data-paper-id] {
   padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
 }
 
+.orgs-label, .orgs-source {
+  align-self: center;
+  font-size: .83rem;
+  color: var(--muted);
+}
+
 .paper-controls {
   position: fixed;
   z-index: 2;
