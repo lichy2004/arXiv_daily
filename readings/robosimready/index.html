@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="RoboSimReady 给 coding agent 真实图像、视频或机器人示范，要求它构建能被机器人实际操作的 MuJoCo 或 Isaac Sim 场景，并逐层验证物理和交互。">
+<title>RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction? · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.85rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+figcaption,.note{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.details{display:grid;gap:1.45rem;margin-top:1rem}
+.details>div+div{border-top:1px solid var(--border);padding-top:1.25rem}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2612.00957">
+<main>
+<article>
+  <div class="intro">
+    <div class="eyebrow">arXiv:2612.00957v1 · 2026 年 12 月 1 日</div>
+    <h1>RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</h1>
+    <p class="metadata">Bingxuan Li、Siqi Song、Rui Yang、Jiarui Yao、Yizhuo Wu、Hanyang Chen、Chenyu Wan、Ziwen Chen、Mingru Zhu、Chinar Deshpande、Nan Huang、Yifan Shen、Huan Zhang、Tong Zhang</p>
+    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>University of Illinois Urbana-Champaign</span></div>
+    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2612.00957v1">Paper</a> <a href="https://robosimready.github.io/">Project</a> <a href="https://github.com/RoboSimReady/code">Code</a> <a href="https://robosimready.github.io/assets/video/overview.mp4">Video</a></div>
+    <p class="lead">RoboSimReady 给 coding agent 真实图像、视频或机器人示范，要求它构建能被机器人实际操作的 MuJoCo 或 Isaac Sim 场景，并逐层验证物理和交互。</p>
+  </div>
+  <section id="contributions">
+    <h2>Contribution</h2>
+    <ul class="list">
+<li><div lang="en">The benchmark tests simulated objects, rooms, and demonstration replay from real observations.</div><p class="translation">用物体、完整房间和示范复现三条赛道，分别测不同规模的真实到仿真转换。</p></li>
+<li><div lang="en">Evaluation separately checks loading, physical validity, and interaction.</div><p class="translation">将加载、物理有效性与交互执行分开评估，定位场景在哪一层失效。</p></li>
+<li><div lang="en">Standardized probes expose errors that are hard to spot in screenshots.</div><p class="translation">通过静置、跌落、碰撞、抓取和回放等自动测试发现渲染图里看不出来的问题。</p></li>
+    </ul>
+  </section>
+  <section id="teaser">
+    <h2>Teaser</h2>
+<figure>
+  <a href="https://arxiv.org/html/2612.00957v1/teaser.png"><img src="https://arxiv.org/html/2612.00957v1/teaser.png" loading="lazy" decoding="async" alt="Fig. 1 · Agent 读取真实观测并编写场景与元数据，提交物既要能加载，也要支持抓取与交互。"></a>
+  <figcaption>Fig. 1 · Agent 读取真实观测并编写场景与元数据，提交物既要能加载，也要支持抓取与交互。</figcaption>
+</figure>
+  </section>
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+<figure>
+  <a href="https://arxiv.org/html/2612.00957v1/metrics.png"><img src="https://arxiv.org/html/2612.00957v1/metrics.png" loading="lazy" decoding="async" alt="Fig. 2 · 三条赛道共享部分物理和交互测试，评分卡和通过门槛分别呈现。"></a>
+  <figcaption>Fig. 2 · 三条赛道共享部分物理和交互测试，评分卡和通过门槛分别呈现。</figcaption>
+</figure>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+<div class="details">
+<div><h3>Scene Construction</h3><p>Agent 在给定时间预算下构造碰撞体、关节、材质和场景文件。测试覆盖刚体、关节结构和可变形对象。</p></div>
+<div><h3>Physical Validation</h3><p>无界面加载场景后测静置、跌落、接触和目标对象状态。容量与回放等分数按适用赛道单独计算。</p></div>
+<div><h3>Interaction Tests</h3><p>在搭好的场景里调用固定的机器人探针，报告接近、抓取、抬起、释放及示范回放结果。</p></div>
+</div>
+
+  </section>
+  <section id="results">
+    <h2>Experiment</h2>
+    <p class="lead">评估 real-to-sim 生成器时，建议直接看交互测试与失败分层，渲染质量只覆盖其中一部分。</p>
+<div class="details">
+<div><h3>Object Assets Are Easier Than Interactive Rooms</h3><p>Claude Opus 5.5 在 MuJoCo／Isaac Sim 的总体分数为 43／42 分。按 MuJoCo 赛道拆分，物体 67、房间 35、示范 28，说明物体重建的成功难以直接外推到整场景。</p></div>
+<div><h3>Replay Is Especially Sensitive to Physical Mismatch</h3><p>最强 agent 的回放接触成功率也只有 18%。碰撞几何和物体位置的小偏差会沿着动作轨迹累积。</p></div>
+</div>
+<figure>
+  <a href="https://arxiv.org/html/2612.00957v1/res_agents.svg"><img src="https://arxiv.org/html/2612.00957v1/res_agents.svg" loading="lazy" decoding="async" alt="Fig. 3 · 各模型在固定 45 分钟预算下的多指标画像。加载失败会影响所在评估指标。"></a>
+  <figcaption>Fig. 3 · 各模型在固定 45 分钟预算下的多指标画像。加载失败会影响所在评估指标。</figcaption>
+</figure>
+  </section>
+</article>
+</main>
+<footer>图与正文依据 · <a href="https://arxiv.org/abs/2612.00957v1">arXiv 2612.00957v1</a> · <a href="https://robosimready.github.io/">作者项目页</a></footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

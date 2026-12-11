@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Pixel Code Policy 让 coding agent 从几十条机器人示范中找出可重复的视觉线索与动作规律，生成在 CPU 上运行的纯代码控制策略。">
+<title>Pixel Code Policy: Discovering Simple Visuomotor Programs from Demonstrations · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.85rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+figcaption,.note{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.details{display:grid;gap:1.45rem;margin-top:1rem}
+.details>div+div{border-top:1px solid var(--border);padding-top:1.25rem}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2611.40331">
+<main>
+<article>
+  <div class="intro">
+    <div class="eyebrow">arXiv:2611.40331v1 · 2026 年 11 月 30 日</div>
+    <h1>Pixel Code Policy: Discovering Simple Visuomotor Programs from Demonstrations</h1>
+    <p class="metadata">Hanxiao Jiang、Chenhao Hong、Qinxi Yu、Yuwen Gong、Shenlong Wang、Yunzhu Li</p>
+    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>Columbia University</span><span>University of Illinois Urbana-Champaign</span></div>
+    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2611.40331v1">Paper</a> <a href="https://jianghanxiao.github.io/pixel-code-policy/">Project</a></div>
+    <p class="lead">Pixel Code Policy 让 coding agent 从几十条机器人示范中找出可重复的视觉线索与动作规律，生成在 CPU 上运行的纯代码控制策略。</p>
+  </div>
+  <section id="contributions">
+    <h2>Contribution</h2>
+    <ul class="list">
+<li><div lang="en">The coding agent learns perception, motion, and task logic jointly from demonstrations.</div><p class="translation">Agent 从示范同时选择 RGB 特征、拟合末端运动，并整理阶段切换和记忆逻辑。</p></li>
+<li><div lang="en">Cross-demonstration validation selects executable policy code.</div><p class="translation">在多条示范间验证生成程序，从而筛掉只适配个别画面或轨迹的规则。</p></li>
+<li><div lang="en">The deployed program uses classical vision and numerical control.</div><p class="translation">上线后执行显式代码，视觉特征、动作拟合与状态转移可以直接检查和修改。</p></li>
+    </ul>
+  </section>
+  <section id="teaser">
+    <h2>Teaser</h2>
+<figure>
+  <a href="https://jianghanxiao.github.io/pixel-code-policy/assets/img/fig/teaser_figure.jpg"><img src="https://jianghanxiao.github.io/pixel-code-policy/assets/img/fig/teaser_figure.jpg" loading="lazy" decoding="async" alt="Fig. 1 · 作者项目页的原始总览图。看左侧少量示范如何转成右侧具有感知、记忆和动作逻辑的程序。"></a>
+  <figcaption>Fig. 1 · 作者项目页的原始总览图。看左侧少量示范如何转成右侧具有感知、记忆和动作逻辑的程序。</figcaption>
+</figure>
+  </section>
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+<figure>
+  <a href="https://arxiv.org/html/2611.40331v1/imgs/method_preview_v19.png"><img src="https://arxiv.org/html/2611.40331v1/imgs/method_preview_v19.png" loading="lazy" decoding="async" alt="Fig. 2 · 以叠衣服为例，agent 比较多条示范中的可见线索、运动路径和阶段结构，联合生成 Perceive、Move、Plan。"></a>
+  <figcaption>Fig. 2 · 以叠衣服为例，agent 比较多条示范中的可见线索、运动路径和阶段结构，联合生成 Perceive、Move、Plan。</figcaption>
+</figure>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+<div class="details">
+<div><h3>Perceive</h3><p>从图像选择能跨示范稳定追踪的特征。Reveal Ball 的例子用光流和对应匹配维持杯子的身份。</p></div>
+<div><h3>Move</h3><p>通过示范拟合图像特征到末端动作的关系，再按当前观测生成或检索运动。</p></div>
+<div><h3>Plan</h3><p>以程序状态记录当前阶段和之前看到的信息。不同阶段可以调用不同特征和运动规则。</p></div>
+</div>
+<figure>
+  <a href="https://arxiv.org/html/2611.40331v1/program_analysis_v5.png"><img src="https://arxiv.org/html/2611.40331v1/program_analysis_v5.png" loading="lazy" decoding="async" alt="Fig. 4 · 显示程序如何在不同任务里保留目标身份、生成动作和记录进度。"></a>
+  <figcaption>Fig. 4 · 显示程序如何在不同任务里保留目标身份、生成动作和记录进度。</figcaption>
+</figure>
+  </section>
+  <section id="results">
+    <h2>Experiment</h2>
+    <p class="lead">这项工作的启发是把示范里的规律提炼成可执行代码。它在多个任务上做了量化，但每项任务仍需要自己的示范与程序生成过程。</p>
+<div class="details">
+<div><h3>Explicit Programs Help With Precision and Memory</h3><p>15 项量化真机任务平均 84.7%，对照 π₀.₅ 为 41.7%。RoboTwin 2.0 的 50 项平均 78.24%，对照共训 π₀.₅ 为 70.66%。</p></div>
+<div><h3>Demonstration Variety Matters</h3><p>小销钉插入用 1、10、50 条示范分别达到 0%、50%、95%，使用同样的 20 个测试摆位。程序每次 CPU 推理低于 19 毫秒。</p></div>
+</div>
+
+  </section>
+</article>
+</main>
+<footer>图与正文依据 · <a href="https://arxiv.org/abs/2611.40331v1">arXiv 2611.40331v1</a> · <a href="https://jianghanxiao.github.io/pixel-code-policy/">作者项目页</a></footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

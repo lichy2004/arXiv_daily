@@ -1,21 +1,102 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<base href="readings/robota-rsi/">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Paper Reading</title>
+<meta name="description" content="Robota-RSI 让 coding agent 根据机器人执行反馈迭代工具和指令，把跨任务反复出现的操作固化为技能，再用同一套技能适配新任务。">
+<title>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents · Paper Reading</title>
 <style>
-body{margin:0;background:#f7f7f7;color:#171717;font:16px/1.6 system-ui,sans-serif}
-main{max-width:920px;margin:auto;padding:clamp(2rem,8vw,5.5rem) 1.25rem}
-h1{margin:0 0 1rem;font:600 clamp(2rem,6vw,3.7rem)/1.1 Georgia,serif}
-p{margin:0;color:#525252}
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.85rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+figcaption,.note{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.details{display:grid;gap:1.45rem;margin-top:1rem}
+.details>div+div{border-top:1px solid var(--border);padding-top:1.25rem}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../reader.css">
 </head>
-<body>
+<body data-paper-id="arxiv:2612.13193">
 <main>
-  <h1>Paper Reading</h1>
-  <p>暂无待读论文。</p>
+<article>
+  <div class="intro">
+    <div class="eyebrow">arXiv:2612.13193v1 · 2026 年 12 月 8 日</div>
+    <h1>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents</h1>
+    <p class="metadata">Yunze Liu、Jing Wang、Jin Cao、Haonan Ge、Wenkun He、Zhuoyang Zhang、Dantong Niu、Yunong Liu、Boyi Li、Zhen Dong、Yuke Zhu、Linxi “Jim” Fan、Song Han、Han Cai</p>
+    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>NVIDIA</span></div>
+    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2612.13193v1">Paper</a> <a href="https://robota-ai.github.io/robota-rsi/">Project</a> <a href="https://github.com/robota-ai/robota">Code</a></div>
+    <p class="lead">Robota-RSI 让 coding agent 根据机器人执行反馈迭代工具和指令，把跨任务反复出现的操作固化为技能，再用同一套技能适配新任务。</p>
+  </div>
+  <section id="contributions">
+    <h2>Contribution</h2>
+    <ul class="list">
+<li><div lang="en">Harness pre-training optimizes a shared strategy and tool library across source tasks.</div><p class="translation">在多项源任务上反复比较执行结果，改进一套共享策略文档和可执行工具库。</p></li>
+<li><div lang="en">Consolidation packages recurring operations, checks, and recovery into callable skills.</div><p class="translation">把反复出现的感知、运动、检查和恢复流程封装成可直接调用的工具。</p></li>
+<li><div lang="en">Task-specific post-training adapts independent copies of the shared harness.</div><p class="translation">从共享 harness 复制出独立版本，把新一轮修改限定在目标任务上。</p></li>
+    </ul>
+  </section>
+  <section id="teaser">
+    <h2>Teaser</h2>
+<figure>
+  <a href="https://arxiv.org/html/2612.13193v1/fig-teaser.png"><img src="https://arxiv.org/html/2612.13193v1/fig-teaser.png" loading="lazy" decoding="async" alt="Fig. 1 · 上半部分是三阶段训练和工具调用，下面分别展示仿真性能、跨模型与跨平台迁移、目标任务适配。"></a>
+  <figcaption>Fig. 1 · 上半部分是三阶段训练和工具调用，下面分别展示仿真性能、跨模型与跨平台迁移、目标任务适配。</figcaption>
+</figure>
+  </section>
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+<figure>
+  <a href="https://arxiv.org/html/2612.13193v1/fig-lifecycle.png"><img src="https://arxiv.org/html/2612.13193v1/fig-lifecycle.png" loading="lazy" decoding="async" alt="Fig. 2 · 先在源任务上预训练一份共享 harness，再把常用流程压缩为技能。后训练从这份共享版本分别初始化。"></a>
+  <figcaption>Fig. 2 · 先在源任务上预训练一份共享 harness，再把常用流程压缩为技能。后训练从这份共享版本分别初始化。</figcaption>
+</figure>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+<div class="details">
+<div><h3>Shared Pre-Training</h3><p>编码 agent 读取同一场景、不同候选版本的运行记录，提取跨任务规律，修改策略文档与库。先用针对性测试检查改动，再用源任务组回归评估。</p></div>
+<div><h3>Skill Consolidation</h3><p>把多次出现的调用序列变成原生工具接口。工具内部检查执行结果，并在有明确条件时做有限次数的恢复。</p></div>
+<div><h3>Target Adaptation</h3><p>各目标任务有自己的 harness 副本，继承公共技能，在目标任务回放上继续调整策略。控制模型的权重冻结。</p></div>
+</div>
+<figure>
+  <a href="https://arxiv.org/html/2612.13193v1/fig-consolidation.png"><img src="https://arxiv.org/html/2612.13193v1/fig-consolidation.png" loading="lazy" decoding="async" alt="Fig. 4 · 将重复调用序列改成技能，再用微基准和末端任务验证故障检查与恢复。"></a>
+  <figcaption>Fig. 4 · 将重复调用序列改成技能，再用微基准和末端任务验证故障检查与恢复。</figcaption>
+</figure>
+  </section>
+  <section id="results">
+    <h2>Experiment</h2>
+    <p class="lead">重点看工具和策略怎样在固定模型权重下变得可复用。文中的成功率和部署速度有各自的比较口径。</p>
+<div class="details">
+<div><h3>Packaging Skills Improves Source-Task Execution</h3><p>34 个 RoboDojo 配置上，Opus 5.5 从无 harness 的 9.1% 到预训练后的 38.5%，Consolidation 后达到 49.4%。1.49 倍提速按两版都成功的场景计算。</p></div>
+<div><h3>Transfer Depends on the Interface</h3><p>原样移用整理后的 harness，PEAR 和 GPT-6.2 Astra 分别达到 24.4% 和 65.3%。迁移到 LIBERO-Long 需要平台适配器。十项 RoboWild 任务上，30 轮后训练的平均进度为 0.488，从头开始为 0.293。</p></div>
+</div>
+
+  </section>
+</article>
 </main>
+<footer>图与正文依据 · <a href="https://arxiv.org/abs/2612.13193v1">arXiv 2612.13193v1</a> · <a href="https://robota-ai.github.io/robota-rsi/">作者项目页</a></footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
 </body>
 </html>

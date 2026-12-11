@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="LEAF 用带有隐蔽陷阱的机器人任务，测 agent 是否发现失败、识别物理原因，并利用这条经验调整策略。">
+<title>LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures? · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.85rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+figcaption,.note{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.details{display:grid;gap:1.45rem;margin-top:1rem}
+.details>div+div{border-top:1px solid var(--border);padding-top:1.25rem}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2611.36670">
+<main>
+<article>
+  <div class="intro">
+    <div class="eyebrow">arXiv:2611.36670v1 · 2026 年 11 月 26 日</div>
+    <h1>LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?</h1>
+    <p class="metadata">Yuxiang Xie、Chenyu Zhang、Ho-Jui Fang、Enqiao Lu、Yu-Chiao Huang、Xuanting Ding、Jiaxin Fang、Junqi Jing、Pingyue Sheng、Weikang Wan、Yuxiang Gao、Mengdi Xu</p>
+    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>The Chinese University of Hong Kong, Shenzhen</span><span>COCOMatrix</span><span>Tsinghua University</span><span>University of California, San Diego</span></div>
+    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2611.36670v1">Paper</a> <a href="https://peter-cuhk.github.io/LEAF/">Project</a></div>
+    <p class="lead">LEAF 用带有隐蔽陷阱的机器人任务，测 agent 是否发现失败、识别物理原因，并利用这条经验调整策略。</p>
+  </div>
+  <section id="contributions">
+    <h2>Contribution</h2>
+    <ul class="list">
+<li><div lang="en">Controlled traps separate execution, diagnosis, and recovery.</div><p class="translation">把执行偏移、被破坏的前置状态、不可行策略、几何和物理误判设计成可诊断的陷阱。</p></li>
+<li><div lang="en">Paired retry conditions isolate the effect of retaining history.</div><p class="translation">用同一个失败起点对比保留历史或清空历史的重试，测经验复用实际贡献。</p></li>
+<li><div lang="en">LEAF-Lite uses prompt-level guidance for grounded recovery.</div><p class="translation">从失败记录中提炼简短操作指引，帮助 agent 保留事实依据并主动验证。</p></li>
+    </ul>
+  </section>
+  <section id="teaser">
+    <h2>Teaser</h2>
+<figure>
+  <a href="https://arxiv.org/html/2611.36670v1/LEF_Bench.png"><img src="https://arxiv.org/html/2611.36670v1/LEF_Bench.png" loading="lazy" decoding="async" alt="Fig. 1 · 陷阱类型、统一接口以及带失败标签的 replay 数据。第一次成功与修正后的成功分开统计。"></a>
+  <figcaption>Fig. 1 · 陷阱类型、统一接口以及带失败标签的 replay 数据。第一次成功与修正后的成功分开统计。</figcaption>
+</figure>
+  </section>
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+<figure>
+  <a href="https://arxiv.org/html/2611.36670v1/Protocol_reference.png"><img src="https://arxiv.org/html/2611.36670v1/Protocol_reference.png" loading="lazy" decoding="async" alt="Fig. 3 · 例子先因卡片难夹而失败，再在相同初态保留历史重试，改用推卡片到台边后抓取的策略。"></a>
+  <figcaption>Fig. 3 · 例子先因卡片难夹而失败，再在相同初态保留历史重试，改用推卡片到台边后抓取的策略。</figcaption>
+</figure>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+<div class="details">
+<div><h3>Controlled Failures</h3><p>40 项操作任务通过共同 MCP 接口运行。多数单原因任务被拆成五类，组合任务考察跨阶段失败。</p></div>
+<div><h3>Event-Level Scoring</h3><p>特权评估器区分无错完成、单次运行内修复、跨尝试恢复。部分需要恢复现场的任务从失败状态继续。</p></div>
+<div><h3>Diagnosis Tests</h3><p>从相同失败快照重新开始，分别给成败信号、可测误差、隐藏原因或明确修法，区分诊断能力与执行能力。</p></div>
+</div>
+
+  </section>
+  <section id="results">
+    <h2>Experiment</h2>
+    <p class="lead">评估自主纠错时，应该把发现异常、判断原因和执行修复分开看，并用清空历史的对照排除单纯重试。</p>
+<div class="details">
+<div><h3>Causal Diagnosis Limits Recovery</h3><p>给出隐藏原因可大幅提升较强模型的恢复表现。实验记录还显示，agent 能注意到异常，却可能把它解释为正常动作并提前报告完成。</p></div>
+<div><h3>History Helps, State Restoration Remains Difficult</h3><p>保留历史的配对重试比清空历史更有效。真正恢复先前被破坏的子目标仍少见。仅在成功示范上微调的 VLA／WAM 也难恢复。</p></div>
+</div>
+<figure>
+  <a href="https://arxiv.org/html/2611.36670v1/fig_diagnosis_fig2_palette_no_headings.svg"><img src="https://arxiv.org/html/2611.36670v1/fig_diagnosis_fig2_palette_no_headings.svg" loading="lazy" decoding="async" alt="Fig. 4 · 同一个失败起点下，逐步比较告诉 agent 失败、误差、原因或修法的效果。"></a>
+  <figcaption>Fig. 4 · 同一个失败起点下，逐步比较告诉 agent 失败、误差、原因或修法的效果。</figcaption>
+</figure>
+  </section>
+</article>
+</main>
+<footer>图与正文依据 · <a href="https://arxiv.org/abs/2611.36670v1">arXiv 2611.36670v1</a> · <a href="https://peter-cuhk.github.io/LEAF/">作者项目页</a></footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

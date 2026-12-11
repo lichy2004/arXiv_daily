@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="作者用八个仿真基准比较四千余种 harness 配置，研究 VLM、VLA／WAM、视觉工具和策略代码要怎样分工才能提高机器人成功率。">
+<title>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.85rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+figcaption,.note{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.details{display:grid;gap:1.45rem;margin-top:1rem}
+.details>div+div{border-top:1px solid var(--border);padding-top:1.25rem}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2611.34778">
+<main>
+<article>
+  <div class="intro">
+    <div class="eyebrow">arXiv:2611.34778v2 · 2026 年 12 月 7 日</div>
+    <h1>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</h1>
+    <p class="metadata">Yuxiang Lai、Jike Zhong、Yu-Jhe Li、Lan Wang、Chengzhi Liu、Youbao Tang、Ming Li、Xi Xiao、Wei-Lun Chao、Konstantinos Psounis、Xiaofeng Yang、Liang Zhao、Zheda Mai、Ruixi Fan</p>
+    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>Google</span><span>Emory University</span><span>University of Southern California</span><span>University of Florida</span><span>University of Chicago</span><span>University of California, Santa Barbara</span><span>Ohio State University</span><span>University of Alabama at Birmingham</span><span>Boston University</span></div>
+    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2611.34778v2">Paper</a> <a href="https://google-research.github.io/x-as-policies/">Project</a> <a href="https://github.com/google-research/x-as-policies">Code</a></div>
+    <p class="lead">作者用八个仿真基准比较四千余种 harness 配置，研究 VLM、VLA／WAM、视觉工具和策略代码要怎样分工才能提高机器人成功率。</p>
+  </div>
+  <section id="contributions">
+    <h2>Contribution</h2>
+    <ul class="list">
+<li><div lang="en">Seven controlled studies isolate how action, perception, code, and intervention affect performance.</div><p class="translation">把控制接口、感知上下文、代码形式与在线干预拆开做对照。</p></li>
+<li><div lang="en">Closed-loop policy code delegates fine control to suitable tools or learned policies.</div><p class="translation">运行时通过预写闭环代码调用 VLA、视觉工具或 3D 控制原语。</p></li>
+<li><div lang="en">X-Harness composes these findings with frozen model weights.</div><p class="translation">将七项结论合在参考配置 X-Harness 里，在不同基准验证增益。</p></li>
+    </ul>
+  </section>
+  <section id="teaser">
+    <h2>Teaser</h2>
+<figure>
+  <a href="harness-teaser.webp"><img src="harness-teaser.webp" loading="lazy" decoding="async" alt="Fig. 1 · 论文首页总览。上方八个基准显示组合 harness 的结果，下方列出模型、感知工具与七项对照。"></a>
+  <figcaption>Fig. 1 · 论文首页总览。上方八个基准显示组合 harness 的结果，下方列出模型、感知工具与七项对照。</figcaption>
+</figure>
+  </section>
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+<figure>
+  <a href="https://arxiv.org/html/2611.34778v2/fig2_harness.svg"><img src="https://arxiv.org/html/2611.34778v2/fig2_harness.svg" loading="lazy" decoding="async" alt="Fig. 2 · VLM 根据上下文编写策略，而闭环代码调用动作工具和已有的 VLA／WAM。试验在相同基准下变更设计。"></a>
+  <figcaption>Fig. 2 · VLM 根据上下文编写策略，而闭环代码调用动作工具和已有的 VLA／WAM。试验在相同基准下变更设计。</figcaption>
+</figure>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+<div class="details">
+<div><h3>Action and Perception</h3><p>比较直接预测末端位姿、向 VLA 下达语言或视觉标注子目标，以及从代码调用 3D 工具。上下文同时考虑视频历史、任务提示和深度质量。</p></div>
+<div><h3>Code Before Execution</h3><p>训练任务上先写和迭代闭环代码，加入回归检查。弱模型可以受益于模板，较强模型在部分任务用自由 Python 更好。</p></div>
+<div><h3>Selective Online Rescue</h3><p>默认由闭环代码推进。出现无法恢复的状态时再调用 VLM 做多步修复，分别比较全程在线和一次接管。</p></div>
+</div>
+
+  </section>
+  <section id="results">
+    <h2>Experiment</h2>
+    <p class="lead">这是一组仿真对照。最有用的是它告诉你该把 VLM 调用放在哪一层，以及哪些情况下花这个推理时间值得。</p>
+<div class="details">
+<div><h3>Delegate Precise Control</h3><p>在 RoboMME、双臂 RoboDojo 等条件下，直接生成末端位姿效果差。标出目标或用 3D 工具后交给控制层，表现更可靠。</p></div>
+<div><h3>Use Online Calls Where They Help</h3><p>预写闭环代码可以维持原有控制步频，按需多轮救援的开销低于全程在线。参考配置在一些模拟基准上最多提升 42.8 个百分点，增益随基础策略和任务变化。</p></div>
+</div>
+<figure>
+  <a href="https://arxiv.org/html/2611.34778v2/fig_online.png"><img src="https://arxiv.org/html/2611.34778v2/fig_online.png" loading="lazy" decoding="async" alt="论文 Study 3 · 观察运行时模型调用如何拖慢步频，以及闭环代码相对开环计划的收益。"></a>
+  <figcaption>论文 Study 3 · 观察运行时模型调用如何拖慢步频，以及闭环代码相对开环计划的收益。</figcaption>
+</figure>
+<figure>
+  <a href="https://arxiv.org/html/2611.34778v2/fig_runtime.svg"><img src="https://arxiv.org/html/2611.34778v2/fig_runtime.svg" loading="lazy" decoding="async" alt="论文 Study 7 · 比较一次接管、按需多轮救援和全程在线的效果及调用代价。"></a>
+  <figcaption>论文 Study 7 · 比较一次接管、按需多轮救援和全程在线的效果及调用代价。</figcaption>
+</figure>
+  </section>
+</article>
+</main>
+<footer>图与正文依据 · <a href="https://arxiv.org/abs/2611.34778v2">arXiv 2611.34778v2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://google-research.github.io/x-as-policies/">作者项目页</a></footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>
