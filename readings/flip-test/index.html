@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="FlipTest 用只差几毫米的成对画面，检验视频世界模型能否在真实物理结果翻转时正确改判。">
+<title>The Flip Test: Video World Models Fail to Learn the World State · Paper Reading</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#171717;--muted:#525252;--border:#d8d8d8;--surface:#fff;--tint:#ebebeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+a{color:var(--ink);text-underline-offset:.21em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+main,footer{max-width:1000px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.intro{padding-block:clamp(1.9rem,6vw,4rem) 1.7rem}
+.eyebrow{font-size:.82rem;font-weight:700}
+h1{font:600 clamp(1.82rem,5.1vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.027em;margin:.65rem 0 1rem;max-width:28ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .65rem}
+h3{font-size:1rem;margin:0 0 .18rem}
+p{margin:.55rem 0 0}
+.metadata{font-size:.91rem;color:var(--muted)}
+.orgs{display:flex;flex-wrap:wrap;gap:.32rem;margin:.8rem 0 1.2rem}
+.orgs span{border:1px solid var(--border);border-radius:5px;padding:.09rem .52rem;background:var(--surface);font-weight:650;font-size:.83rem}
+.resources{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.9rem;font-weight:650;margin:0 0 .75rem}
+.lead{border-left:3px solid var(--ink);background:var(--tint);padding:.7rem .95rem;font-weight:650;max-width:750px}
+section{padding-block:1.55rem;border-top:1px solid var(--border)}
+figure{margin:.85rem 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+figcaption,.note{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.list{padding-left:1.25rem;margin:.75rem 0 0;display:grid;gap:.7rem}
+.translation{margin:.2rem 0 0;color:var(--muted)}
+.details{display:grid;gap:1.45rem;margin-top:1rem}
+.details>div+div{border-top:1px solid var(--border);padding-top:1.25rem}
+footer{padding-block:1rem 2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.87rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body data-paper-id="arxiv:2611.19822">
+<main>
+<article>
+  <div class="intro">
+    <div class="eyebrow">arXiv:2611.19822v1 · 2026 年 11 月 15 日</div>
+    <h1>The Flip Test: Video World Models Fail to Learn the World State</h1>
+    <p class="metadata">Mi Luo、Lijun Yu、Adams Wei Yu、Ang Cao、Baochen Sun、Ming-Hsuan Yang、Nan Hua、Yuan Hao、Alex Dimakis、Ya Xu、Ed H. Chi、Xuezhi Wang、Yinxiao Liu</p>
+    <div class="orgs" role="group" aria-label="作者单位"><strong class="orgs-label" aria-hidden="true">单位</strong><span>The University of Texas at Austin</span><span>Google DeepMind</span><span>University of California, Berkeley</span></div>
+    <div class="resources" aria-label="论文资源"><a href="https://arxiv.org/pdf/2611.19822v1">Paper</a> <a href="https://romyluo.com/blog/fliptest/">Project</a> <a href="https://romyluo.com/blog/fliptest/assets/video/fliptest.mp4">Video</a></div>
+    <p class="lead">FlipTest 用只差几毫米的成对画面，检验视频世界模型能否在真实物理结果翻转时正确改判。</p>
+  </div>
+  <section id="contributions">
+    <h2>Contribution</h2>
+    <ul class="list">
+      <li><div lang="en">A three-level benchmark tests whether predictions react at a physical threshold.</div><p class="translation">用跨边界配对、同幅度对照和密集扫描，逐级检验模型是否改判、何时改判，以及预测的边界在哪里。</p></li>
+      <li><div lang="en">An evaluation of 11 video world models reveals weak sensitivity to decisive state changes.</div><p class="translation">在真实和仿真场景中评估 11 个模型，即使只改一个决定结果的状态，模型也常为一对画面生成同一种结局。</p></li>
+      <li><div lang="en">Tool-based comparisons trace errors to state estimation and rendering.</div><p class="translation">用直接问答、代码测量、MuJoCo 重建和给定正确结果的视频生成，分别检查读状态、演化动力学和渲染环节。</p></li>
+    </ul>
+  </section>
+  <section id="teaser">
+    <h2>Teaser</h2>
+    <figure>
+      <a href="https://arxiv.org/html/2611.19822v1/fig1-teaser.png"><img src="https://arxiv.org/html/2611.19822v1/fig1-teaser.png" width="390" height="210" loading="lazy" decoding="async" alt="上下两组书堆画面，撤掉支撑后，一个仍然站稳，另一个倒塌。"></a>
+      <figcaption>Fig. 1 · 两摞书看上去很接近。撤走支撑后，能独立站立的一摞保持原状，靠支撑才站住的一摞倒塌。</figcaption>
+    </figure>
+  </section>
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+    <figure>
+      <a href="https://arxiv.org/html/2611.19822v1/fig7-agent-pipeline-gap-arxiv.png"><img src="https://arxiv.org/html/2611.19822v1/fig7-agent-pipeline-gap-arxiv.png" width="828" height="501" loading="lazy" decoding="async" alt="对比视频模型、VLM、测量与仿真 agent 的感知、动力学和渲染流程，以及对应准确率。"></a>
+      <figcaption>Fig. 7 · 四种路线从同一张初始图预测事件。代码测量路线量取关键几何量后作答，仿真路线进一步重建 MuJoCo 场景并从运行结果读取结论。</figcaption>
+    </figure>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+    <div class="details">
+      <div><h3>Detection</h3><p>在一个物理边界两侧各取一张外观接近的起始图，例如盒子重心刚好在桌边内外。每张图只预测一个二元结果，一对的两张都答对才计为成功。共 300 对，覆盖 10 项仿真和 15 项真实任务。</p></div>
+      <div><h3>Selectivity and Localization</h3><p>在仿真中用等幅度变化比较跨边界和同侧两种情况，再沿物理变量密集采样，检查预测概率何时跃迁。三个层级共用到 1,680 张起始图。</p></div>
+      <div><h3>Outcome Readout</h3><p>视频先由视觉语言模型读取实际演出了哪种结果，再与真值对照。一级主结果要求两位判读器都读出正确事件，无法判清的输出计错。</p></div>
+    </div>
+    <figure>
+      <a href="https://arxiv.org/html/2611.19822v1/fig2-benchmark-overview.png"><img src="https://arxiv.org/html/2611.19822v1/fig2-benchmark-overview.png" width="828" height="271" loading="lazy" decoding="async" alt="FlipTest 一级的六类任务，包括碰撞、倾倒、尺寸匹配、摩擦、下落和流体。"></a>
+      <figcaption>Fig. 2 · 六类任务涵盖碰撞、倾倒、尺寸匹配、摩擦、下落和流体。例如，球能否通过管口取决于球和孔的相对大小。</figcaption>
+    </figure>
+  </section>
+  <section id="results">
+    <h2>Experiment</h2>
+    <p class="lead">视频看起来合理，仍可能把物理结果相反的两个场景演成同一种结局。在这些边界清晰的任务上，先从图像测出决定结果的量，预测更可靠。</p>
+    <div class="details">
+      <div><h3>Video Predictions Miss the Physical Threshold</h3><p>最好的视频模型在真实和仿真场景平均只答对 18.3% 的成对题，低于独立二选一的 25% 基线。跨边界和同侧变化引发的改判率接近，密集扫描里受测视频模型的响应也几乎是平的。</p></div>
+      <div><h3>Explicit Measurements Recover the Boundary</h3><p>在 150 对真实场景上，直接问答的 VLM 达到 87.3%，代码测量达到 93.3%，重建并运行 MuJoCo 的路线为 91.3%。附录显示，漏建支撑或测量误差超过边界差值时，仿真也可能沿着错误的初始状态给出错误结果。</p></div>
+      <div><h3>Outcome Hints Help, and Rendering Still Makes Errors</h3><p>直接告诉最佳模型正确结局后，成对准确率从 18.3% 上升到 73.7%。这项对照把从画面判断结局的困难与按指定结局生成画面的困难区分开。</p></div>
+    </div>
+    <figure>
+      <a href="https://arxiv.org/html/2611.19822v1/fig3-pair-accuracy.png"><img src="https://arxiv.org/html/2611.19822v1/fig3-pair-accuracy.png" width="828" height="228" loading="lazy" decoding="async" alt="11 个视频模型的成对准确率，所有模型的真实与仿真平均表现都在 25% 虚线以下。"></a>
+      <figcaption>Fig. 3 · 深紫柱是真实和仿真成对准确率的平均值，虚线是 25% 随机基线。</figcaption>
+    </figure>
+    <figure>
+      <a href="https://arxiv.org/html/2611.19822v1/figA10-sim-agent-cases.png"><img src="https://arxiv.org/html/2611.19822v1/figA10-sim-agent-cases.png" width="828" height="732" loading="lazy" decoding="async" alt="MuJoCo 重建案例展示盒子、多米诺、牛顿摆，以及书堆支撑和跷跷板测量失败。"></a>
+      <figcaption>Fig. 10 · 仿真纠正了桌边盒子的个别误判。下方两个失败中，重建把靠支撑的书堆建成了能独立站立的书堆，也把接近的跷跷板力臂读成了相等。</figcaption>
+    </figure>
+  </section>
+</article>
+</main>
+<footer>图与正文依据 · <a href="https://arxiv.org/abs/2611.19822v1">arXiv 2611.19822v1</a> · <a href="https://romyluo.com/blog/fliptest/">作者项目页</a></footer>
+<script src="../catalog.js" defer></script>
+<script src="../reader.js" defer></script>
+</body>
+</html>

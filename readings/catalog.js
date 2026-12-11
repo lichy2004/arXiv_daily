@@ -42,5 +42,9 @@ window.paperReadingCatalog = [
   {
     "id": "arxiv:2611.41056",
     "path": "dexify/index.html"
+  },
+  {
+    "id": "arxiv:2611.19822",
+    "path": "flip-test/index.html"
   }
 ];
